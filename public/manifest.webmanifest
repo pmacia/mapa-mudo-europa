@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "GeoEspaña Reto: Mapa Mudo Interactivo",
-  "short_name": "GeoEspaña",
-  "description": "Aprende la geografía física de España jugando.",
+  "name": "GeoEuropa Reto: Mapa Mudo Interactivo",
+  "short_name": "GeoEuropa",
+  "description": "Aprende la geografía física de Europa jugando.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

@@ -717,7 +717,7 @@ export default function App() {
         editingElementName={draftElement?.name}
       />
       </FloatingRegion>
-      <main className="map-stage" aria-label="Mapa interactivo de España">
+      <main className="map-stage" aria-label="Mapa interactivo de Europa">
         <div className="map-safe-frame">
           <SpainMap
                 elements={displayedElements}
