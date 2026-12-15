@@ -308,10 +308,6 @@ export const ACCIDENTS_VECTOR_DATA = {
       "x": 298.65,
       "y": 330.1
     },
-    "isla-islandia": {
-      "x": 346.86,
-      "y": 136.05
-    },
     "isla-sicilia": {
       "x": 553.57,
       "y": 632.45

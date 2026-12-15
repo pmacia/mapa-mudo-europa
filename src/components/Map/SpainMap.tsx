@@ -47,8 +47,6 @@ export interface MapLayers {
   unidades_relieve: boolean;
   showLabels: boolean;
   labelsByCategory?: Partial<Record<CategoryType, boolean>>;
-  showCommunities?: boolean;
-  showProvinces?: boolean;
 }
 
 export type MapTheme = 'clasico' | 'fisico_moderno' | 'nocturno';
