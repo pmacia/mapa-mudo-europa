@@ -7,3 +7,10 @@ La base del mapa procede de “Europe laea location map.svg”, de Alexrk2, publ
 - Adaptaciones en GeoEuropa: capas del SVG integradas en la interfaz interactiva y geometrías adaptadas al lienzo del juego.
 
 Las adaptaciones de esta cartografía se mantienen bajo CC BY-SA 3.0.
+
+
+## Datos vectoriales de accidentes geográficos
+
+Las geometrías de ríos proceden de Natural Earth 1:10m, versión 5.1.2, incluyendo el conjunto global de líneas de ríos y el suplemento europeo. Los datos de Natural Earth son de dominio público: https://www.naturalearthdata.com/about/terms-of-use/. Las coordenadas WGS84 se proyectan a ETRS89-LAEA Europe (EPSG:3035) para alinearlas con el mapa base; las etiquetas y la selección didáctica se revisan para el juego.
+
+La imagen de relieve del SVG original se conserva como fondo. La capa de líneas de ríos se omite del fondo para que sus geometrías vectoriales puedan mostrarse y ocultarse desde el juego.
