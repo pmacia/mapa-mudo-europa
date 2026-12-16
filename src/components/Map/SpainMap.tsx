@@ -332,6 +332,99 @@ export const SpainMap: React.FC<SpainMapProps> = ({
     : null;
 
   // Optional flags preserve the previous appearance when callers omit them.
+  return (
+    <div
+      ref={containerRef}
+      className="immersive-map relative w-full h-full select-none"
+      style={{
+        backgroundColor: themeStyles.seaBg,
+        cursor: isDragging ? 'grabbing' : 'grab',
+        touchAction: 'none',
+      }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={finishPan}
+      onPointerCancel={finishPan}
+      onPointerLeave={event => {
+        if (!event.currentTarget.hasPointerCapture(event.pointerId)) finishPan(event);
+        setHoveredElement(null);
+      }}
+      onClickCapture={event => {
+        if (didPan.current && !(event.target as Element).closest('button, #vector-editor-overlay')) event.stopPropagation();
+        // Keep suppression until a fresh map contact: either finger may produce a click.
+      }}
+    >
+
+      {/* Zoom / Pan Controls Overlay */}
+      <div id="map-tools" className="map-tools absolute top-3 right-3 z-20 flex flex-col gap-2" hidden={controlsHidden}>
+        <button
+          onClick={() => handleZoom(ZOOM_STEP)}
+          aria-label="Acercar mapa"
+          title="Acercar mapa"
+          disabled={zoomLevel >= MAX_MAP_ZOOM}
+          className="w-10 h-10 rounded-full bg-surface-container-lowest dark:bg-slate-800 text-on-surface dark:text-white flex items-center justify-center shadow-[0_3px_0_#d3e4fe] dark:shadow-none active:translate-y-0.5 active:scale-95 disabled:opacity-30 transition-all cursor-pointer"
+        >
+          <ZoomIn className="w-5 h-5 text-primary" />
+        </button>
+        <button
+          onClick={() => handleZoom(-ZOOM_STEP)}
+          aria-label="Alejar mapa"
+          title="Alejar mapa · Permite ver los archipiélagos"
+          disabled={zoomLevel <= MIN_MAP_ZOOM}
+          className="w-10 h-10 rounded-full bg-surface-container-lowest dark:bg-slate-800 text-on-surface dark:text-white flex items-center justify-center shadow-[0_3px_0_#d3e4fe] dark:shadow-none active:translate-y-0.5 active:scale-95 disabled:opacity-30 transition-all cursor-pointer"
+        >
+          <ZoomOut className="w-5 h-5 text-on-surface-variant" />
+        </button>
+        {(zoomLevel !== DEFAULT_MAP_ZOOM || panOffset.x !== 0 || panOffset.y !== 0) && (
+          <button
+            onClick={handleResetZoom}
+            aria-label="Recentrar mapa"
+            title="Recuperar el encuadre inicial de la península"
+            className="w-10 h-10 rounded-full bg-primary-fixed dark:bg-blue-950 text-on-primary-fixed dark:text-blue-300 flex items-center justify-center shadow-[0_3px_0_#b4c5ff] dark:shadow-none active:translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4 text-primary dark:text-blue-400" />
+          </button>
+        )}
+      </div>
+
+      {/* Decorative Classical Compass Rose (Rosa de los vientos náutica) */}
+      <div hidden={controlsHidden}
+        className="map-chrome map-compass absolute top-4 left-4 z-10 pointer-events-none hidden md:block opacity-90 transition-opacity hover:opacity-100">
+        <CompassRose theme={theme} size={84} />
+      </div>      
+
+      {/* Vector Editor Toggle & Panel Toggle Buttons (Desktop & Tablet only, located in bottom-right corner) */}
+      <div hidden={controlsHidden}
+        className="map-chrome map-editor-control absolute bottom-4 right-4 z-20 hidden md:flex items-center gap-2">
+
+        <button
+          onClick={onToggleVectorEditMode}
+          aria-label={isVectorEditMode ? 'Desactivar modo edición vectorial' : 'Activar modo edición vectorial'}
+          title={isVectorEditMode ? 'Desactivar modo edición vectorial' : 'Modo edición vectorial de accidentes'}
+          className={`w-11 h-11 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+            isVectorEditMode
+              ? 'bg-amber-500 text-white shadow-[0_3px_0_#b45309] ring-2 ring-amber-400 ring-offset-2 dark:ring-offset-slate-900 active:translate-y-0.5'
+              : 'bg-surface-container-lowest dark:bg-slate-800 text-slate-700 dark:text-slate-200 shadow-[0_3px_0_#d3e4fe] dark:shadow-none hover:bg-slate-100 dark:hover:bg-slate-700 active:translate-y-0.5 active:scale-95'
+          }`}
+        >
+          <Pencil className={`w-5 h-5 ${isVectorEditMode ? 'text-white' : 'text-amber-500 dark:text-amber-400'}`} />
+        </button>
+
+      </div>
+
+      {/* SVG Map Canvas */}
+      <svg
+        data-map-canvas="true"
+        ref={svgElementRef}
+        viewBox={`${viewX} ${viewY} ${viewWidth} ${viewHeight}`}
+        className="w-full h-full"
+      >
+        <defs>
+          <pattern id="seaGridReal" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-blue-300/30 dark:text-slate-700/30" />
+          </pattern>
+        </defs>
+
         {/* Mapa base de Europa: relieve, costas, aguas interiores y fronteras. */}
         <rect width="1200" height="675" fill={themeStyles.seaBg} pointerEvents="none" />
         <image id="europe-map-base" href="/europe-background.svg" x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y}
@@ -342,4 +435,508 @@ export const SpainMap: React.FC<SpainMapProps> = ({
           <text x="595" y="660" textAnchor="middle">ÁFRICA</text>
         </g>}
 
+        {/* ============================================================== */}
+        {/* INTERACTIVE GEOGRAPHIC ACCIDENTS */}
+        {/* ============================================================== */}
 
+        {/* 1. SISTEMAS MONTAÑOSOS (Cordilleras Reales) */}
+        {(layers.montanas || targetHighlightElement?.category === 'montanas') &&
+          visibleElements
+            .filter((e) => e.category === 'montanas' && e.svgType === 'polygon')
+            .map((elem) => {
+              const isSelected = selectedElement?.id === elem.id;
+              const isHovered = hoveredElement?.id === elem.id;
+              const isTargetHighlight = effectiveTargetHighlightId === elem.id;
+              const isFeedback = effectiveFeedbackElementId === elem.id;
+              const isAggregateRange = elem.id === 'cordilleras-beticas';
+              const isNestedRange = elem.id === 'sierra-nevada';
+              const positionAdjustment = elem.id === 'sistema-central'
+                ? 'translate(15 0)'
+                : elem.id === 'montes-de-toledo'
+                ? 'translate(-15 0)'
+                : elem.id === 'cordillera-cantabrica'
+                ? 'translate(0 -12)'
+                : undefined;
+
+              return (
+                <g key={elem.id} transform={positionAdjustment} className="cursor-pointer" onClick={(e) => handleItemClick(elem, e)}>
+                  {/* Mountain Range Polygon */}
+                  <path
+                    d={elem.svgPath}
+                    fill={
+                      isFeedback
+                        ? feedbackStatus === 'correct'
+                          ? '#22c55e'
+                          : '#ef4444'
+                        : isTargetHighlight
+                        ? '#f43f5e'
+                        : isSelected
+                        ? '#f59e0b'
+                        : isHovered
+                        ? '#ea580c'
+                        : isAggregateRange
+                        ? themeStyles.reliefHigh
+                        : isNestedRange
+                        ? 'transparent'
+                        : themeStyles.reliefHigh
+                    }
+                      opacity={isTargetHighlight ? 0.9 : isSelected || isHovered ? 0.85 : isAggregateRange ? 0.28 : isNestedRange ? 1 : 0.65}
+                    stroke={isTargetHighlight ? '#be123c' : isSelected || isHovered ? '#78350f' : themeStyles.reliefStroke}
+                    strokeWidth={isTargetHighlight ? 3.5 : isSelected || isHovered ? 2.5 : 1.4}
+                    strokeLinejoin="round"
+                    className="transition-all duration-200"
+                    onMouseEnter={() => handleElementHover(elem)}
+                    onMouseLeave={() => setHoveredElement(null)}
+                  />
+
+                  {/* Stylized mountain ridges */}
+                  {!isAggregateRange && !isNestedRange && (
+                    <path
+                      d={elem.svgPath}
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="1.2"
+                      strokeDasharray="4 6"
+                      opacity={0.5}
+                      pointerEvents="none"
+                    />
+                  )}
+
+                  {/* Mountain Name Label */}
+                  {showElementLabel(elem) && (
+                    <text
+                      x={elem.mapX}
+                      y={elem.mapY}
+                      textAnchor="middle"
+                      fill={theme === 'nocturno' ? '#fef08a' : '#78350f'}
+                      fontSize="11"
+                      fontWeight="bold"
+                      className="pointer-events-none drop-shadow-sm"
+                      style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
+                    >
+                      {elem.name}
+                      {currentMode === 'explorar' && visitedAtlasIds?.includes(elem.id) ? ' ✓' : ''}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+
+        {/* 2. RÍOS Y AFLUENTES (Los afluentes nuevos usan trazados didácticos simplificados.) */}
+        {(layers.rios || layers.afluentes || targetHighlightElement?.category === 'rios' || targetHighlightElement?.category === 'afluentes') &&
+          visibleElements
+            .filter((e) => (e.category === 'rios' || e.category === 'afluentes') && e.svgType === 'polyline')
+            .map((elem) => {
+              const isSelected = selectedElement?.id === elem.id;
+              const isHovered = hoveredElement?.id === elem.id;
+              const isTargetHighlight = effectiveTargetHighlightId === elem.id;
+              const isFeedback = effectiveFeedbackElementId === elem.id;
+
+              return (
+                <g key={elem.id} className="cursor-pointer" onClick={(e) => handleItemClick(elem, e)}>
+                  {/* Invisible wide hit path for comfortable clicking */}
+                  <path
+                    d={elem.svgPath}
+                    fill="none"
+                    stroke="transparent"
+                    strokeWidth="22"
+                    strokeLinecap="round"
+                    onMouseEnter={() => handleElementHover(elem)}
+                    onMouseLeave={() => setHoveredElement(null)}
+                  />
+
+                  {/* Outer pulse/glow on selection or target */}
+                  {(isSelected || isHovered || isTargetHighlight || isFeedback) && (
+                    <path
+                      d={elem.svgPath}
+                      fill="none"
+                      stroke={
+                        isFeedback
+                          ? feedbackStatus === 'correct'
+                            ? '#22c55e'
+                            : '#ef4444'
+                          : isTargetHighlight
+                          ? '#f43f5e'
+                          : '#38bdf8'
+                      }
+                      strokeWidth={isTargetHighlight ? 14 : 10}
+                      strokeLinecap="round"
+                      opacity={isTargetHighlight ? 0.85 : 0.7}
+                      className={isTargetHighlight ? 'animate-pulse' : 'animate-pulse'}
+                    />
+                  )}
+
+                  {/* Main visible river line */}
+                  <path
+                    d={elem.svgPath}
+                    fill="none"
+                    stroke={
+                      isFeedback
+                        ? feedbackStatus === 'correct'
+                          ? '#16a34a'
+                          : '#dc2626'
+                        : isTargetHighlight
+                        ? '#e11d48'
+                        : isSelected
+                        ? isVectorEditMode ? 'var(--ui-accent)' : '#0284c7'
+                        : isHovered
+                        ? '#0369a1'
+                        : themeStyles.riverStroke
+                    }
+                    strokeWidth={isTargetHighlight ? 6 : isSelected || isHovered ? 4.5 : elem.category === 'afluentes' ? 2.5 : 3.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="transition-all duration-200"
+                    pointerEvents="none"
+                  />
+
+                  {/* River Label */}
+                  {showElementLabel(elem) && (
+                    <text
+                      x={elem.mapX}
+                      y={elem.mapY - 8}
+                      textAnchor="middle"
+                      fill={theme === 'nocturno' ? '#38bdf8' : '#0369a1'}
+                      fontSize="11"
+                      fontWeight="bold"
+                      className="pointer-events-none"
+                      style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
+                    >
+                      {elem.name}
+                      {currentMode === 'explorar' && visitedAtlasIds?.includes(elem.id) ? ' ✓' : ''}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+
+        {/* 3. PUNTOS Y MARCADORES (Picos, Costas, Islas, Mesetas) */}
+        {visibleElements.filter(e => e.svgType === 'point').map((elem) => {
+            const markerPosition = markerPositions[elem.id];
+            const markerMoved = Math.hypot(markerPosition.x - elem.mapX, markerPosition.y - elem.mapY) > 1;
+            const isSelected = selectedElement?.id === elem.id;
+            const isHovered = hoveredElement?.id === elem.id;
+            const isTargetHighlight = effectiveTargetHighlightId === elem.id;
+            const isFeedback = effectiveFeedbackElementId === elem.id;
+
+            const categoryColors: Record<CategoryType, string> = {
+              picos: '#ef4444',
+              costas: '#0d9488',
+              mares: '#2563eb',
+              islas: '#16a34a',
+              unidades_relieve: '#8b5cf6',
+              rios: '#0284c7',
+              afluentes: '#0891b2',
+              montanas: '#d97706',
+            };
+
+            const markerColor = isFeedback
+              ? feedbackStatus === 'correct'
+                ? '#22c55e'
+                : '#ef4444'
+              : isTargetHighlight
+              ? '#e11d48'
+              : isSelected
+              ? isVectorEditMode ? 'var(--ui-accent)' : '#2563eb'
+              : categoryColors[elem.category] || '#ef4444';
+
+            return (
+              <g
+                key={elem.id}
+                data-geo-id={elem.id}
+                pointerEvents="none"
+                className="cursor-pointer group"
+                transform={`translate(${markerPosition.x}, ${markerPosition.y})`}
+                onClick={(e) => handleItemClick(elem, e)}
+                onMouseEnter={() => handleElementHover(elem)}
+                onMouseLeave={() => setHoveredElement(null)}
+              >
+                {/* Connect a displaced selector to its true geographic anchor. */}
+                {markerMoved && <g pointerEvents="none">
+                  <line x1="0" y1="0" x2={elem.mapX - markerPosition.x} y2={elem.mapY - markerPosition.y}
+                    stroke={markerColor} strokeWidth="1" opacity="0.7" />
+                  <circle cx={elem.mapX - markerPosition.x} cy={elem.mapY - markerPosition.y}
+                    r="2.5" fill={markerColor} stroke={themeStyles.landBg} strokeWidth="0.8" />
+                </g>}
+                {/* Only this disk captures input; halos, labels and lines never block other selectors. */}
+                <circle data-selector-hit={elem.id} cx="0" cy="0" r={SELECTOR_HIT_RADIUS}
+                  fill="transparent" pointerEvents="all" />
+
+                {/* Visited indicator ring in Atlas mode */}
+                {currentMode === 'explorar' && visitedAtlasIds?.includes(elem.id) && (
+                  <circle
+                    cx="0"
+                    cy="0"
+                    r="15"
+                    fill="none"
+                    stroke={isVectorEditMode ? 'var(--ui-accent)' : '#10b981'}
+                    strokeWidth="1.6"
+                    strokeDasharray="3 2"
+                    opacity="0.85"
+                  />
+                )}
+
+                {/* Animated halo if highlighted / target */}
+                {isTargetHighlight ? (
+                  <>
+                    <circle
+                      cx="0"
+                      cy="0"
+                      r="26"
+                      fill="none"
+                      stroke="#f43f5e"
+                      strokeWidth="2.5"
+                      opacity="0.8"
+                      className="animate-ping"
+                      style={{ animationDuration: '1.2s' }}
+                    />
+                    <circle
+                      cx="0"
+                      cy="0"
+                      r="16"
+                      fill="#f43f5e"
+                      fillOpacity="0.3"
+                      stroke="#e11d48"
+                      strokeWidth="2"
+                    />
+                  </>
+                ) : (isSelected || isFeedback) && (
+                  <circle
+                    cx="0"
+                    cy="0"
+                    r={isSelected ? 18 : 22}
+                    fill={markerColor}
+                    opacity="0.35"
+                    className="animate-ping"
+                  />
+                )}
+
+                {/* Specific Shape based on Category */}
+                {(elem.category === 'picos' || elem.category === 'montanas') ? (
+                  // Mountain Peak with Snow Cap
+                  <g>
+                    <polygon
+                      points="0,-14 -10,8 10,8"
+                      fill={markerColor}
+                      stroke="#ffffff"
+                      strokeWidth="1.8"
+                      className="transition-transform group-hover:scale-125"
+                    />
+                    <polygon points="0,-14 -4,-6 4,-6" fill="#ffffff" />
+                  </g>
+                ) : elem.category === 'costas' ? (
+                  // Coastal Beacon / Lighthouse Dot
+                  <g>
+                    <circle
+                      cx="0"
+                      cy="0"
+                      r={isSelected || isHovered ? 8 : 6}
+                      fill={markerColor}
+                      stroke="#ffffff"
+                      strokeWidth="2"
+                      className="transition-transform group-hover:scale-125"
+                    />
+                    <circle cx="0" cy="0" r="2.5" fill="#ffffff" />
+                  </g>
+                ) : (elem.category === 'mares' || elem.category === 'rios' || elem.category === 'afluentes') ? (
+                  // Sea & Ocean Waves Marker
+                  <g>
+                    <circle
+                      cx="0"
+                      cy="0"
+                      r={isSelected || isHovered ? 12 : 9.5}
+                      fill={markerColor}
+                      stroke="#ffffff"
+                      strokeWidth="2"
+                      opacity="0.9"
+                      className="transition-transform group-hover:scale-125 shadow-sm"
+                    />
+                    <path
+                      d="M -5 1 Q -2.5 -2.5 0 1 T 5 1"
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                    />
+                  </g>
+                ) : elem.category === 'islas' ? (
+                  // Island Pin
+                  <g>
+                    <circle
+                      cx="0"
+                      cy="0"
+                      r={isSelected || isHovered ? 8 : 6.5}
+                      fill={markerColor}
+                      stroke="#ffffff"
+                      strokeWidth="2"
+                      className="transition-transform group-hover:scale-125"
+                    />
+                    <circle cx="0" cy="0" r="2" fill="#ffffff" />
+                  </g>
+                ) : (
+                  // Plateau / Depression Marker
+                  <g>
+                    <rect
+                      x="-8"
+                      y="-8"
+                      width="16"
+                      height="16"
+                      rx="4"
+                      fill={markerColor}
+                      stroke="#ffffff"
+                      strokeWidth="1.5"
+                      className="transition-transform group-hover:scale-125"
+                    />
+                  </g>
+                )}
+
+                {/* River and range labels are already rendered alongside their paths. */}
+                {elem.svgType === 'point' && showElementLabel(elem) && (
+                  <text
+                    x="0"
+                    y={elem.category === 'picos' ? -18 : 18}
+                    textAnchor="middle"
+                    fill={themeStyles.textPrimary}
+                    fontSize="11"
+                    fontWeight="bold"
+                    className="pointer-events-none select-none drop-shadow-sm"
+                    style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
+                  >
+                    {elem.name}
+                    {currentMode === 'explorar' && visitedAtlasIds?.includes(elem.id) ? ' ✓' : ''}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+
+        {/* 4. DEDICATED HIGH-CONTRAST TARGET BEACON (For "Identificar" & "Contrarreloj" Challenge Modes) */}
+        {currentMode !== 'explorar' && targetHighlightElement && (() => {
+          let beaconText = '¿QUÉ ES?';
+          if (currentMode === 'contrarreloj') {
+            beaconText = '¿ES ESTE?';
+          } else if (targetHighlightElement.category === 'afluentes') beaconText = '¿QUÉ AFLUENTE ES?';
+          else if (targetHighlightElement.category === 'rios') beaconText = '¿QUÉ RÍO ES?';
+          else if (targetHighlightElement.category === 'montanas') beaconText = '¿QUÉ CORDILLERA ES?';
+          else if (targetHighlightElement.category === 'picos') beaconText = '¿QUÉ PICO ES?';
+          else if (targetHighlightElement.category === 'islas') beaconText = '¿QUÉ ISLA ES?';
+          else if (targetHighlightElement.category === 'mares') beaconText = '¿QUÉ MAR/OCÉANO?';
+          else if (targetHighlightElement.category === 'costas') {
+            beaconText = targetHighlightElement.subCategory === 'Golfo' 
+              ? '¿QUÉ GOLFO ES?' 
+              : targetHighlightElement.subCategory === 'Cabo'
+              ? '¿QUÉ CABO ES?'
+              : '¿QUÉ COSTA ES?';
+          } else if (targetHighlightElement.category === 'unidades_relieve') {
+            beaconText = '¿QUÉ RELIEVE ES?';
+          }
+
+          const badgeWidth = Math.max(76, beaconText.length * 6.8 + 18);
+
+          return (
+            <g
+              className="pointer-events-none"
+              transform={`translate(${markerPositions[targetHighlightElement.id]?.x ?? targetHighlightElement.mapX}, ${markerPositions[targetHighlightElement.id]?.y ?? targetHighlightElement.mapY})`}
+            >
+              {/* Concentric radar pulse ring */}
+              <circle
+                cx="0"
+                cy="0"
+                r="30"
+                fill="none"
+                stroke="#f43f5e"
+                strokeWidth="3"
+                opacity="0.8"
+                className="animate-ping"
+                style={{ animationDuration: '1.5s' }}
+              />
+              {/* Persistent glowing radar circle */}
+              <circle
+                cx="0"
+                cy="0"
+                r="18"
+                fill="#f43f5e"
+                fillOpacity="0.25"
+                stroke="#e11d48"
+                strokeWidth="2.5"
+                strokeDasharray="4 3"
+              />
+              {/* Solid high-contrast center bullseye */}
+              <circle cx="0" cy="0" r="5" fill="#ffffff" stroke="#e11d48" strokeWidth="2.5" />
+
+              {/* Bouncing pointer pin with high-contrast category-specific badge */}
+              <g className="animate-bounce" style={{ animationDuration: '0.9s' }}>
+                <g transform="translate(0, -22)">
+                  <rect
+                    x={-badgeWidth / 2}
+                    y="-18"
+                    width={badgeWidth}
+                    height="18"
+                    rx="9"
+                    fill="#e11d48"
+                    stroke="#ffffff"
+                    strokeWidth="2"
+                    className="drop-shadow-md"
+                  />
+                  <text
+                    x="0"
+                    y="-5"
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fontSize="9.5"
+                    fontWeight="900"
+                    letterSpacing="0.4"
+                  >
+                    {beaconText}
+                  </text>
+                  <polygon points="-5,0 5,0 0,6" fill="#e11d48" />
+                </g>
+              </g>
+            </g>
+          );
+        })()}
+
+        {/* Vector Editing Interactive Overlay */}
+        {isVectorEditMode && editingElement && onUpdateElementGeometry && (
+          <VectorEditOverlay
+            key={`${editingElement.id}-${editingElement.svgType}`}
+            element={editingElement}
+            onUpdateElementGeometry={onUpdateElementGeometry}
+            svgRef={svgElementRef}
+            zoomLevel={zoomLevel}
+          />
+        )}
+      </svg>
+
+      {/* Floating Hover Tooltip (Disabled during vector edit mode) */}
+      {hoveredElement && showElementLabel(hoveredElement) && !isVectorEditMode && (
+        <div
+          className="pointer-events-none absolute bottom-18 right-4 z-30 flex items-center gap-3 bg-slate-900/95 text-white px-4 py-2.5 rounded-2xl shadow-xl backdrop-blur-md border border-slate-700 animate-fadeIn"
+        >
+          <div className="flex flex-col">
+            <span className="text-xs uppercase tracking-wider text-amber-400 font-semibold flex items-center gap-2">
+              <span>{hoveredElement.subCategory || hoveredElement.category}</span>
+              {currentMode === 'explorar' && (
+                visitedAtlasIds?.includes(hoveredElement.id) ? (
+                  <span className="text-[10px] bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.2 rounded-full font-bold">
+                    ✓ Visitado (+10 pts)
+                  </span>
+                ) : (
+                  <span className="text-[10px] bg-amber-500/30 text-amber-300 border border-amber-500/50 px-1.5 py-0.2 rounded-full font-bold animate-pulse">
+                    ✨ ¡Nuevo! +10 XP
+                  </span>
+                )
+              )}
+            </span>
+            <span className="text-base font-bold text-white">{hoveredElement.name}</span>
+            {hoveredElement.elevationOrLength && (
+              <span className="text-xs text-slate-300">
+                📏 {hoveredElement.elevationOrLength}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
