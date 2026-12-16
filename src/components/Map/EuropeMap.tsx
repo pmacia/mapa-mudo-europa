@@ -216,6 +216,29 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
     });
   };
 
+  // The wheel zooms toward the pointer, as in common map interfaces.
+  const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    if ((event.target as Element).closest('button, #vector-editor-overlay')) return;
+    event.preventDefault();
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const modeScale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rect.height : 1;
+    const wheelDelta = Math.max(-240, Math.min(240, event.deltaY * modeScale));
+    const nextZoom = Math.max(MIN_MAP_ZOOM, Math.min(MAX_MAP_ZOOM, zoomLevel * Math.exp(-wheelDelta * 0.001)));
+    if (nextZoom === zoomLevel) return;
+    const fractionX = (event.clientX - rect.left) / rect.width;
+    const fractionY = (event.clientY - rect.top) / rect.height;
+    const worldX = viewX + fractionX * viewWidth;
+    const worldY = viewY + fractionY * viewHeight;
+    const centerX = frame.x + frame.width / 2;
+    const centerY = frame.y + frame.height / 2;
+    setPanOffset((current) => ({
+      x: current.x + frame.scale * (zoomLevel - nextZoom) * (worldX - centerX),
+      y: current.y + frame.scale * (zoomLevel - nextZoom) * (worldY - centerY),
+    }));
+    setZoomLevel(nextZoom);
+  };
+
   const handleResetZoom = () => {
     setZoomLevel(DEFAULT_MAP_ZOOM);
     setPanOffset({ x: 0, y: 0 });
@@ -345,6 +368,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
       }}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
+      onWheel={handleWheel}
       onPointerUp={finishPan}
       onPointerCancel={finishPan}
       onPointerLeave={event => {
@@ -392,7 +416,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
       {/* Decorative Classical Compass Rose (Rosa de los vientos náutica) */}
       <div hidden={controlsHidden}
         className="map-chrome map-compass absolute top-4 left-4 z-10 pointer-events-none hidden md:block opacity-90 transition-opacity hover:opacity-100">
-        <CompassRose theme={theme} size={84} />
+        <CompassRose theme={theme} size={78} />
       </div>      
 
       {/* Vector Editor Toggle & Panel Toggle Buttons (Desktop & Tablet only, located in bottom-right corner) */}
@@ -441,8 +465,8 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
         <image id="europe-coast-overlay" href="/europe-coast-overlay.svg"
           x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
           preserveAspectRatio="none" pointerEvents="none" />
-        {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize="8.5" fontWeight="600" opacity="0.72">
-          <text x="235" y="360" textAnchor="middle">OCÉANO ATLÁNTICO</text>
+        {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize={8.5 / zoomLevel} fontWeight="600" opacity="0.72">
+          <text x="235" y="405" textAnchor="middle">OCÉANO ATLÁNTICO</text>
           <text x="1008" y="375" textAnchor="middle">ASIA</text>
           <text x="595" y="668" textAnchor="middle">ÁFRICA</text>
         </g>}
@@ -521,7 +545,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                       y={elem.mapY}
                       textAnchor="middle"
                       fill={theme === 'nocturno' ? '#fef08a' : '#78350f'}
-                      fontSize="11"
+                      fontSize={11 / zoomLevel}
                       fontWeight="bold"
                       className="pointer-events-none drop-shadow-sm"
                       style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
@@ -595,7 +619,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                         ? '#0369a1'
                         : themeStyles.riverStroke
                     }
-                    strokeWidth={isTargetHighlight ? 6 : isSelected || isHovered ? 4.5 : elem.category === 'afluentes' ? 2.5 : 3.5}
+                    strokeWidth={isTargetHighlight ? 5.5 : isSelected || isHovered ? 4.1 : elem.category === 'afluentes' ? 2.2 : 3.1}
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     className="transition-all duration-200"
@@ -609,7 +633,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                       y={elem.mapY - 8}
                       textAnchor="middle"
                       fill={theme === 'nocturno' ? '#38bdf8' : '#0369a1'}
-                      fontSize="11"
+                      fontSize={11 / zoomLevel}
                       fontWeight="bold"
                       className="pointer-events-none"
                       style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
@@ -673,6 +697,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                 {/* Only this disk captures input; halos, labels and lines never block other selectors. */}
                 <circle data-selector-hit={elem.id} cx="0" cy="0" r={SELECTOR_HIT_RADIUS}
                   fill="transparent" pointerEvents="all" />
+                <g transform="scale(0.9)">
 
                 {/* Visited indicator ring in Atlas mode */}
                 {currentMode === 'explorar' && visitedAtlasIds?.includes(elem.id) && (
@@ -802,6 +827,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                   </g>
                 )}
 
+                </g>
                 {/* River and range labels are already rendered alongside their paths. */}
                 {elem.svgType === 'point' && showElementLabel(elem) && (
                   <text
@@ -809,7 +835,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                     y={elem.category === 'picos' ? -18 : 18}
                     textAnchor="middle"
                     fill={themeStyles.textPrimary}
-                    fontSize="11"
+                    fontSize={11 / zoomLevel}
                     fontWeight="bold"
                     className="pointer-events-none select-none drop-shadow-sm"
                     style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
@@ -895,7 +921,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                     y="-5"
                     textAnchor="middle"
                     fill="#ffffff"
-                    fontSize="9.5"
+                    fontSize={9.5 / zoomLevel}
                     fontWeight="900"
                     letterSpacing="0.4"
                   >

@@ -188,7 +188,7 @@ export const PrintableMapModal: React.FC<PrintableMapModalProps> = ({
                         d={elem.svgPath}
                         fill="none"
                         stroke="#0284c7"
-                        strokeWidth="2.5"
+                        strokeWidth="2.2"
                       />
                     ))}
                 {/* Real Mountain Ranges */}
