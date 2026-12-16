@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GeoElement, CategoryType } from '../../types/geography';
-import { LAYERED_SPAIN_MAP } from '../../data/spainBaseMapData';
+
 import { Printer, X, CheckSquare, Square } from 'lucide-react';
 interface PrintableMapModalProps {
   isOpen: boolean;
@@ -160,7 +160,7 @@ export const PrintableMapModal: React.FC<PrintableMapModalProps> = ({
             <div className="print-sheet-heading border-b-2 border-slate-800 pb-3 flex flex-wrap justify-between items-end gap-3">
               <div>
                 <h1 className="text-xl font-black uppercase tracking-wider">
-                  Geografía Física de España — Mapa Mudo Oficial
+                  Geografía Física de Europa — Mapa Mudo
                 </h1>
                 <p className="text-xs text-slate-600 mt-1">
                   Nombre del Alumno/a: _____________________________________ Fecha: ____________ Curso: 1º/2º ESO
@@ -172,71 +172,11 @@ export const PrintableMapModal: React.FC<PrintableMapModalProps> = ({
             </div>
             {/* SVG Real Blank Map with Crisp Numbers */}
             <div className="print-map relative w-full border border-slate-300 rounded-lg overflow-hidden bg-white"
-              style={{ aspectRatio: LAYERED_SPAIN_MAP.viewBox.trim().split(/\s+/).slice(2).join(' / ') }}>
-              <svg viewBox={LAYERED_SPAIN_MAP.viewBox} preserveAspectRatio="xMidYMid meet" className="block w-full h-full">
-                {/* Base: Costas, islas, Portugal, Francia y Norte de África */}
-                <g id="print-map-base" transform={`scale(${LAYERED_SPAIN_MAP.sourceScale})`}>
-                  {LAYERED_SPAIN_MAP.base.map((part, index) => {
-                    const sourceFill = part.fill.toLowerCase();
-                    if (sourceFill === '#cbeaf1') return null; // El mar se mantiene blanco papel
-                    const isNeighbour = sourceFill === '#f7d3aa';
-                    return (
-                      <path
-                        key={`base-${part.id}-${index}`}
-                        d={part.d}
-                        fill={sourceFill === 'none' ? 'none' : sourceFill === '#000000' ? '#0f172a' : isNeighbour ? '#f8fafc' : '#ffffff'}
-                        stroke={part.stroke === 'none' ? 'none' : isNeighbour ? '#94a3b8' : '#0f172a'}
-                        strokeWidth={part.strokeWidth}
-                        fillRule={part.fillRule}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    );
-                  })}
-                </g>
-                {/* Límites de Comunidades Autónomas */}
-                <g id="print-spain-communities" transform={`scale(${LAYERED_SPAIN_MAP.sourceScale})`}>
-                  {LAYERED_SPAIN_MAP.communities.map((comm, index) => {
-                    const isLand = comm.fill.toLowerCase() === '#ffffd0' || comm.fill.toLowerCase() === '#e6e6e6';
-                    const fill = comm.fill === 'none' ? 'none' : isLand ? '#ffffff' : '#64748b';
-                    const stroke = comm.stroke === 'none' ? 'none' : '#64748b';
-                    return (
-                      <path
-                        key={`comm-${comm.id}-${index}`}
-                        d={comm.d}
-                        fill={fill}
-                        stroke={stroke}
-                        strokeWidth={comm.strokeWidth || 1.2}
-                        fillRule={comm.fillRule}
-                        strokeDasharray="4 2"
-                      />
-                    );
-                  })}
-                </g>
-                {/* Recuadro Inset de Canarias */}
-                <rect
-                  {...LAYERED_SPAIN_MAP.canariasInsetBox}
-                  fill="none"
-                  stroke="#475569"
-                  strokeWidth="1.5"
-                  rx="4"
-                />
-                <text
-                  x={LAYERED_SPAIN_MAP.canariasInsetBox.x + 10}
-                  y={LAYERED_SPAIN_MAP.canariasInsetBox.y + 18}
-                  fill="#475569"
-                  fontSize="10"
-                  fontWeight="bold"
-                >
-                  CANARIAS
-                </text>
-                {/* Etiquetas de países limítrofes */}
-                <text x="360" y="300" fill="#94a3b8" fontSize="12" letterSpacing="4" fontWeight="600" opacity="0.6">
-                  PORTUGAL
-                </text>
-                <text x="820" y="50" fill="#94a3b8" fontSize="12" letterSpacing="4" fontWeight="600" opacity="0.6">
-                  FRANCIA
-                </text>
+              style={{ aspectRatio: '1200 / 675' }}>
+              <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" className="block w-full h-full">
+                <rect width="1200" height="675" fill="#fff" />
+                <image href="/europe-background.svg" x="205.327" y="0" width="789.346" height="675" preserveAspectRatio="none" />
+                <image href="/europe-country-borders.svg" x="205.327" y="0" width="789.346" height="675" preserveAspectRatio="none" />
                 {/* Real Rivers */}
                 {(selectedCategories.rios || selectedCategories.afluentes) &&
                   activeElements
@@ -309,7 +249,7 @@ export const PrintableMapModal: React.FC<PrintableMapModalProps> = ({
               ))}
             </div>
             <div className="text-[10px] text-slate-400 text-center italic border-t border-slate-100 pt-2">
-              GeoEspaña Junior — Material educativo para el estudio de la geografía física de España
+              GeoEuropa Reto — Material educativo para el estudio de la geografía física de Europa
             </div>
           </div>
         </div>

@@ -104,10 +104,10 @@ export const AtlasStampCelebrationModal: React.FC<AtlasStampCelebrationModalProp
             <div className="w-full h-full rounded-full border-2 border-dashed border-amber-200/60 flex flex-col items-center justify-center relative">
               <Compass className="w-8 h-8 text-amber-100 mb-0.5 animate-spin-slow" />
               <div className="text-[10px] font-black uppercase tracking-widest text-amber-100 leading-tight">
-                SELLO REAL
+                SELLO DEL ATLAS
               </div>
               <div className="text-[8px] font-bold tracking-wider text-amber-200">
-                ATLAS DE ESPAÑA
+                ATLAS DE EUROPA
               </div>
               <div className="text-[9px] font-black bg-amber-900/60 text-amber-200 px-2 py-0.5 rounded-full mt-1">
                 {atlasTotal} / {atlasTotal}
@@ -122,7 +122,7 @@ export const AtlasStampCelebrationModal: React.FC<AtlasStampCelebrationModalProp
             ¡Sello Cartógrafo Conseguido!
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-sm">
-            Has visitado con tu ratón los <span className="font-extrabold text-blue-600 dark:text-blue-400">{totalExplored} accidentes geográficos</span> de España en el Modo Atlas sin saltarte ninguno.
+            Has visitado con tu ratón los <span className="font-extrabold text-blue-600 dark:text-blue-400">{totalExplored} accidentes geográficos</span> de Europa en el Modo Atlas sin saltarte ninguno.
           </p>
         </div>
 

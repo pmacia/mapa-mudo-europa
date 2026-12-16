@@ -21,8 +21,8 @@ export const AchievementsModal: React.FC<AchievementsModalProps> = ({
   const atlasExplorationXp = atlasTotal * GAME_CONFIG.POINTS.ATLAS_DISCOVERY_XP;
 
   const getRankTitle = (xp: number) => {
-    if (xp >= 1000) return 'Catedrático de Geografía Ibérica';
-    if (xp >= 500) return 'Gran Explorador de España';
+    if (xp >= 1000) return 'Maestro de Geografía Europea';
+    if (xp >= 500) return 'Gran Explorador de Europa';
     if (xp >= 250) return 'Cartógrafo Aventurero';
     if (xp >= 100) return 'Geógrafo Junior';
     return 'Novato de la Cartografía';
@@ -111,7 +111,7 @@ export const AchievementsModal: React.FC<AchievementsModalProps> = ({
                 )}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
-                Visita los {atlasTotal} accidentes geográficos de España con el ratón en el Modo Atlas para conseguir el Sello Real y {atlasExplorationXp} puntos de exploración.
+                Visita los {atlasTotal} accidentes geográficos de Europa con el ratón en el Modo Atlas para completar el Atlas y {atlasExplorationXp} puntos de exploración.
               </p>
 
               <div className="mt-2.5 flex items-center gap-3">

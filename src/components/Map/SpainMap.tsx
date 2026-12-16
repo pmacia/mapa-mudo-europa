@@ -47,6 +47,8 @@ export interface MapLayers {
   unidades_relieve: boolean;
   showLabels: boolean;
   labelsByCategory?: Partial<Record<CategoryType, boolean>>;
+  showCountries?: boolean;
+  showRelief?: boolean;
 }
 
 export type MapTheme = 'clasico' | 'fisico_moderno' | 'nocturno';
@@ -379,7 +381,7 @@ export const SpainMap: React.FC<SpainMapProps> = ({
           <button
             onClick={handleResetZoom}
             aria-label="Recentrar mapa"
-            title="Recuperar el encuadre inicial de la península"
+            title="Recuperar el encuadre inicial de Europa"
             className="w-10 h-10 rounded-full bg-primary-fixed dark:bg-blue-950 text-on-primary-fixed dark:text-blue-300 flex items-center justify-center shadow-[0_3px_0_#b4c5ff] dark:shadow-none active:translate-y-0.5 active:scale-95 transition-all cursor-pointer"
           >
             <RotateCcw className="w-4 h-4 text-primary dark:text-blue-400" />
@@ -429,6 +431,13 @@ export const SpainMap: React.FC<SpainMapProps> = ({
         <rect width="1200" height="675" fill={themeStyles.seaBg} pointerEvents="none" />
         <image id="europe-map-base" href="/europe-background.svg" x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y}
           width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height} preserveAspectRatio="none" pointerEvents="none" />
+        {layers.showRelief && !blankMode && <image id="europe-map-relief" href="/europe-relief.svg"
+          x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
+          preserveAspectRatio="none" pointerEvents="none" />}
+        {layers.showCountries && <image id="europe-country-lines"
+          href={blankMode ? "/europe-country-borders.svg" : "/europe-countries.svg"}
+          x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
+          preserveAspectRatio="none" pointerEvents="none" />}
         {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize="11" fontWeight="bold" opacity="0.6">
           <text x="275" y="350" textAnchor="middle">OCÉANO ATLÁNTICO</text>
           <text x="992" y="375" textAnchor="middle">ASIA</text>

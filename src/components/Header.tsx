@@ -147,7 +147,7 @@ export const Header: React.FC<HeaderProps> = ({ currentMode, onModeChange, activ
       if (event.key === 'Escape' && popup) { event.stopPropagation(); setPopup(null); }
     }}>
       <div className="header-line">
-        <div className="header-brand" title="GeoEuropa Junior: Mapa Mudo Interactivo">
+        <div className="header-brand" title="GeoEuropa Reto: Mapa Mudo Interactivo">
           <span>geo<span>europa</span></span>
           <small>{isVectorEditMode ? 'EDICIÓN VECTORIAL' : 'EXPLORA. RECONOCE. DESCUBRE.'}</small>
         </div>

@@ -63,7 +63,7 @@ export default function App() {
   // Accident Filter & Selection State (Active on Map & in Games)
   const [accidentFilters, setAccidentFilters] = useState<AccidentFilterState>({
     rios: true,
-    afluentes: true,
+    afluentes: false,
     montanas: true,
     picos: true,
     costas: true,
@@ -71,6 +71,8 @@ export default function App() {
     islas: true,
     unidades_relieve: true,
     showLabels: true,
+    showCountries: true,
+    showRelief: true,
   });
   const [theme, setTheme] = useState<MapTheme>('clasico');
   const [soundEnabled, setSoundEnabled] = useState(true);

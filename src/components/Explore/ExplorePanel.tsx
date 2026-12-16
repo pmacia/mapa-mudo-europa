@@ -42,13 +42,13 @@ interface ExplorePanelProps {
 }
 const CATEGORY_TABS: { id: CategoryType | 'todos'; label: string; colorClass: string }[] = [
   { id: 'todos', label: 'Todos', colorClass: 'bg-primary text-on-primary shadow-[0_2px_0_#003ea8]' },
-  { id: 'afluentes', label: 'Afluentes', colorClass: 'bg-surface-container text-cyan-600 hover:bg-surface-container-high' },
+  { id: 'afluentes', label: 'Afluentes (ampliación)', colorClass: 'bg-surface-container text-cyan-600 hover:bg-surface-container-high' },
   { id: 'rios', label: 'Ríos', colorClass: 'bg-surface-container text-category-rivers hover:bg-surface-container-high' },
   { id: 'montanas', label: 'Cordilleras', colorClass: 'bg-surface-container text-category-mountains hover:bg-surface-container-high' },
   { id: 'picos', label: 'Picos', colorClass: 'bg-surface-container text-category-peaks hover:bg-surface-container-high' },
   { id: 'costas', label: 'Costas', colorClass: 'bg-surface-container text-category-coasts hover:bg-surface-container-high' },
   { id: 'islas', label: 'Islas', colorClass: 'bg-surface-container text-tertiary hover:bg-surface-container-high' },
-  { id: 'unidades_relieve', label: 'Mesetas', colorClass: 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high' },
+  { id: 'unidades_relieve', label: 'Unidades de relieve', colorClass: 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high' },
   { id: 'mares', label: 'Mares', colorClass: 'bg-surface-container text-category-rivers hover:bg-surface-container-high' },
 ];
 export const ExplorePanel: React.FC<ExplorePanelProps> = ({
@@ -142,21 +142,21 @@ export const ExplorePanel: React.FC<ExplorePanelProps> = ({
               Atlas interactivo
             </span>
             <h2 className="font-headline-md text-base sm:text-lg text-on-surface dark:text-white leading-tight">
-              Explora España.
+              Explora Europa.
             </h2>
           </div>
           {atlasStampUnlocked ? (
             <button
               onClick={onOpenStampModal}
               className="flex items-center gap-1 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-[10px] font-black px-2 py-0.5 rounded-lg shadow-xs cursor-pointer transition-transform ml-1"
-              title="¡Sello Real Conseguido! Pulsa para ver"
+              title="¡Sello del Atlas conseguido! Pulsa para ver"
             >
-              <span>🎖️ Sello Real</span>
+              <span>🎖️ Sello del Atlas</span>
             </button>
           ) : (
             <div
               className="text-[10px] text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/70 border border-amber-300 dark:border-amber-800 px-2 py-0.5 rounded-lg ml-1 font-semibold"
-              title={`Visita los ${GEO_ELEMENTS.length} accidentes para ganar el Sello Real`}
+              title={`Visita los ${GEO_ELEMENTS.length} accidentes para completar el Atlas`}
             >
               🎖️ Sello a los {GEO_ELEMENTS.length}
             </div>
@@ -214,7 +214,7 @@ export const ExplorePanel: React.FC<ExplorePanelProps> = ({
             </p>
             <div className="mt-1 flex items-center justify-between">
               <span className="font-label-caps text-[10px] text-on-tertiary-container">
-                Sello Cartográfico España 🏅
+                Sello Cartográfico de Europa 🏅
               </span>
               <button
                 onClick={onStartDailyChallenge}
@@ -234,7 +234,7 @@ export const ExplorePanel: React.FC<ExplorePanelProps> = ({
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Buscar picos, golfos o afluentes..."
+            placeholder="Buscar ríos, cordilleras, islas..."
             className="w-full bg-surface-container-lowest dark:bg-slate-900 text-on-surface dark:text-white font-body-base text-xs pl-10 pr-8 py-2.5 rounded-DEFAULT shadow-[0_2px_0_#cbd5e1] dark:shadow-none border border-slate-200/80 dark:border-slate-800 outline-none focus:ring-2 focus:ring-primary"
           />
           {searchTerm && (

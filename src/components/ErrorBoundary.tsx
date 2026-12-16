@@ -48,7 +48,7 @@ export class ErrorBoundary extends Component<Props, State> {
               className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm"
             >
               <RefreshCw className="w-4 h-4" />
-              <span>Recargar GeoEspaña Junior</span>
+              <span>Recargar GeoEuropa Reto</span>
             </button>
           </div>
         </div>

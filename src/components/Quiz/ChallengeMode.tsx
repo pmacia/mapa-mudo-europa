@@ -790,7 +790,7 @@ export const ChallengeMode: React.FC<ChallengeModeProps> = ({
                   {currentQuestion.subCategory || currentQuestion.category}
                 </span>
                 <span className="text-primary-fixed font-label-caps text-[9px] uppercase font-bold">
-                  1º ESO • Relieve Peninsular
+                  1º ESO • Geografía de Europa
                 </span>
               </div>
 

@@ -96,7 +96,7 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                 </span>
               </div>
               <p className="manual-subtitle">
-                GeoEspaña Junior · Reglas pedagógicas, controles de teclado, sistema de puntuación y cartografía
+                GeoEuropa Reto · Guía de juego, controles, puntuación y cartografía
               </p>
             </div>
           </div>
@@ -225,7 +225,7 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                       </span>
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">
-                      Se te pide encontrar un accidente concreto (ej. <em>"Localiza el Río Ebro"</em>) y debes hacer clic directamente sobre él en el mapa físico mudo.
+                      Se te pide encontrar un accidente concreto (ej. <em>"Localiza el Danubio"</em>) y debes hacer clic directamente sobre él en el mapa físico mudo.
                     </p>
                     <div className="bg-white dark:bg-slate-900/80 p-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 mb-3 text-xs space-y-1.5">
                       <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
@@ -497,7 +497,7 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                     { rank: 'Junior', xp: '100 - 249 XP', color: 'border-blue-300 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300' },
                     { rank: 'Cartógrafo', xp: '250 - 499 XP', color: 'border-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' },
                     { rank: 'Gran Explorador', xp: '500 - 999 XP', color: 'border-purple-300 bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300' },
-                    { rank: 'Catedrático', xp: '1.000+ XP', color: 'border-amber-400 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200' },
+                    { rank: 'Maestro del Atlas', xp: '1.000+ XP', color: 'border-amber-400 bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200' },
                   ].map((r, i) => (
                     <div key={i} className={`p-3 rounded-2xl border flex flex-col items-center text-center shadow-xs ${r.color}`}>
                       <span className="text-xs font-black">{r.rank}</span>
@@ -515,7 +515,7 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                     { icon: '🌊', title: 'Maestro de Ríos', desc: `Acierta al menos ${GAME_CONFIG.BADGE_REQUIREMENTS.RIOS_COUNT} ríos o afluentes` },
                     { icon: '🏔️', title: 'Conquistador de Cumbres', desc: `Ubica ${GAME_CONFIG.BADGE_REQUIREMENTS.MONTANAS_PICOS_COUNT} cordilleras o picos principales` },
                     { icon: '🏖️', title: 'Centinela Costero', desc: `Identifica ${GAME_CONFIG.BADGE_REQUIREMENTS.COSTAS_COUNT} cabos, golfos o rías del litoral` },
-                    { icon: '🏝️', title: 'Navegante Insular', desc: `Domina Baleares y Canarias con ${GAME_CONFIG.BADGE_REQUIREMENTS.ISLAS_COUNT} aciertos de islas` },
+                    { icon: '🏝️', title: 'Navegante Insular', desc: `Domina las islas europeas con ${GAME_CONFIG.BADGE_REQUIREMENTS.ISLAS_COUNT} aciertos de islas` },
                     { icon: '⚡', title: 'Racha Imparable', desc: `Consigue una racha continua de ${GAME_CONFIG.BADGE_REQUIREMENTS.STREAK_COUNT} aciertos sin fallos` },
                     { icon: '📜', title: 'Sello del Explorador', desc: `Explora los ${elements.length} accidentes geográficos en el Atlas` },
                   ].map((b, i) => (
@@ -608,7 +608,7 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Desglose de Accidentes Geográficos ({elements.length} Elementos)</h4>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                   <div className="p-2.5 bg-blue-50 dark:bg-blue-950/40 rounded-2xl border border-blue-200 dark:border-blue-900/40 font-medium">
-                    🌊 <strong>{count('rios')} ríos y {count('afluentes')} afluentes:</strong> los ríos principales y sus tributarios se filtran por separado. Entre los afluentes están el Sil (Miño), Esla (Duero), Jarama (Tajo), Genil (Guadalquivir) y Segre (Ebro). El Cinca desemboca en el Segre. Los nuevos afluentes tienen recorridos didácticos simplificados que puedes ajustar en el editor.
+                    🌊 <strong>{count('rios')} ríos y {count('afluentes')} afluentes:</strong> los ríos principales y algunos afluentes europeos se filtran por separado. Son un contenido de ampliación y sus recorridos simplificados se pueden ajustar en el editor.
                   </div>
                   <div className="p-2.5 bg-amber-50 dark:bg-amber-950/40 rounded-2xl border border-amber-200 dark:border-amber-900/40 font-medium">
                     🏔️ <strong>{count('montanas')} Cordilleras:</strong> Pirineos, Sistema Central, Ibérico, Béticas, Subbética, Penibética, Sierra Nevada, Montes de León...
@@ -620,13 +620,13 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                     🏖️ <strong>{count('costas')} Costas y Cabos:</strong> Cabo de Gata, Finisterre, Estaca de Bares, Creus, Peñas, Golfos de Valencia y Cádiz...
                   </div>
                   <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-900/40 font-medium">
-                    🏝️ <strong>{count('islas')} Islas:</strong> Baleares (Mallorca, Menorca, Ibiza...) y Canarias (Tenerife, Gran Canaria, Lanzarote...)
+                    🏝️ <strong>{count('islas')} Islas:</strong> Gran Bretaña, Irlanda, Sicilia, Cerdeña, Creta y otras islas europeas
                   </div>
                   <div className="p-2.5 bg-yellow-50 dark:bg-yellow-950/40 rounded-2xl border border-yellow-200 dark:border-yellow-900/40 font-medium">
-                    🏞️ <strong>{count('unidades_relieve')} Unidades de relieve:</strong> Submesetas Norte y Sur y depresiones del Ebro y Guadalquivir.
+                    🏞️ <strong>{count('unidades_relieve')} Unidades de relieve:</strong> Llanuras, mesetas y cuencas destacadas de Europa.
                   </div>
                   <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/40 rounded-2xl border border-indigo-200 dark:border-indigo-900/40 font-medium">
-                    🏛️ <strong>17 CC.AA. y Provincias:</strong> Líneas divisorias administrativas opcionales conmutables.
+                    🏛️ <strong>Países de Europa:</strong> Fronteras políticas opcionales conmutables.
                   </div>
                   <div className="p-2.5 bg-purple-50 dark:bg-purple-950/40 rounded-2xl border border-purple-200 dark:border-purple-900/40 font-medium">
                     🏷️ <strong>Rótulos de Nombres:</strong> En Capas, Textos por tipo de accidente permite elegir los nombres de cada categoría. El interruptor global activa o desactiva los textos conservando esa selección. Los tipos sin capa activa quedan en gris y bloqueados.
@@ -684,7 +684,7 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                   </div>
                   <div className="mt-4 pt-3 border-t border-blue-200 dark:border-blue-900">
                     <p className="text-[11px] text-blue-700 dark:text-blue-400 font-semibold">
-                      💡 Consejo pedagógico: Ideal para evaluación inicial diagnóstica al inicio de curso y para pruebas sumativas de Geografía física en 1º y 2º de ESO.
+                      💡 Consejo pedagógico: Ideal para evaluación inicial diagnóstica al inicio de curso y para pruebas sumativas de Geografía física en 1.º de ESO, con contenidos ampliables para otros cursos.
                     </p>
                   </div>
                 </div>
@@ -698,68 +698,36 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
               <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
                 <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-amber-500" />
-                  Estrategias Nemotécnicas para Memorizar el Mapa de España
+                  Pistas para recordar la geografía de Europa
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                  Reglas nemotécnicas y agrupaciones lógicas para estudiantes de 1º y 2º de la ESO.
+                  Pistas y agrupaciones para estudiar la geografía de Europa, especialmente en 1.º de ESO.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* Ríos */}
                 <div className="bg-blue-50/60 dark:bg-slate-800/80 p-4 rounded-2xl border border-blue-200 dark:border-slate-700">
-                  <h4 className="font-bold text-sm text-blue-900 dark:text-blue-300 mb-2 flex items-center gap-1.5">
-                    <span>🌊</span> La Regla de los Ríos
-                  </h4>
+                  <h4 className="font-bold text-sm text-blue-900 dark:text-blue-300 mb-2">🌊 Ríos y vertientes</h4>
                   <ul className="text-xs space-y-2 text-slate-600 dark:text-slate-300">
-                    <li>
-                      <strong>Vertiente Atlántica (Norte a Sur):</strong>
-                      <p className="font-semibold text-blue-600 dark:text-blue-400 mt-0.5">Miño → Duero → Tajo → Guadiana → Guadalquivir</p>
-                      <span className="text-[11px] text-slate-500">Recuerda: El Tajo es el más largo y el Guadiana "aparece y desaparece".</span>
-                    </li>
-                    <li>
-                      <strong>Vertiente Mediterránea:</strong>
-                      <p className="font-semibold text-blue-600 dark:text-blue-400 mt-0.5">Ebro → Turia → Júcar → Segura</p>
-                      <span className="text-[11px] text-slate-500">El Ebro nace en Fontibre y desemboca en el mar Mediterráneo.</span>
-                    </li>
+                    <li><strong>Danubio:</strong> recorre Europa central y desemboca en el mar Negro.</li>
+                    <li><strong>Volga:</strong> el gran río de la llanura oriental; desemboca en el mar Caspio.</li>
+                    <li><strong>Rin y Ródano:</strong> el primero llega al mar del Norte y el segundo al Mediterráneo.</li>
                   </ul>
                 </div>
-
-                {/* Relieve */}
                 <div className="bg-amber-50/60 dark:bg-slate-800/80 p-4 rounded-2xl border border-amber-200 dark:border-slate-700">
-                  <h4 className="font-bold text-sm text-amber-900 dark:text-amber-300 mb-2 flex items-center gap-1.5">
-                    <span>🏔️</span> El Relieve en 3 Bloques
-                  </h4>
+                  <h4 className="font-bold text-sm text-amber-900 dark:text-amber-300 mb-2">🏔️ Grandes formas del relieve</h4>
                   <ul className="text-xs space-y-2 text-slate-600 dark:text-slate-300">
-                    <li>
-                      <strong>1. La Meseta Central:</strong> El <em>Sistema Central</em> separa las submesetas Norte y Sur. Los <em>Montes de Toledo</em> separan las cuencas del Tajo y del Guadiana en la submeseta Sur.
-                    </li>
-                    <li>
-                      <strong>2. Rebordes de la Meseta:</strong> Montes de León, Cordillera Cantábrica, Sistema Ibérico y Sierra Morena.
-                    </li>
-                    <li>
-                      <strong>3. Sistemas Exteriores:</strong> Pirineos, Cordillera Costero-Catalana y Sistemas Béticos (Subbética y Penibética con Sierra Nevada).
-                    </li>
+                    <li><strong>Norte y este:</strong> predominan relieves antiguos y grandes llanuras.</li>
+                    <li><strong>Sur y centro:</strong> se elevan cordilleras jóvenes como los Alpes, los Pirineos y los Cárpatos.</li>
+                    <li><strong>Entre montañas:</strong> destacan llanuras y cuencas como la Padana y la Panónica.</li>
                   </ul>
                 </div>
-
-                {/* Costas */}
                 <div className="bg-emerald-50/60 dark:bg-slate-800/80 p-4 rounded-2xl border border-emerald-200 dark:border-slate-700">
-                  <h4 className="font-bold text-sm text-emerald-900 dark:text-emerald-300 mb-2 flex items-center gap-1.5">
-                    <span>🏖️</span> Puntos Extremos y Picos
-                  </h4>
+                  <h4 className="font-bold text-sm text-emerald-900 dark:text-emerald-300 mb-2">🌍 Costas, mares y cumbres</h4>
                   <ul className="text-xs space-y-2 text-slate-600 dark:text-slate-300">
-                    <li>
-                      <strong>Los 3 grandes gigantes:</strong>
-                      <p className="text-[11px] text-slate-700 dark:text-slate-300 mt-0.5">
-                        1º <strong>Teide (3.718m)</strong> en Tenerife.<br/>
-                        2º <strong>Mulhacén (3.479m)</strong> en Sierra Nevada.<br/>
-                        3º <strong>Aneto (3.404m)</strong> en los Pirineos.
-                      </p>
-                    </li>
-                    <li>
-                      <strong>Cabos clave:</strong> Estaca de Bares (extremo norte), Finisterre (oeste atlántico), Cabo de Creus (extremo oriental) y Cabo de Gata (sureste).
-                    </li>
+                    <li><strong>Al sur:</strong> el Mediterráneo separa Europa de África; al norte se abre el océano Ártico.</li>
+                    <li><strong>Estrechos:</strong> el canal de la Mancha separa Gran Bretaña del continente.</li>
+                    <li><strong>Cumbres:</strong> Mont Blanc en los Alpes y Elbrús en el Cáucaso son referencias destacadas del relieve europeo.</li>
                   </ul>
                 </div>
               </div>
@@ -817,7 +785,7 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                 <div className="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
                   <div>
                     <h4 className="font-bold text-sm text-slate-900 dark:text-white mb-2">Preparar una sesión de estudio</h4>
-                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-xs mb-3">Abre Capas y elige los tipos de accidentes o un grupo recomendado: ríos y afluentes, relieve, o costas e islas. Empieza en el Atlas con los nombres que necesites y pasa después a Ubicar o Quiz para practicar sin ellos.</p>
+                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-xs mb-3">Abre Capas y elige los accidentes que quieras estudiar: ríos, relieve, costas e islas. Los afluentes están disponibles como ampliación. Empieza en el Atlas con los nombres que necesites y pasa después a Ubicar o Quiz para practicar sin ellos.</p>
                     <p className="text-slate-500 dark:text-slate-400 text-xs">En contrarreloj, los nombres se ocultan al entrar. Ocultar el marcador o abrir el manual no pausa el reloj: termina la partida o cambia de modo si necesitas detenerte.</p>
                   </div>
                 </div>
@@ -830,7 +798,7 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
         {/* Modal Footer */}
         <div className="manual-footer">
           <div className="manual-footer-brand">
-            <strong>GeoEspaña Junior</strong> · Geografía física interactiva de España (v2.0)
+            <strong>GeoEuropa Reto</strong> · Geografía física interactiva de Europa
           </div>
 
           <div className="flex items-center gap-2">

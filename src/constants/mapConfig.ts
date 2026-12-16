@@ -1,12 +1,12 @@
 /**
- * Configuración centralizada para el mapa de España (zoom, límites y navegación).
+ * Configuración centralizada del zoom y la navegación del mapa europeo.
  * Elimina números mágicos y facilita el ajuste de la escala inicial y la interacción.
  */
 
 export const MAP_CONFIG = {
   ZOOM: {
-    INITIAL: 0.75, // Zoom inicial al cargar el mapa o cambiar de modo
-    RESET: 0.75,   // Nivel de zoom aplicado al pulsar el botón de recentrado
+    INITIAL: 1.0, // Aprovecha el encuadre calculado para cada pantalla
+    RESET: 1.0,   // Nivel de zoom aplicado al pulsar el botón de recentrado
     MIN: 0.5,      // Límite mínimo de zoom (alejamiento máximo)
     MAX: 4.0,      // Límite máximo de zoom (acercamiento máximo)
     STEP: 0.16,    // Incremento o decremento por cada pulsación en los botones +/-

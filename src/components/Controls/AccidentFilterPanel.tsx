@@ -12,7 +12,6 @@ import {
   Waves, 
   Sparkles, 
   Map as MapIcon, 
-  Building2,
   SlidersHorizontal,
   CheckCircle2,
   Eye,
@@ -30,8 +29,8 @@ export interface AccidentFilterState {
   unidades_relieve: boolean;
   showLabels: boolean;
   labelsByCategory?: Partial<Record<CategoryType, boolean>>;
-  showCommunities?: boolean;
-  showProvinces?: boolean;
+  showCountries?: boolean;
+  showRelief?: boolean;
 }
 interface AccidentFilterPanelProps {
   isOpen: boolean;
@@ -56,7 +55,7 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
   categoryCounts,
 }) => {
   const [activePreset, setActivePreset] = useState<'todos' | 'rios' | 'relieve' | 'costas' | null>(() =>
-    filters.rios && filters.afluentes && filters.montanas && filters.picos && filters.costas &&
+    filters.rios && !filters.afluentes && filters.montanas && filters.picos && filters.costas &&
     filters.mares && filters.islas && filters.unidades_relieve ? 'todos' : null
   );
 
@@ -83,15 +82,15 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
   }[] = [
     {
       key: 'rios',
-      label: 'Ríos de España',
-      countLabel: `${categoryCounts.rios ?? 0} ríos (Tajo, Ebro, Duero...)`,
+      label: 'Ríos y grandes ríos europeos',
+      countLabel: `${categoryCounts.rios ?? 0} ríos (Danubio, Rin, Volga...)`,
       icon: <Droplet className="w-5 h-5 text-category-rivers" />,
       badgeClass: 'bg-category-rivers/15 text-category-rivers',
       borderClass: 'border-category-rivers/40',
     },
     {
       key: 'afluentes',
-      label: 'Afluentes',
+      label: 'Afluentes (ampliación)',
       countLabel: 'Ríos que desembocan en otros ríos',
       icon: <Droplet className="w-5 h-5 text-cyan-600" />,
       badgeClass: 'bg-cyan-100 text-cyan-800',
@@ -99,7 +98,7 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
     },
     {
       key: 'montanas',
-      label: 'Cordilleras y Relieve',
+      label: 'Cordilleras y sistemas montañosos',
       countLabel: `${categoryCounts.montanas ?? 0} cordilleras y sierras`,
       icon: <Mountain className="w-5 h-5 text-category-mountains" />,
       badgeClass: 'bg-category-mountains/15 text-category-mountains',
@@ -108,7 +107,7 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
     {
       key: 'picos',
       label: 'Picos y Cumbres',
-      countLabel: 'Teide, Mulhacén, Aneto...',
+      countLabel: 'Elbrús, Mont Blanc, Etna...',
       icon: <Triangle className="w-5 h-5 text-category-peaks" />,
       badgeClass: 'bg-category-peaks/15 text-category-peaks',
       borderClass: 'border-category-peaks/40',
@@ -131,16 +130,16 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
     },
     {
       key: 'islas',
-      label: 'Islas Baleares y Canarias',
-      countLabel: `${categoryCounts.islas ?? 0} islas (inc. La Graciosa y Cabrera)`,
+      label: 'Islas y archipiélagos de Europa',
+      countLabel: `${categoryCounts.islas ?? 0} islas europeas`,
       icon: <Palmtree className="w-5 h-5 text-tertiary" />,
       badgeClass: 'bg-tertiary/15 text-tertiary',
       borderClass: 'border-tertiary/40',
     },
     {
       key: 'unidades_relieve',
-      label: 'Mesetas y Depresiones',
-      countLabel: 'Submesetas y Depresiones Ebro/Guadalquivir',
+      label: 'Llanuras, mesetas y cuencas',
+      countLabel: 'Grandes unidades del relieve europeo',
       icon: <Layers className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
       badgeClass: 'bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300',
       borderClass: 'border-purple-300 dark:border-purple-800',
@@ -158,7 +157,7 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1 bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-label-caps text-[10px] uppercase font-bold">
                 <SlidersHorizontal className="w-3.5 h-3.5" />
-                Personalización Curricular PDI
+                Capas de estudio · Europa
               </span>
               <span className="text-on-surface-variant font-label-caps text-[10px] uppercase">
                 • LOMLOE 1º ESO
@@ -195,7 +194,7 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
                 className={presetButtonClass('todos')}
               >
                 <Check className="w-3.5 h-3.5" />
-                <span>Oficial 1º ESO (Todos)</span>
+                <span>Todas las categorías</span>
               </button>
               <button
                 onClick={() => applyPreset('rios')}
@@ -211,7 +210,7 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
                 className={presetButtonClass('relieve')}
               >
                 <Mountain className="w-3.5 h-3.5 text-category-mountains" />
-                <span>Relieve Peninsular</span>
+                <span>Relieve de Europa</span>
               </button>
               <button
                 onClick={() => applyPreset('costas')}
@@ -273,61 +272,23 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
               Base Cartográfica y División Política
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {/* Comunidades Autónomas */}
-              <button
-                onClick={() => onToggleFilter('showCommunities')}
-                className={`p-3 rounded-DEFAULT border text-left flex items-center justify-between gap-2.5 transition-all cursor-pointer ${
-                  filters.showCommunities
-                    ? 'border-primary/40 bg-surface-container-lowest dark:bg-slate-800 shadow-[0_2px_0_#cbd5e1]'
-                    : 'bg-surface-container-low/60 dark:bg-slate-800/40 text-slate-400 border-transparent opacity-60'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                    <MapIcon className="w-5 h-5" />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-headline-md text-xs sm:text-sm font-bold text-on-surface dark:text-white">
-                      Comunidades Autónomas
-                    </span>
-                    <span className="font-body-sm text-[11px] text-on-surface-variant dark:text-slate-400">
-                      17 CC.AA. y ciudades autónomas
-                    </span>
-                  </div>
-                </div>
-                <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-all ${
-                  filters.showCommunities ? 'bg-primary text-on-primary border-primary shadow-xs' : 'border-slate-300 dark:border-slate-600'
-                }`}>
-                  {filters.showCommunities && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-                </div>
+              {/* Países de Europa */}
+              <button onClick={() => onToggleFilter('showCountries')} aria-pressed={filters.showCountries}
+                className={`p-3 rounded-DEFAULT border text-left flex items-center justify-between gap-2.5 transition-all cursor-pointer ${filters.showCountries ? 'border-primary/40 bg-surface-container-lowest dark:bg-slate-800 shadow-[0_2px_0_#cbd5e1]' : 'bg-surface-container-low/60 dark:bg-slate-800/40 text-slate-400 border-transparent opacity-60'}`}>
+                <div className="flex items-center gap-3"><div className="p-2 rounded-lg bg-primary/10 text-primary"><MapIcon className="w-5 h-5" /></div>
+                  <div className="flex flex-col"><span className="font-headline-md text-xs sm:text-sm font-bold text-on-surface dark:text-white">Países de Europa</span>
+                    <span className="font-body-sm text-[11px] text-on-surface-variant dark:text-slate-400">Fronteras políticas</span></div></div>
+                <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-all ${filters.showCountries ? 'bg-primary text-on-primary border-primary shadow-xs' : 'border-slate-300 dark:border-slate-600'}`}>
+                  {filters.showCountries && <Check className="w-3.5 h-3.5 stroke-[3]" />}</div>
               </button>
-              {/* Provincias */}
-              <button
-                onClick={() => onToggleFilter('showProvinces')}
-                className={`p-3 rounded-DEFAULT border text-left flex items-center justify-between gap-2.5 transition-all cursor-pointer ${
-                  filters.showProvinces
-                    ? 'border-primary/40 bg-surface-container-lowest dark:bg-slate-800 shadow-[0_2px_0_#cbd5e1]'
-                    : 'bg-surface-container-low/60 dark:bg-slate-800/40 text-slate-400 border-transparent opacity-60'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-primary/10 text-primary">
-                    <Building2 className="w-5 h-5" />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-headline-md text-xs sm:text-sm font-bold text-on-surface dark:text-white">
-                      Provincias de España
-                    </span>
-                    <span className="font-body-sm text-[11px] text-on-surface-variant dark:text-slate-400">
-                      50 límites provinciales oficiales
-                    </span>
-                  </div>
-                </div>
-                <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-all ${
-                  filters.showProvinces ? 'bg-primary text-on-primary border-primary shadow-xs' : 'border-slate-300 dark:border-slate-600'
-                }`}>
-                  {filters.showProvinces && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-                </div>
+              {/* Relieve sombreado de fondo */}
+              <button onClick={() => onToggleFilter('showRelief')} aria-pressed={filters.showRelief}
+                className={`p-3 rounded-DEFAULT border text-left flex items-center justify-between gap-2.5 transition-all cursor-pointer ${filters.showRelief ? 'border-primary/40 bg-surface-container-lowest dark:bg-slate-800 shadow-[0_2px_0_#cbd5e1]' : 'bg-surface-container-low/60 dark:bg-slate-800/40 text-slate-400 border-transparent opacity-60'}`}>
+                <div className="flex items-center gap-3"><div className="p-2 rounded-lg bg-amber-500/10 text-amber-700"><Mountain className="w-5 h-5" /></div>
+                  <div className="flex flex-col"><span className="font-headline-md text-xs sm:text-sm font-bold text-on-surface dark:text-white">Relieve de fondo</span>
+                    <span className="font-body-sm text-[11px] text-on-surface-variant dark:text-slate-400">Imagen física sombreada</span></div></div>
+                <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-all ${filters.showRelief ? 'bg-primary text-on-primary border-primary shadow-xs' : 'border-slate-300 dark:border-slate-600'}`}>
+                  {filters.showRelief && <Check className="w-3.5 h-3.5 stroke-[3]" />}</div>
               </button>
             </div>
           </div>
@@ -338,7 +299,7 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
             </span>
             <button
               aria-label="Mostrar textos en el mapa"
-              title={filters.showLabels ? 'Ocultar todos los textos conservando la selección por tipos' : 'Mostrar los textos de los tipos seleccionados'}
+              title={filters.showLabels ? 'Ocultar los nombres y los rellenos del mapa para practicar' : 'Mostrar los textos de los tipos seleccionados'}
               aria-pressed={filters.showLabels}
               onClick={() => onToggleFilter('showLabels')}
               className={`w-full p-3 rounded-DEFAULT border text-left flex items-center justify-between gap-3 transition-all cursor-pointer ${
@@ -356,7 +317,7 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
                     {filters.showLabels ? 'Etiquetas y Topónimos Visibles' : 'Modo Mapa Mudo Escolar Puro (Sin nombres)'}
                   </span>
                   <span className="font-body-sm text-[11px] opacity-80">
-                    {filters.showLabels ? 'Muestra nombres de ríos, montañas y cabos para estudio' : 'Oculta nombres para evaluar memoria geográfica'}
+                    {filters.showLabels ? 'Muestra nombres y topónimos para estudiar' : 'Oculta nombres y rellenos geográficos para practicar'}
                   </span>
                 </div>
               </div>

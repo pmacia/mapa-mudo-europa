@@ -29,7 +29,7 @@ Validación final: 15 pruebas de lógica, comprobaciones de navegador de la inte
 
 Las pruebas táctiles usan emulación de Chrome; queda pendiente la comprobación en dispositivos físicos, especialmente las áreas seguras de iOS. La compilación mantiene los avisos existentes de Vite sobre `__dirname` y el tamaño del paquete JavaScript.
 
-La revisión de visibilidad centralizada comprueba el menú dinámico, la alineación de su flecha, pulsación larga/cancelada, el ojo sincronizado con todos los elementos y el encuadre estable al abrir o cerrar fichas. El mapa llena la ventana en ambas orientaciones; el zoom inicial encuadra la península con 16 px de margen, limitado por ancho y altura. Alejar permite recuperar los archipiélagos y el desplazamiento admite ratón y tacto.
+La revisión de visibilidad centralizada comprueba el menú dinámico, la alineación de su flecha, pulsación larga/cancelada, el ojo sincronizado con todos los elementos y el encuadre estable al abrir o cerrar fichas. El mapa llena la ventana en ambas orientaciones; el zoom inicial encuadra Europa con 16 px de margen, limitado por ancho y altura. El desplazamiento y el zoom admiten ratón y tacto.
 
 La revisión independiente de esta segunda iteración detectó y verificó tres correcciones: desplazamiento del fondo en edición (sin interferir con los tiradores), acceso real a los botones de zoom sobre el quiz vertical e inclusión de Portugal en el encuadre inicial. `map-interactions.mjs` reprodujo los tres problemas antes de corregirlos y pasa después de los cambios.
 

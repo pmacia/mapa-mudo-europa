@@ -1,14 +1,12 @@
-# GeoEspaña Junior · Mapa mudo interactivo
+# GeoEuropa Reto · Mapa mudo interactivo
 
-![Banner de GeoEspaña Junior con vistas de la aplicación en ordenador, tableta y móvil](src/assets/images/geoespana_v2_screenshot.jpg)
-
-Aplicación educativa para explorar la geografía física de España y practicar con retos de localización, identificación y contrarreloj. Incluye un editor de accidentes geográficos, fichas imprimibles y una guía didáctica integrada.
+Aplicación educativa, pensada sobre todo para 1.º de ESO, para explorar la geografía física de Europa y practicar con retos de localización, identificación y contrarreloj. Incluye un editor de accidentes geográficos, fichas imprimibles y una guía didáctica integrada.
 
 Construida con React 19, TypeScript, Vite 8 y Tailwind CSS 4. Funciona en el navegador, con controles para ordenador, tableta y móvil en orientación vertical u horizontal.
 
 ## Interfaz y controles
 
-El mapa vectorial ocupa el fondo de la pantalla. Las barras y los paneles flotan sobre él con superficies traslúcidas; abrirlos u ocultarlos no modifica el tamaño del mapa. El encuadre inicial muestra la península aprovechando el espacio disponible. Se puede ampliar, reducir y desplazar para explorar también los archipiélagos.
+El mapa vectorial ocupa el fondo de la pantalla. Las barras y los paneles flotan sobre él con superficies traslúcidas; abrirlos u ocultarlos no modifica el tamaño del mapa. El encuadre inicial adapta el mapa europeo al espacio disponible. Se puede ampliar, reducir y desplazar para explorar sus regiones e islas.
 
 - **Gestos táctiles:** arrastra con un dedo para desplazarte y separa o junta dos dedos sobre el mapa para acercar o alejar. El zoom sigue el punto entre los dedos; los paneles conservan sus controles y desplazamiento propios. También puedes utilizar los botones + y −.
 - **Temas:** Clásico · Claro, Relieve Moderno · Claro y Modo Nocturno.
@@ -45,7 +43,7 @@ El juego incluye niveles, medallas, rachas y resultados. La nota sobre diez se c
 
 ## Cartografía y capas
 
-El catálogo distingue **ríos, afluentes, montañas, picos, costas, mares, islas y unidades de relieve**. Los afluentes mantienen una relación con su río receptor, que también puede ser otro afluente; por ejemplo, Cinca → Segre → Ebro. Consulta los criterios y relaciones en [Afluentes](docs/tributaries.md).
+El catálogo distingue **ríos, afluentes de ampliación, montañas, picos, costas, mares, islas y unidades de relieve**. Los afluentes se muestran opcionalmente y se pueden practicar por separado; entre los incluidos están Tisza → Danubio y Oka → Volga. Consulta [Afluentes](docs/tributaries.md).
 
 El menú de capas permite:
 
@@ -53,7 +51,8 @@ El menú de capas permite:
 - Mostrar u ocultar globalmente los nombres para usar el mapa mudo.
 - Elegir las etiquetas de cada categoría por separado. Una categoría desactivada aparece en gris y no permite activar sus etiquetas.
 - Mantener la selección individual de etiquetas al ocultarlas globalmente.
-- Mostrar límites autonómicos y provinciales.
+- Mostrar u ocultar las fronteras entre países y el relieve sombreado.
+- En el modo mudo, ocultar los rellenos geográficos y mantener las líneas de costa y fronteras.
 
 La base incluye el realce azul de la línea de costa y una rosa de los vientos adaptada al tema. Los temas son representaciones vectoriales, sin imágenes de satélite.
 
@@ -85,8 +84,8 @@ Copiar y pegar accidentes se aplica fuera de los campos de texto, donde se conse
 Necesitas **Node.js 22.12 o posterior** y npm. No se necesita una cuenta ni una clave de API para utilizar los modos actuales de la aplicación.
 
 ```bash
-git clone https://github.com/pmacia/mapa-mudo.git
-cd mapa-mudo
+git clone https://github.com/pmacia/mapa-mudo-europa.git
+cd mapa-mudo-europa
 npm ci
 npm run dev
 ```
@@ -103,7 +102,7 @@ npm run build
 npm run preview
 ```
 
-`lint` comprueba los tipos de TypeScript; `build` genera la aplicación en `dist/`; `preview` sirve esa compilación para comprobarla localmente.
+`lint` comprueba el código y los tipos de TypeScript; `build` genera la aplicación en `dist/`; `preview` sirve esa compilación para comprobarla localmente.
 
 Publica el contenido de `dist/` en un alojamiento estático con HTTPS. El servidor de desarrollo y `preview` no sustituyen a un alojamiento de producción. La configuración actual usa rutas de recursos desde la raíz del dominio: si se publica bajo una subcarpeta, hay que adaptar la base de Vite y las rutas de los recursos de instalación antes de compilar.
 
@@ -111,7 +110,7 @@ Subir cambios a GitHub conserva el código; por sí solo no publica una nueva ve
 
 ### Instalar desde el navegador como web app
 
-Abre primero la dirección publicada de GeoEspaña en el navegador. La aplicación incluye un manifiesto e iconos de instalación para abrirse en una ventana independiente cuando el navegador lo permite.
+Abre primero la dirección publicada de GeoEuropa Reto en el navegador. La aplicación incluye un manifiesto e iconos de instalación para abrirse en una ventana independiente cuando el navegador lo permite.
 
 | Dispositivo y navegador | Pasos |
 | --- | --- |
@@ -121,7 +120,7 @@ Abre primero la dirección publicada de GeoEspaña en el navegador. La aplicaci�
 | **Android · Chrome** | Menú **⋮ → Instalar y crear acceso directo → Instalar** y sigue las instrucciones. El texto puede variar según la versión. [Ayuda de Chrome para Android](https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=es). |
 | **iPhone / iPad · Safari** | Abre **Compartir → Añadir a pantalla de inicio**. Si aparece **Abrir como app web**, actívalo y pulsa **Añadir**. [Ayuda de Apple](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios), [compatibilidad de Safari](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/). |
 
-Después, abre GeoEspaña desde su icono en el escritorio, el Dock, el menú de aplicaciones o la pantalla de inicio. Si el navegador solo ofrece crear un acceso directo, este puede abrir el sitio en una pestaña en lugar de una ventana independiente.
+Después, abre GeoEuropa Reto desde su icono en el escritorio, el Dock, el menú de aplicaciones o la pantalla de inicio. Si el navegador solo ofrece crear un acceso directo, este puede abrir el sitio en una pestaña en lugar de una ventana independiente.
 
 **La instalación no añade funcionamiento sin conexión.** Actualmente no se incluye un service worker ni una caché offline gestionada por la aplicación. Mantén acceso a la dirección donde esté alojada; una instalación basada en un servidor local depende de que ese servidor siga disponible.
 
