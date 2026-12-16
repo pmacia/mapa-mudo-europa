@@ -1,6 +1,6 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { GeoElement, CategoryType } from '../../types/geography';
-import { EUROPE_MAP_FRAME } from '../../data/europeMapConfig';
+import { EUROPE_MAP_FRAME } from '../../constants/mapConfig';
 import { MAP_THEME_STYLES, MAP_LABEL_FONT_SIZE, RIVER_STYLE, getRiverHitStrokeWidth } from '../../constants/mapStyles';
 import type { MapTheme } from '../../constants/mapStyles';
 import { CompassRose } from './CompassRose';

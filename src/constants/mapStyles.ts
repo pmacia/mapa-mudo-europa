@@ -24,14 +24,14 @@ export const MAP_THEME_STYLES: Record<MapTheme, {
     boundaryImageFilter: 'none', coastImageFilter: 'none',
   },
   nocturno: {
-    seaBg: '#09151e', landBg: '#20383e', reliefHigh: '#455e57', reliefStroke: '#6f8d7c', reliefLabel: '#fef08a',
-    riverStroke: '#38bdf8', riverSelectedStroke: '#7dd3fc', riverHoverStroke: '#7dd3fc',
-    riverLabel: '#38bdf8', textPrimary: '#f8fafc', labelTextShadow: '0 1px 3px #000',
-    mapImageFilter: 'brightness(0.38) saturate(0.82)',
-    reliefImageFilter: 'brightness(0.56) saturate(0.82)',
-    countryImageFilter: 'brightness(0.48) saturate(0.82)',
-    boundaryImageFilter: 'invert(0.58) brightness(1.2)',
-    coastImageFilter: 'brightness(1.75) saturate(1.2)',
+    seaBg: '#081a2b', landBg: '#263746', reliefHigh: '#c4a66a', reliefStroke: '#b89253', reliefLabel: '#f0d18a',
+    riverStroke: '#4fb4e8', riverSelectedStroke: '#91d9ff', riverHoverStroke: '#91d9ff',
+    riverLabel: '#74c9f2', textPrimary: '#dce7f1', labelTextShadow: '0 1px 3px #020617',
+    mapImageFilter: 'brightness(0.34) saturate(0.9)',
+    reliefImageFilter: 'brightness(0.58) saturate(0.72)',
+    countryImageFilter: 'brightness(0.46) saturate(0.72)',
+    boundaryImageFilter: 'invert(0.62) brightness(1.18)',
+    coastImageFilter: 'brightness(1.8) saturate(1.05)',
   },
 };
 

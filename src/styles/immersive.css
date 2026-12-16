@@ -14,11 +14,11 @@
   --ui-shadow:0 12px 36px rgba(31,63,78,.12); --ui-negative:#bc3855;
 }
 .immersive-shell[data-theme="nocturno"] {
-  --ui-sea:#09151e; --ui-surface:rgba(17,35,46,.88); --ui-solid:#11232e;
-  --ui-text:#edf5f5; --ui-muted:#b2c4cb; --ui-border:rgba(131,171,185,.24);
-  --ui-accent:#93e1d0; --ui-on-accent:#082d29; --ui-soft:rgba(174,217,227,.07);
-  --ui-shadow:0 14px 40px rgba(0,0,0,.26); --ui-negative:#ff9aaf;
-  --color-on-surface:#edf5f5; --color-on-surface-variant:#b2c4cb;
+  --ui-sea:#081521; --ui-surface:rgba(17,29,42,.92); --ui-solid:#111d2a;
+  --ui-text:#dce7f1; --ui-muted:#9aabbd; --ui-border:rgba(125,155,180,.25);
+  --ui-accent:#38bdf8; --ui-on-accent:#06263a; --ui-soft:rgba(56,189,248,.10);
+  --ui-shadow:0 14px 40px rgba(0,0,0,.42); --ui-negative:#fb7185;
+  --color-on-surface:#dce7f1; --color-on-surface-variant:#9aabbd;
 }
 /* Editing has its own accent; cartographic category colors stay independent. */
 .immersive-shell[data-mode="editor"] {

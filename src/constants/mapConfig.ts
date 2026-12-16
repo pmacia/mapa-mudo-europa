@@ -4,6 +4,9 @@
  */
 
 export const MAP_CONFIG = {
+  FRAME: {
+    EUROPE: { x: 205.327, y: 0, width: 789.346, height: 675 },
+  },
   ZOOM: {
     INITIAL: 1.0, // Aprovecha el encuadre calculado para cada pantalla
     RESET: 1.0,   // Nivel de zoom aplicado al pulsar el botón de recentrado
@@ -12,6 +15,11 @@ export const MAP_CONFIG = {
     STEP: 0.16,    // Incremento o decremento por cada pulsación en los botones +/-
   },
 } as const;
+
+/**
+ * Marco de coordenadas normalizado del SVG de Europa al lienzo interactivo.
+ */
+export const EUROPE_MAP_FRAME = MAP_CONFIG.FRAME.EUROPE;
 
 /**
  * Constantes directas para facilitar su importación y uso en componentes.
