@@ -1,5 +1,5 @@
 import React from 'react';
-import type { MapTheme } from './SpainMap';
+import type { MapTheme } from './EuropeMap';
 
 interface CompassRoseProps {
   theme: MapTheme;

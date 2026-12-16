@@ -53,7 +53,7 @@ export interface MapLayers {
 
 export type MapTheme = 'clasico' | 'fisico_moderno' | 'nocturno';
 
-interface SpainMapProps {
+interface EuropeMapProps {
   controlsHidden?: boolean;
   elements: GeoElement[];
   layers: MapLayers;
@@ -79,7 +79,7 @@ interface SpainMapProps {
   onUpdateElementGeometry?: (updated: Partial<GeoElement>) => void;
 }
 
-export const SpainMap: React.FC<SpainMapProps> = ({
+export const EuropeMap: React.FC<EuropeMapProps> = ({
   controlsHidden = false,
   elements,
   layers,

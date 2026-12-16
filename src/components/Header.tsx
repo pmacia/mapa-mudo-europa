@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { GameMode, PlayerStats, GeoElement } from '../types/geography';
 import { GEO_ELEMENTS } from '../data/geographyData';
-import type { MapTheme } from './Map/SpainMap';
+import type { MapTheme } from './Map/EuropeMap';
 import { Compass, Target, CircleHelp, Timer, Search, X, Palette, Check, MoreHorizontal, Printer,
   Trophy, Layers, Volume2, VolumeX, BookOpen, Maximize2, Minimize2, Save, Download,
   Flame, GripHorizontal, ArrowLeft } from 'lucide-react';

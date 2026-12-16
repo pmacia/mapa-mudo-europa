@@ -9,7 +9,7 @@ try {
  const openLayers=()=>page.getByRole('button',{name:'Capas del Mapa',exact:true}).click();
  const closeLayers=()=>page.getByRole('button',{name:'Aplicar y Volver al Mapa',exact:true}).click();
  await openLayers();
- const river=page.getByRole('checkbox',{name:'Textos: Ríos de España',exact:true});
+ const river=page.getByRole('checkbox',{name:'Textos: Ríos y grandes ríos europeos',exact:true});
  assert.equal(await river.count(),1,'Category labels need an individual control');
  await river.uncheck();await closeLayers();
  assert.equal((await labels()).some(t=>t.includes('Río Ebro')),false);
