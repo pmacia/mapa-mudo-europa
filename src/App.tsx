@@ -8,7 +8,7 @@ import { downloadGeographyConfiguration } from './utils/exportGeography';
  */
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { GeoElement, GameMode, PlayerStats, CategoryType } from './types/geography';
-import { SpainMap, MapTheme } from './components/Map/EuropeMap';
+import { EuropeMap, MapTheme } from './components/Map/EuropeMap';
 import { ChallengeMode } from './components/Quiz/ChallengeMode';
 import { useChallengeSession, ChallengeType } from './hooks/useChallengeSession';
 import { ExplorePanel } from './components/Explore/ExplorePanel';
