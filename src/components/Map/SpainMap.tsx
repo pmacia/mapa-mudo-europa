@@ -438,10 +438,13 @@ export const SpainMap: React.FC<SpainMapProps> = ({
           href={blankMode ? "/europe-country-borders.svg" : "/europe-countries.svg"}
           x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
           preserveAspectRatio="none" pointerEvents="none" />}
-        {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize="11" fontWeight="bold" opacity="0.6">
-          <text x="275" y="350" textAnchor="middle">OCÉANO ATLÁNTICO</text>
-          <text x="992" y="375" textAnchor="middle">ASIA</text>
-          <text x="595" y="660" textAnchor="middle">ÁFRICA</text>
+        <image id="europe-coast-overlay" href="/europe-coast-overlay.svg"
+          x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
+          preserveAspectRatio="none" pointerEvents="none" />
+        {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize="8.5" fontWeight="600" opacity="0.72">
+          <text x="235" y="360" textAnchor="middle">OCÉANO ATLÁNTICO</text>
+          <text x="1008" y="375" textAnchor="middle">ASIA</text>
+          <text x="595" y="668" textAnchor="middle">ÁFRICA</text>
         </g>}
 
         {/* ============================================================== */}

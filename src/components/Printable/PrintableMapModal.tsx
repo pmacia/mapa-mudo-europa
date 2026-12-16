@@ -177,6 +177,7 @@ export const PrintableMapModal: React.FC<PrintableMapModalProps> = ({
                 <rect width="1200" height="675" fill="#fff" />
                 <image href="/europe-background.svg" x="205.327" y="0" width="789.346" height="675" preserveAspectRatio="none" />
                 <image href="/europe-country-borders.svg" x="205.327" y="0" width="789.346" height="675" preserveAspectRatio="none" />
+                <image href="/europe-coast-overlay.svg" x="205.327" y="0" width="789.346" height="675" preserveAspectRatio="none" />
                 {/* Real Rivers */}
                 {(selectedCategories.rios || selectedCategories.afluentes) &&
                   activeElements
