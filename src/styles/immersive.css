@@ -7,7 +7,12 @@
   position:fixed; inset:0; height:100dvh; overflow:hidden; isolation:isolate;
   background:var(--ui-sea); color:var(--ui-text); font-family:Inter,system-ui,sans-serif;
 }
-.immersive-shell[data-theme="fisico_moderno"] { --ui-sea:#dbeafe; }
+.immersive-shell[data-theme="fisico_moderno"] {
+  --ui-sea:#dbeafe; --ui-surface:rgba(248,252,255,.9); --ui-solid:#f8fafc;
+  --ui-text:#17324b; --ui-muted:#526b80; --ui-border:rgba(71,112,139,.24);
+  --ui-accent:#166534; --ui-on-accent:#fff; --ui-soft:rgba(22,101,52,.07);
+  --ui-shadow:0 12px 36px rgba(31,63,78,.12); --ui-negative:#bc3855;
+}
 .immersive-shell[data-theme="nocturno"] {
   --ui-sea:#09151e; --ui-surface:rgba(17,35,46,.88); --ui-solid:#11232e;
   --ui-text:#edf5f5; --ui-muted:#b2c4cb; --ui-border:rgba(131,171,185,.24);

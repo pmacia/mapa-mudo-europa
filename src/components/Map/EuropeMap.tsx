@@ -1,6 +1,8 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { GeoElement, CategoryType } from '../../types/geography';
 import { EUROPE_MAP_FRAME } from '../../data/europeMapConfig';
+import { MAP_THEME_STYLES, MAP_LABEL_FONT_SIZE, RIVER_STYLE, getRiverHitStrokeWidth } from '../../constants/mapStyles';
+import type { MapTheme } from '../../constants/mapStyles';
 import { CompassRose } from './CompassRose';
 import { ZoomIn, ZoomOut, RotateCcw, Pencil } from 'lucide-react';
 import { VectorEditOverlay } from './VectorEditOverlay';
@@ -51,7 +53,7 @@ export interface MapLayers {
   showRelief?: boolean;
 }
 
-export type MapTheme = 'clasico' | 'fisico_moderno' | 'nocturno';
+export type { MapTheme } from '../../constants/mapStyles';
 
 interface EuropeMapProps {
   controlsHidden?: boolean;
@@ -163,51 +165,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
   const viewX = frame.x + (frame.width - viewWidth) / 2 - panOffset.x / (frame.scale * zoomLevel);
   const viewY = frame.y + (frame.height - viewHeight) / 2 - panOffset.y / (frame.scale * zoomLevel);
 
-  // Theme styling definitions
-  const themeStyles = {
-    clasico: {
-      seaBg: '#e3edf0',
-      coastShadow: '#87cdde',
-      landBg: '#e9ecdc',
-      landBorder: '#708c88',
-      communityStroke: '#a4b3a7',
-      portugalBg: '#dce5e7',
-      portugalBorder: '#94a3b8',
-      reliefHigh: '#d97706',
-      reliefStroke: '#92400e',
-      riverStroke: '#0284c7',
-      textPrimary: '#1e293b',
-      insetBackground: '#f0f9ff',
-    },
-    fisico_moderno: {
-      seaBg: '#dbeafe',
-      coastShadow: '#87cdde',
-      landBg: '#f0fdf4',
-      landBorder: '#16a34a',
-      communityStroke: '#86efac',
-      portugalBg: '#f8fafc',
-      portugalBorder: '#cbd5e1',
-      reliefHigh: '#ca8a04',
-      reliefStroke: '#854d0e',
-      riverStroke: '#0284c7',
-      textPrimary: '#0f172a',
-      insetBackground: '#f8fafc',
-    },
-    nocturno: {
-      seaBg: '#09151e',
-      coastShadow: '#123b52',
-      landBg: '#20383e',
-      landBorder: '#63949f',
-      communityStroke: '#45626a',
-      portugalBg: '#132730',
-      portugalBorder: '#1e293b',
-      reliefHigh: '#455e57',
-      reliefStroke: '#6f8d7c',
-      riverStroke: '#38bdf8',
-      textPrimary: '#f8fafc',
-      insetBackground: '#0d1527',
-    },
-  }[theme];
+  const themeStyles = MAP_THEME_STYLES[theme];
 
   const handleZoom = (delta: number) => {
     setZoomLevel((prev) => {
@@ -454,18 +412,19 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
         {/* Mapa base de Europa: relieve, costas, aguas interiores y fronteras. */}
         <rect width="1200" height="675" fill={themeStyles.seaBg} pointerEvents="none" />
         <image id="europe-map-base" href="/europe-background.svg" x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y}
-          width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height} preserveAspectRatio="none" pointerEvents="none" />
+          width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height} preserveAspectRatio="none"
+          style={{ filter: themeStyles.mapImageFilter }} pointerEvents="none" />
         {layers.showRelief && !blankMode && <image id="europe-map-relief" href="/europe-relief.svg"
           x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
-          preserveAspectRatio="none" pointerEvents="none" />}
+          preserveAspectRatio="none" style={{ filter: themeStyles.reliefImageFilter }} pointerEvents="none" />}
         {layers.showCountries && <image id="europe-country-lines"
           href={blankMode ? "/europe-country-borders.svg" : "/europe-countries.svg"}
           x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
-          preserveAspectRatio="none" pointerEvents="none" />}
+          preserveAspectRatio="none" style={{ filter: blankMode ? themeStyles.boundaryImageFilter : themeStyles.countryImageFilter }} pointerEvents="none" />}
         <image id="europe-coast-overlay" href="/europe-coast-overlay.svg"
           x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
-          preserveAspectRatio="none" pointerEvents="none" />
-        {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize={7.5 / zoomLevel} fontWeight="600" opacity="0.72">
+          preserveAspectRatio="none" style={{ filter: themeStyles.coastImageFilter }} pointerEvents="none" />
+        {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize={MAP_LABEL_FONT_SIZE.regional / zoomLevel} fontWeight="600" opacity="0.72">
           <text x="235" y="405" textAnchor="middle">OCÉANO ATLÁNTICO</text>
           <text x="1008" y="375" textAnchor="middle">ASIA</text>
           <text x="595" y="668" textAnchor="middle">ÁFRICA</text>
@@ -544,11 +503,11 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                       x={elem.mapX}
                       y={elem.mapY}
                       textAnchor="middle"
-                      fill={theme === 'nocturno' ? '#fef08a' : '#78350f'}
-                      fontSize={10 / zoomLevel}
+                      fill={themeStyles.reliefLabel}
+                      fontSize={MAP_LABEL_FONT_SIZE.feature / zoomLevel}
                       fontWeight="bold"
                       className="pointer-events-none drop-shadow-sm"
-                      style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
+                      style={{ textShadow: themeStyles.labelTextShadow }}
                     >
                       {elem.name}
                       {currentMode === 'explorar' && visitedAtlasIds?.includes(elem.id) ? ' ✓' : ''}
@@ -569,16 +528,16 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
               const isFeedback = effectiveFeedbackElementId === elem.id;
 
               return (
-                <g key={elem.id} className="cursor-pointer" onClick={(e) => handleItemClick(elem, e)}>
+                <g key={elem.id} className="cursor-pointer" onClick={(e) => handleItemClick(elem, e)}
+                  onMouseEnter={() => handleElementHover(elem)} onMouseLeave={() => setHoveredElement(null)}>
                   {/* Invisible wide hit path for comfortable clicking */}
                   <path
                     d={elem.svgPath}
                     fill="none"
                     stroke="transparent"
-                    strokeWidth="22"
-                    strokeLinecap="round"
-                    onMouseEnter={() => handleElementHover(elem)}
-                    onMouseLeave={() => setHoveredElement(null)}
+                    strokeWidth={getRiverHitStrokeWidth(zoomLevel)}
+                    strokeLinecap={RIVER_STYLE.lineCap}
+                    pointerEvents="stroke"
                   />
 
                   {/* Outer pulse/glow on selection or target */}
@@ -589,16 +548,16 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                       stroke={
                         isFeedback
                           ? feedbackStatus === 'correct'
-                            ? '#22c55e'
-                            : '#ef4444'
+                            ? RIVER_STYLE.feedbackCorrect
+                            : RIVER_STYLE.feedbackIncorrect
                           : isTargetHighlight
-                          ? '#f43f5e'
-                          : '#38bdf8'
+                          ? RIVER_STYLE.targetStroke
+                          : RIVER_STYLE.hoverGlowStroke
                       }
-                      strokeWidth={isTargetHighlight ? 14 : 10}
-                      strokeLinecap="round"
-                      opacity={isTargetHighlight ? 0.85 : 0.7}
-                      className={isTargetHighlight ? 'animate-pulse' : 'animate-pulse'}
+                      strokeWidth={isTargetHighlight ? RIVER_STYLE.targetGlowWidth : RIVER_STYLE.hoverGlowWidth}
+                      strokeLinecap={RIVER_STYLE.lineCap}
+                      opacity={isTargetHighlight ? RIVER_STYLE.targetGlowOpacity : RIVER_STYLE.hoverGlowOpacity}
+                      className="animate-pulse"
                     />
                   )}
 
@@ -609,18 +568,18 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                     stroke={
                       isFeedback
                         ? feedbackStatus === 'correct'
-                          ? '#16a34a'
-                          : '#dc2626'
+                          ? RIVER_STYLE.feedbackCorrect
+                          : RIVER_STYLE.feedbackIncorrect
                         : isTargetHighlight
-                        ? '#e11d48'
+                        ? RIVER_STYLE.targetStroke
                         : isSelected
-                        ? isVectorEditMode ? 'var(--ui-accent)' : '#0284c7'
+                        ? isVectorEditMode ? 'var(--ui-accent)' : themeStyles.riverSelectedStroke
                         : isHovered
-                        ? '#0369a1'
+                        ? themeStyles.riverHoverStroke
                         : themeStyles.riverStroke
                     }
-                    strokeWidth={isTargetHighlight ? 5.5 : isSelected || isHovered ? 4.1 : elem.category === 'afluentes' ? 2.2 : 3.1}
-                    strokeLinecap="round"
+                    strokeWidth={isTargetHighlight ? RIVER_STYLE.targetWidth : isSelected || isHovered ? RIVER_STYLE.hoverWidth : elem.category === 'afluentes' ? RIVER_STYLE.tributaryWidth : RIVER_STYLE.defaultWidth}
+                    strokeLinecap={RIVER_STYLE.lineCap}
                     strokeLinejoin="round"
                     className="transition-all duration-200"
                     pointerEvents="none"
@@ -632,11 +591,11 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                       x={elem.mapX}
                       y={elem.mapY - 8}
                       textAnchor="middle"
-                      fill={theme === 'nocturno' ? '#38bdf8' : '#0369a1'}
-                      fontSize={10 / zoomLevel}
+                      fill={themeStyles.riverLabel}
+                      fontSize={MAP_LABEL_FONT_SIZE.feature / zoomLevel}
                       fontWeight="bold"
                       className="pointer-events-none"
-                      style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
+                      style={{ textShadow: themeStyles.labelTextShadow }}
                     >
                       {elem.name}
                       {currentMode === 'explorar' && visitedAtlasIds?.includes(elem.id) ? ' ✓' : ''}
@@ -793,7 +752,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                       fill="none"
                       stroke="#ffffff"
                       strokeWidth="1.8"
-                      strokeLinecap="round"
+                      strokeLinecap={RIVER_STYLE.lineCap}
                     />
                   </g>
                 ) : elem.category === 'islas' ? (
@@ -835,10 +794,10 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                     y={elem.category === 'picos' ? -18 : 18}
                     textAnchor="middle"
                     fill={themeStyles.textPrimary}
-                    fontSize={10 / zoomLevel}
+                    fontSize={MAP_LABEL_FONT_SIZE.feature / zoomLevel}
                     fontWeight="bold"
                     className="pointer-events-none select-none drop-shadow-sm"
-                    style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
+                    style={{ textShadow: themeStyles.labelTextShadow }}
                   >
                     {elem.name}
                     {currentMode === 'explorar' && visitedAtlasIds?.includes(elem.id) ? ' ✓' : ''}
@@ -921,7 +880,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                     y="-5"
                     textAnchor="middle"
                     fill="#ffffff"
-                    fontSize={9 / zoomLevel}
+                    fontSize={MAP_LABEL_FONT_SIZE.challenge / zoomLevel}
                     fontWeight="900"
                     letterSpacing="0.4"
                   >
