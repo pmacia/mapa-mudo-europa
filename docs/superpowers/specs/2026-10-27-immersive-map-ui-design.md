@@ -1,5 +1,7 @@
 # Interfaz inmersiva centrada en el mapa
 
+> **Archivo histórico:** describe el desarrollo de GeoEspaña. Las referencias a España y a `SpainMap.tsx` son parte de la propuesta original y no describen la aplicación GeoEuropa actual.
+
 Estado: propuesta para revisión, basada en la maqueta aceptada y las precisiones del 27 de octubre de 2026.
 
 ## Objetivo y alcance

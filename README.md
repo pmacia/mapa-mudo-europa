@@ -102,7 +102,7 @@ npm run build
 npm run preview
 ```
 
-`lint` comprueba el código y los tipos de TypeScript; `build` genera la aplicación en `dist/`; `preview` sirve esa compilación para comprobarla localmente.
+`lint` ejecuta la comprobación de tipos de TypeScript (`tsc --noEmit`); `build` genera la aplicación en `dist/`; `preview` sirve esa compilación para comprobarla localmente.
 
 Publica el contenido de `dist/` en un alojamiento estático con HTTPS. El servidor de desarrollo y `preview` no sustituyen a un alojamiento de producción. La configuración actual usa rutas de recursos desde la raíz del dominio: si se publica bajo una subcarpeta, hay que adaptar la base de Vite y las rutas de los recursos de instalación antes de compilar.
 
@@ -157,15 +157,21 @@ Hay comprobaciones de disposición responsive, interacción con el mapa, visibil
 | `src/components/Editor/` | Formulario y controles de edición. |
 | `src/components/Manual/` | Manual integrado y ayuda de interfaz. |
 | `src/components/Quiz/` | Interfaz de los retos. |
-| `src/data/` | Base cartográfica, accidentes y afluentes. |
+| `src/data/geographyData.ts` | Nombres, categorías y metadatos de los accidentes. |
+| `src/data/geographyAccidentsData.ts` | Geometrías vectoriales de los ríos y el relieve. |
+| `public/europe-*.svg` | Capas SVG del mapa base, costa, países, fronteras y relieve. |
+| `src/constants/mapConfig.ts` | Encuadre, zoom y parámetros generales del mapa. |
+| `src/constants/mapStyles.ts` | Temas, tamaños de etiqueta y grosores de los ríos (`RIVER_STYLE`). |
 | `src/constants/gameConfig.ts` | Reglas, puntuaciones y progresión. |
 | `src/constants/editorShortcuts.ts` | Atajos compartidos por el editor y el manual. |
 | `src/hooks/` y `src/utils/` | Lógica de sesiones, geometría y utilidades. |
+| `europa-source.svg` | SVG de origen con las capas cartográficas utilizadas para preparar el mapa. |
+| `docs/superpowers/` | Notas históricas de desarrollo de la versión anterior; no describen la aplicación actual. |
 | `public/manifest.webmanifest` y `public/icons/` | Manifiesto, favicon e iconos de instalación. |
 | `tests/` | Pruebas de navegador y de relaciones entre afluentes. |
 
 ## Créditos y licencia
 
-El proyecto utiliza React, Vite, Tailwind CSS, D3 Geo, Lucide, Motion y otras dependencias cuyas versiones y licencias se pueden consultar en `package.json` y en sus respectivos paquetes.
+El proyecto utiliza React, Vite, Tailwind CSS, Lucide y otras dependencias cuyas versiones y licencias se pueden consultar en `package.json` y en sus respectivos paquetes.
 
 El código incluye identificadores SPDX `Apache-2.0`. Actualmente el repositorio no contiene un archivo `LICENSE` independiente.

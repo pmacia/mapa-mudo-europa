@@ -1,22 +1,19 @@
 import React, { useState } from 'react';
 import { CategoryType } from '../../types/geography';
-import { 
-  Droplet, 
-  Mountain, 
-  Triangle, 
-  Compass, 
-  Palmtree, 
-  Layers, 
-  Check, 
-  X, 
-  Waves, 
-  Sparkles, 
-  Map as MapIcon, 
+import {
+  Droplet,
+  Mountain,
+  Triangle,
+  Compass,
+  Palmtree,
+  Layers,
+  Check,
+  X,
+  Waves,
+  Map as MapIcon,
   SlidersHorizontal,
-  CheckCircle2,
   Eye,
   EyeOff,
-  GraduationCap
 } from 'lucide-react';
 export interface AccidentFilterState {
   rios: boolean;

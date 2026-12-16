@@ -1,5 +1,7 @@
 # Map Visibility Implementation Plan
 
+> **Archivo histórico:** describe el desarrollo de GeoEspaña. Las referencias a España y a `SpainMap.tsx` son parte de la propuesta original y no describen la aplicación GeoEuropa actual.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Full-window stable map with peninsula framing and one dynamic visibility controller.

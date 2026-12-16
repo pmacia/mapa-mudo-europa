@@ -56,9 +56,3 @@ export interface Badge {
   conditionDesc: string;
 }
 
-export interface QuizQuestion {
-  targetElement: GeoElement;
-  questionType: 'localizar' | 'identificar';
-  options?: GeoElement[]; // 4 options when identifying
-  prompt: string;
-}

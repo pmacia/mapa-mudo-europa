@@ -1,9 +1,10 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { GeoElement } from '../types/geography';
 import { GEO_ELEMENTS } from '../data/geographyData';
 import { migrateStoredElements, inheritRiverSlopes } from '../utils/riverRelations';
 import { createDefaultPolygon } from '../utils/vectorEditorUtils';
 
+// Keep the legacy key so existing local edits remain available after the GeoEuropa rename.
 const STORAGE_KEY_CUSTOM_ELEMENTS = 'geoespana_elements_v2';
 
 export function useCustomElements() {

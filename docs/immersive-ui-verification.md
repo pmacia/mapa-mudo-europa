@@ -1,5 +1,7 @@
 # Verificación de la interfaz inmersiva
 
+> **Nota:** este documento es un registro histórico de comprobaciones de una iteración anterior. No certifica el estado de la aplicación en commits posteriores.
+
 La presentación conserva los temas Clásico y Relieve Moderno claros y el tema Nocturno. Las barras se ocultan sin desmontar las sesiones de juego ni los borradores del editor.
 
 Con el servidor de desarrollo en marcha (por defecto las pruebas usan `http://localhost:3002`):

@@ -1,30 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { GeoElement, CategoryType } from '../../types/geography';
-import { CATEGORY_INFO, GEO_ELEMENTS } from '../../data/geographyData';
+import { GEO_ELEMENTS } from '../../data/geographyData';
 import { speakSpanish } from '../../utils/audio';
-import { 
-  Search, 
-  Volume2, 
-  MapPin, 
-  Droplet, 
-  Mountain, 
-  Triangle, 
-  Compass, 
-  Palmtree, 
-  Layers, 
-  Waves, 
-  Sparkles, 
-  Info, 
-  CheckCircle2, 
-  X, 
-  RotateCcw,
-  ArrowRight,
-  Flame,
-  Award,
+import {
+  Search,
+  Volume2,
+  Sparkles,
+  CheckCircle2,
+  X,
   Filter,
   FilterX,
   ChevronDown,
-  Check
+  Check,
 } from 'lucide-react';
 interface ExplorePanelProps {
   allElements?: GeoElement[];

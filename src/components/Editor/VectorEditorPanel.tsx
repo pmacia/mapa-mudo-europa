@@ -10,13 +10,11 @@ import {
 import {
   Search,
   Filter,
-  FilterX,
   Plus,
   Trash2,
   Copy,
   Save,
   RotateCcw,
-  RotateCw,
   Move,
   Check,
   AlertCircle,
@@ -31,9 +29,6 @@ import {
   FlipHorizontal,
   FlipVertical,
   Code2,
-  FileDown,
-  PanelRightClose,
-  ChevronRight,
   HelpCircle,
 } from 'lucide-react';
 import {
@@ -61,7 +56,7 @@ interface VectorEditorPanelProps {
 }
 
 const CATEGORIES: { id: CategoryType | 'todos'; label: string; icon: string }[] = [
-  { id: 'todos', label: 'Todos', icon: '🇪🇸' },
+  { id: 'todos', label: 'Todos', icon: '🗺️' },
   { id: 'afluentes', label: 'Afluentes', icon: '💧' },
   { id: 'rios', label: 'Ríos', icon: '🌊' },
   { id: 'montanas', label: 'Montañas', icon: '🏔️' },

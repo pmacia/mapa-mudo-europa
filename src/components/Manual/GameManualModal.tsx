@@ -617,7 +617,7 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                     ⛰️ <strong>{count('picos')} Picos:</strong> Teide, Mulhacén y Aneto; la lista se adapta a los datos guardados en el editor.
                   </div>
                   <div className="p-2.5 bg-cyan-50 dark:bg-cyan-950/40 rounded-2xl border border-cyan-200 dark:border-cyan-900/40 font-medium">
-                    🏖️ <strong>{count('costas')} Costas y Cabos:</strong> Cabo de Gata, Finisterre, Estaca de Bares, Creus, Peñas, Golfos de Valencia y Cádiz...
+                    🏖️ <strong>{count('costas')} Costas y Cabos:</strong> Cabo Norte, Cabo Kolka, Cabo Sarych, Cabo Matapán, Skagen, Estaca de Bares y Blanc-Nez...
                   </div>
                   <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-900/40 font-medium">
                     🏝️ <strong>{count('islas')} Islas:</strong> Gran Bretaña, Irlanda, Sicilia, Cerdeña, Creta y otras islas europeas

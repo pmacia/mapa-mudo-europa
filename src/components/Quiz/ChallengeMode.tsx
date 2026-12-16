@@ -3,38 +3,32 @@ import { createPortal } from 'react-dom';
 import React, { useEffect, useState, useCallback } from 'react';
 import { GeoElement } from '../../types/geography';
 import { useChallengeSession, ChallengeType } from '../../hooks/useChallengeSession';
-import { 
+import {
   Trophy,
   GripVertical,
-  Heart, 
-  Flame, 
-  HelpCircle, 
-  Volume2, 
-  Sparkles, 
-  Timer, 
-  ArrowRight, 
+  Heart,
+  Flame,
+  HelpCircle,
+  Volume2,
+  Sparkles,
+  Timer,
+  ArrowRight,
   RotateCcw,
-  CheckCircle2, 
-  XCircle, 
-  Award, 
-  Check, 
-  X, 
-  PauseCircle, 
+  CheckCircle2,
+  XCircle,
+  Check,
+  X,
+  PauseCircle,
   PlayCircle,
   Lightbulb,
-  FastForward,
   Mountain,
   Droplet,
   Compass,
   Palmtree,
-  Waves,
-  Touchpad,
-  GraduationCap,
   Users,
   BookOpen,
-  Zap,
   Printer,
-  Star
+  Star,
 } from 'lucide-react';
 import { GAME_CONFIG } from '../../constants/gameConfig';
 

@@ -29,7 +29,7 @@ export function buildGeographyFiles(elements: readonly GeoElement[]) {
   });
   return [
     { name: 'geographyData.ts', content: `// Generado desde el editor. Coordenadas y geometrías finales.\nimport type { GeoElement, Badge } from '../types/geography';\nimport { ACCIDENTS_VECTOR_DATA } from './geographyAccidentsData';\n\nexport const GEO_ELEMENTS: GeoElement[] = [\n${entries.join(',\n')}\n];\n\nexport const BADGES: Badge[] = ${JSON.stringify(BADGES, null, 2)};\n\nexport const CATEGORY_INFO: Record<string, { label: string; icon: string; color: string; badgeColor: string }> = ${JSON.stringify(CATEGORY_INFO, null, 2)};\n` },
-    { name: 'geographyAccidentsData.ts', content: `// Generado desde el editor. Claves basadas en el id de cada accidente.\nexport const ACCIDENTS_VECTOR_DATA = ${JSON.stringify(vectors, null, 2).replace(/^(\s*)"__proto__":/gm, '$1["__proto__"]:')};\n\nexport const REAL_SPAIN_MAP = ACCIDENTS_VECTOR_DATA;\n` },
+    { name: 'geographyAccidentsData.ts', content: `// Generado desde el editor. Claves basadas en el id de cada accidente.\nexport const ACCIDENTS_VECTOR_DATA = ${JSON.stringify(vectors, null, 2).replace(/^(\s*)"__proto__":/gm, '$1["__proto__"]:')};\n\n` },
   ];
 }
 

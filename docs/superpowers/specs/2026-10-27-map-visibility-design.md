@@ -1,5 +1,7 @@
 # Mapa estable y visibilidad centralizada
 
+> **Archivo histórico:** describe el desarrollo de GeoEspaña. Las referencias a España y a `SpainMap.tsx` son parte de la propuesta original y no describen la aplicación GeoEuropa actual.
+
 Diseño aprobado en la conversación, con los últimos ajustes de alineación, contenido dinámico y encuadre inicial.
 
 El mapa ocupa toda la ventana en vertical, horizontal y escritorio. Sus dimensiones, zoom y desplazamiento no dependen de la visibilidad de barras, fichas ni marcador. El encuadre inicial de cada modo centra la península y aprovecha el ancho disponible; se limita también por la altura para mantenerla completa en horizontal. El zoom manual continúa disponible. El cambio de orientación adapta el encuadre base sin reiniciar partidas.

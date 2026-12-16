@@ -32,7 +32,6 @@ export const VectorEditOverlay: React.FC<VectorEditOverlayProps> = ({
   zoomLevel,
 }) => {
   const isPolygon = element.svgType === 'polygon';
-  const isPolyline = element.svgType === 'polyline';
   const isPoint = element.svgType === 'point';
 
   // Parse points from svgPath if polygon/polyline
