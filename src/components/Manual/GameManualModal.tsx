@@ -614,7 +614,7 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                     🏔️ <strong>{count('montanas')} Cordilleras y sistemas montañosos:</strong> Alpes, Urales, Cáucaso, Cárpatos, Apeninos, Balcanes y otros sistemas europeos.
                   </div>
                   <div className="p-2.5 bg-teal-50 dark:bg-teal-950/40 rounded-2xl border border-teal-200 dark:border-teal-900/40 font-medium">
-                    🗺️ <strong>{count('peninsulas')} Penínsulas:</strong> Escandinava, de Kola, Ibérica, Itálica y Balcánica; se representan y editan como polígonos.
+                    🗺️ <strong>{count('peninsulas')} Penínsulas:</strong> Escandinava, de Kola, Ibérica, Itálica, Balcánica y Jutlandia; se representan y editan como polígonos.
                   </div>
                   <div className="p-2.5 bg-rose-50 dark:bg-rose-950/40 rounded-2xl border border-rose-200 dark:border-rose-900/40 font-medium">
                     ⛰️ <strong>{count('picos')} Picos:</strong> Elbrús, Mont Blanc y Olimpo, además de otros picos de ampliación. El Olimpo está en la península balcánica, pero es un macizo independiente.

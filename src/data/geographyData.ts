@@ -96,16 +96,6 @@ export const GEO_ELEMENTS: GeoElement[] = [
   { ...{"id":"pico-corno-grande","name":"Corno Grande","category":"picos","difficulty":"avanzado","description":"Corno Grande alcanza aproximadamente 2912 m de altitud.","curiosity":"La altitud se mide desde el nivel medio del mar.","elevationOrLength":"2912 m","svgType":"point"}, mapX: ACCIDENTS_VECTOR_DATA.landmarks["pico-corno-grande"].x, mapY: ACCIDENTS_VECTOR_DATA.landmarks["pico-corno-grande"].y },
   { ...{"id":"pico-cerredo","name":"Torre de Cerredo","category":"picos","difficulty":"avanzado","description":"Torre de Cerredo alcanza aproximadamente 2648 m de altitud.","curiosity":"La altitud se mide desde el nivel medio del mar.","elevationOrLength":"2648 m","svgType":"point"}, mapX: ACCIDENTS_VECTOR_DATA.landmarks["pico-cerredo"].x, mapY: ACCIDENTS_VECTOR_DATA.landmarks["pico-cerredo"].y },
   { ...{"id":"pico-sancy","name":"Pico de Sancy","category":"picos","difficulty":"avanzado","description":"Pico de Sancy alcanza aproximadamente 1885 m de altitud.","curiosity":"La altitud se mide desde el nivel medio del mar.","elevationOrLength":"1885 m","svgType":"point"}, mapX: ACCIDENTS_VECTOR_DATA.landmarks["pico-sancy"].x, mapY: ACCIDENTS_VECTOR_DATA.landmarks["pico-sancy"].y },
-];
-
-export const BADGES: Badge[] = [
- { id: 'hidrografia-europea', title: 'Rutas del agua', description: 'Localiza cinco ríos europeos.', icon: 'Waves', categoryRequirement: { category: 'rios', count: 5 }, conditionDesc: '5 ríos' },
- { id: 'grandes-rios', title: 'Cuencas mayores', description: 'Localiza diez ríos europeos.', icon: 'Waves', categoryRequirement: { category: 'rios', count: 10 }, conditionDesc: '10 ríos' },
- { id: 'cumbres-europeas', title: 'A las cumbres', description: 'Identifica cinco cumbres europeas.', icon: 'Mountain', categoryRequirement: { category: 'picos', count: 5 }, conditionDesc: '5 picos' },
- { id: 'relieve-europeo', title: 'Relieve europeo', description: 'Explora ocho sistemas montañosos.', icon: 'Mountain', categoryRequirement: { category: 'montanas', count: 8 }, conditionDesc: '8 cordilleras' },
- { id: 'costas-europeas', title: 'Entre mares', description: 'Reconoce seis mares o golfos.', icon: 'Waves', categoryRequirement: { category: 'mares', count: 6 }, conditionDesc: '6 mares' },
- { id: 'archipielagos-europeos', title: 'Mundo insular', description: 'Localiza seis islas europeas.', icon: 'Palmtree', categoryRequirement: { category: 'islas', count: 6 }, conditionDesc: '6 islas' }
-
   // Elementos de la lista del examen actual.
   { ...{"id":"river-dvina-septentrional","name":"Dvina Septentrional","category":"rios","subCategory":"Río principal","difficulty":"medio","description":"La Dvina Septentrional fluye por el norte de Rusia y desemboca en el mar Blanco.","curiosity":"Su estuario forma una de las principales entradas al mar Blanco.","svgType":"polyline"}, mapX: ACCIDENTS_VECTOR_DATA.landmarks["river-dvina-septentrional"].x, mapY: ACCIDENTS_VECTOR_DATA.landmarks["river-dvina-septentrional"].y, svgPath: ACCIDENTS_VECTOR_DATA.rivers["river-dvina-septentrional"] },
   { ...{"id":"peninsula-escandinava","name":"Península Escandinava","category":"peninsulas","subCategory":"Península del norte de Europa","difficulty":"facil","description":"Se extiende entre el mar de Noruega y el mar Báltico e incluye Noruega y Suecia.","curiosity":"Los fiordos recortan gran parte de su costa occidental.","svgType":"polygon"}, mapX: ACCIDENTS_VECTOR_DATA.landmarks["peninsula-escandinava"].x, mapY: ACCIDENTS_VECTOR_DATA.landmarks["peninsula-escandinava"].y, svgPath: ACCIDENTS_VECTOR_DATA.polygons["peninsula-escandinava"] },
@@ -123,6 +113,19 @@ export const BADGES: Badge[] = [
   { ...{"id":"ocean-atlantic","name":"Océano Atlántico","category":"mares","subCategory":"Océano","difficulty":"facil","description":"Océano que limita Europa por el oeste.","curiosity":"El mar del Norte es un mar marginal del Atlántico.","svgType":"point"}, mapX: ACCIDENTS_VECTOR_DATA.landmarks["ocean-atlantic"].x, mapY: ACCIDENTS_VECTOR_DATA.landmarks["ocean-atlantic"].y },
   { ...{"id":"sea-ionian","name":"Mar Jónico","category":"mares","subCategory":"Mar del Mediterráneo","difficulty":"medio","description":"Sector del Mediterráneo situado entre el sur de Italia y Grecia.","curiosity":"Comunica el Mediterráneo central con el oriental.","svgType":"point"}, mapX: ACCIDENTS_VECTOR_DATA.landmarks["sea-ionian"].x, mapY: ACCIDENTS_VECTOR_DATA.landmarks["sea-ionian"].y },
   { ...{"id":"sea-azov","name":"Mar de Azov","category":"mares","subCategory":"Mar conectado con el mar Negro","difficulty":"medio","description":"Mar situado al noreste del mar Negro y conectado con él por el estrecho de Kerch.","curiosity":"Es un mar poco profundo.","svgType":"point"}, mapX: ACCIDENTS_VECTOR_DATA.landmarks["sea-azov"].x, mapY: ACCIDENTS_VECTOR_DATA.landmarks["sea-azov"].y },
+  { ...{"id":"peninsula-jutlandia","name":"Península de Jutlandia","category":"peninsulas","subCategory":"Península de Dinamarca y norte de Alemania","difficulty":"medio","description":"Se extiende hacia el norte desde Alemania entre el mar del Norte y el mar Báltico.","curiosity":"Los estrechos daneses conectan el mar Báltico con el mar del Norte.","svgType":"polygon"}, mapX: ACCIDENTS_VECTOR_DATA.landmarks["peninsula-jutlandia"].x, mapY: ACCIDENTS_VECTOR_DATA.landmarks["peninsula-jutlandia"].y, svgPath: ACCIDENTS_VECTOR_DATA.polygons["peninsula-jutlandia"] },
+
+];
+
+export const BADGES: Badge[] = [
+ { id: 'hidrografia-europea', title: 'Rutas del agua', description: 'Localiza cinco ríos europeos.', icon: 'Waves', categoryRequirement: { category: 'rios', count: 5 }, conditionDesc: '5 ríos' },
+ { id: 'grandes-rios', title: 'Cuencas mayores', description: 'Localiza diez ríos europeos.', icon: 'Waves', categoryRequirement: { category: 'rios', count: 10 }, conditionDesc: '10 ríos' },
+ { id: 'cumbres-europeas', title: 'A las cumbres', description: 'Identifica cinco cumbres europeas.', icon: 'Mountain', categoryRequirement: { category: 'picos', count: 5 }, conditionDesc: '5 picos' },
+ { id: 'relieve-europeo', title: 'Relieve europeo', description: 'Explora ocho sistemas montañosos.', icon: 'Mountain', categoryRequirement: { category: 'montanas', count: 8 }, conditionDesc: '8 cordilleras' },
+ { id: 'costas-europeas', title: 'Entre mares', description: 'Reconoce seis mares o golfos.', icon: 'Waves', categoryRequirement: { category: 'mares', count: 6 }, conditionDesc: '6 mares' },
+ { id: 'archipielagos-europeos', title: 'Mundo insular', description: 'Localiza seis islas europeas.', icon: 'Palmtree', categoryRequirement: { category: 'islas', count: 6 }, conditionDesc: '6 islas' }
+
+
 ];
 
 export const CATEGORY_INFO: Record<CategoryType, { label: string; icon: string; color: string; badgeColor: string }> = {

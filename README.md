@@ -47,7 +47,7 @@ El catálogo distingue **ríos, afluentes de ampliación, cordilleras, penínsul
 
 ### Elementos del examen de referencia
 
-- **Penínsulas:** Escandinava, de Kola, Ibérica, Itálica y Balcánica.
+- **Penínsulas:** Escandinava, de Kola, Ibérica, Itálica, Balcánica y Jutlandia.
 - **Islas:** Islandia, Islas Británicas (Gran Bretaña e Irlanda), Córcega, Cerdeña, Sicilia, Creta y Chipre.
 - **Mares y océanos:** océano Glacial Ártico y mar Blanco; océano Atlántico y mar del Norte; Mediterráneo con los mares Egeo, Jónico, Adriático y Tirreno; Báltico, Negro, de Azov y Caspio.
 - **Ríos:** Volga, Dniéper, Danubio, Po, Loira, Sena, Támesis, Rin, Elba, Vístula y Dvina Septentrional.
