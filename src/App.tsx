@@ -278,6 +278,22 @@ export default function App() {
     }
   };
 
+  const handleReloadInstalledData = () => {
+    const message = hasUnsavedChanges
+      ? 'Se descartarán los cambios pendientes y las ediciones guardadas solo en este navegador. Se cargarán los accidentes instalados en el código; el progreso de juego se conserva. ¿Continuar?'
+      : 'Se descartarán las ediciones guardadas solo en este navegador y se cargarán los accidentes instalados en el código. El progreso de juego se conserva. ¿Continuar?';
+    if (!window.confirm(message)) return;
+    resetToDefaults();
+    setDraftElement(null);
+    setEditingElementId(null);
+    setSelectedElement(null);
+    setHasUnsavedChanges(false);
+    setIsVectorEditMode(false);
+    setIsEditorPanelCollapsed(false);
+    setPendingAction(null);
+    setIsUnsavedModalOpen(false);
+  };
+
   const handleSaveDraft = useCallback(() => {
     if (!draftElement) return;
     saveElement(draftElement);
@@ -717,6 +733,7 @@ export default function App() {
         isVectorEditMode={isVectorEditMode}
         onSaveVectorEdit={handleSaveDraft}
         onExportConfiguration={handleExportConfiguration}
+        onReloadInstalledData={handleReloadInstalledData}
         onCancelVectorEdit={handleExitEditMode}
         hasUnsavedChanges={hasUnsavedChanges}
         editingElementName={draftElement?.name}

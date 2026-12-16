@@ -86,7 +86,17 @@ El botón **?** del panel muestra la ayuda de atajos:
 | Insertar un vértice a partir del seleccionado | + |
 | Eliminar el vértice seleccionado | − / Supr |
 
-Copiar y pegar accidentes se aplica fuera de los campos de texto, donde se conserva la edición habitual. Al salir con cambios pendientes se solicita guardarlos o descartarlos. La configuración se puede exportar en un archivo ZIP.
+Copiar y pegar accidentes se aplica fuera de los campos de texto, donde se conserva la edición habitual. Al salir con cambios pendientes se solicita guardarlos o descartarlos. El botón de descarga del editor genera un ZIP con el catálogo completo, incluidos los accidentes no visibles por los filtros actuales.
+
+### Instalar los cambios del editor para todos
+
+1. Pulsa **Exportar configuración** en el editor. El archivo incluye las rutas `src/data/geographyData.ts` y `src/data/geographyAccidentsData.ts`, además de instrucciones.
+2. Extrae el ZIP en la raíz del repositorio y acepta reemplazar esos dos archivos.
+3. Revisa los cambios y ejecuta `npm run build`. Después confirma los archivos en Git y publica la aplicación.
+
+El ZIP no se importa automáticamente en la web: contiene los dos archivos fuente listos para instalar en el proyecto. Al publicar esos archivos, el catálogo queda incorporado al código para todos los usuarios.
+
+El navegador del editor guarda además una copia local. Tras instalar una nueva versión, usa **Recargar catálogo instalado** en el editor para descartar esa copia y cargar los datos del código. Esta acción conserva el progreso de juego y pide confirmación antes de borrar las ediciones guardadas solo en ese navegador.
 
 ## Instalación y ejecución
 

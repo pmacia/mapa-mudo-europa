@@ -9,7 +9,23 @@ export function buildGeographyFiles(elements: readonly GeoElement[]) {
   const entries = elements.map(element => {
     if (!element.id || ids.has(element.id)) throw new Error('Hay identificadores vacíos o duplicados.');
     ids.add(element.id);
+    if (!element.name.trim()) throw new Error('Todos los accidentes deben tener un nombre.');
     if (!Number.isFinite(element.mapX) || !Number.isFinite(element.mapY)) throw new Error(`Coordenadas inválidas: ${element.name}`);
+    const expectedSvgType = element.category === 'rios' || element.category === 'afluentes'
+      ? 'polyline'
+      : element.category === 'montanas' || element.category === 'peninsulas'
+      ? 'polygon'
+      : 'point';
+    if (element.svgType !== expectedSvgType) throw new Error(`Geometría incompatible con la categoría: ${element.name}`);
+    if (expectedSvgType !== 'point' && (!element.svgPath?.trim() || !/^M(?:\s|[-+\d.])/i.test(element.svgPath.trim()))) {
+      throw new Error(`Falta un trazado SVG válido: ${element.name}`);
+    }
+    if (expectedSvgType === 'polygon' && !/Z\s*$/i.test(element.svgPath!.trim())) {
+      throw new Error(`El polígono no está cerrado: ${element.name}`);
+    }
+    if (expectedSvgType === 'point' && element.svgPath?.trim()) {
+      throw new Error(`Un punto no puede exportarse con un trazado de línea o polígono: ${element.name}`);
+    }
     if (element.parentRiverId && (element.category !== 'afluentes' ||
         !availableRiverParents(elements, element.id).some(e => e.id === element.parentRiverId))) {
       throw new Error(`Río receptor inválido o relación circular: ${element.name}`);
@@ -28,8 +44,21 @@ export function buildGeographyFiles(elements: readonly GeoElement[]) {
     return `${JSON.stringify(metadata, null, 2).slice(0, -1)},\n  mapX: ACCIDENTS_VECTOR_DATA.${centerGroup}[${key}].x,\n  mapY: ACCIDENTS_VECTOR_DATA.${centerGroup}[${key}].y${path}\n}`;
   });
   return [
-    { name: 'geographyData.ts', content: `// Generado desde el editor. Coordenadas y geometrías finales.\nimport type { GeoElement, Badge } from '../types/geography';\nimport { ACCIDENTS_VECTOR_DATA } from './geographyAccidentsData';\n\nexport const GEO_ELEMENTS: GeoElement[] = [\n${entries.join(',\n')}\n];\n\nexport const BADGES: Badge[] = ${JSON.stringify(BADGES, null, 2)};\n\nexport const CATEGORY_INFO: Record<string, { label: string; icon: string; color: string; badgeColor: string }> = ${JSON.stringify(CATEGORY_INFO, null, 2)};\n` },
-    { name: 'geographyAccidentsData.ts', content: `// Generado desde el editor. Claves basadas en el id de cada accidente.\nexport const ACCIDENTS_VECTOR_DATA = ${JSON.stringify(vectors, null, 2).replace(/^(\s*)"__proto__":/gm, '$1["__proto__"]:')};\n\n` },
+    { name: 'src/data/geographyData.ts', content: `// Generado desde el editor. Coordenadas y geometrías finales.\nimport type { GeoElement, Badge, CategoryType } from '../types/geography';\nimport { ACCIDENTS_VECTOR_DATA } from './geographyAccidentsData';\n\nexport const GEO_ELEMENTS: GeoElement[] = [\n${entries.join(',\n')}\n];\n\nexport const BADGES: Badge[] = ${JSON.stringify(BADGES, null, 2)};\n\nexport const CATEGORY_INFO: Record<CategoryType, { label: string; icon: string; color: string; badgeColor: string }> = ${JSON.stringify(CATEGORY_INFO, null, 2)};\n` },
+    { name: 'src/data/geographyAccidentsData.ts', content: `// Generado desde el editor. Claves basadas en el id de cada accidente.\nexport const ACCIDENTS_VECTOR_DATA = ${JSON.stringify(vectors, null, 2).replace(/^(\s*)"__proto__":/gm, '$1["__proto__"]:')};\n\n` },
+    {
+      name: 'README-INSTALACION.txt',
+      content: [
+        'INSTALACIÓN DE LA CONFIGURACIÓN DE GEOEUROPA',
+        '',
+        'Este archivo contiene el catálogo completo exportado desde el editor.',
+        'Para instalarlo, extrae el ZIP en la raíz del repositorio y acepta reemplazar los dos archivos de src/data/.',
+        'Después revisa los cambios, ejecuta npm run build y confirma los archivos en tu repositorio para publicarlos a todos.',
+        '',
+        'El ZIP no se importa automáticamente en la aplicación: instala los archivos fuente del proyecto.',
+        'Los cambios guardados solo en el navegador no se incluyen en el código hasta instalar y publicar estos archivos.',
+      ].join('\n'),
+    },
   ];
 }
 
@@ -70,5 +99,5 @@ export function downloadGeographyConfiguration(elements: readonly GeoElement[]) 
   const url = URL.createObjectURL(blob), link = document.createElement('a');
   link.href = url; link.download = 'geoeuropa-configuracion.zip';
   document.body.appendChild(link); link.click(); link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }

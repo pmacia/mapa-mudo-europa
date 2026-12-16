@@ -598,7 +598,7 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                     Modo Edición Vectorial de Accidentes (Escritorio y Tablet)
                   </span>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Accede pulsando el botón con icono de lápiz situado en la esquina inferior derecha del mapa. Permite seleccionar cualquier polígono o punto geográfico para desplazarlo, deformar sus vértices arrastrándolos, insertar nuevos puntos, eliminar vértices, rotar la figura, editar todos sus datos didácticos, duplicar, eliminar o crear nuevos accidentes geográficos con guardado persistente.
+                    Accede pulsando el botón con icono de lápiz situado en la esquina inferior derecha del mapa. Permite seleccionar cualquier polígono o punto geográfico para desplazarlo, deformar sus vértices arrastrándolos, insertar nuevos puntos, eliminar vértices, rotar la figura, editar todos sus datos didácticos, duplicar, eliminar o crear nuevos accidentes geográficos con guardado persistente. El botón de descarga genera un ZIP con el catálogo completo y listo para copiar al código del proyecto. Después de publicar esos archivos, «Recargar catálogo instalado» carga en este navegador la versión del código y conserva el progreso de juego.
                   </p>
                 </div>
               </div>

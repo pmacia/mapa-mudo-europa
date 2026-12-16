@@ -4,7 +4,7 @@ import { GEO_ELEMENTS } from '../data/geographyData';
 import type { MapTheme } from './Map/EuropeMap';
 import { Compass, Target, CircleHelp, Timer, Search, X, Palette, Check, MoreHorizontal, Printer,
   Trophy, Layers, Volume2, VolumeX, BookOpen, Maximize2, Minimize2, Save, Download,
-  Flame, GripHorizontal, ArrowLeft } from 'lucide-react';
+  Flame, GripHorizontal, ArrowLeft, RotateCcw } from 'lucide-react';
 interface HeaderProps {
   currentMode: GameMode;
   onModeChange: (mode: GameMode) => void;
@@ -24,6 +24,7 @@ interface HeaderProps {
   isVectorEditMode?: boolean;
   onSaveVectorEdit?: () => void;
   onExportConfiguration?: () => void;
+  onReloadInstalledData?: () => void;
   onCancelVectorEdit?: () => void;
   hasUnsavedChanges?: boolean;
   editingElementName?: string;
@@ -176,7 +177,8 @@ export const Header: React.FC<HeaderProps> = ({ currentMode, onModeChange, activ
         </> : <>
           <span className="header-editing-name">{editingElementName || 'Selecciona un accidente'}</span>
           <div className="header-actions">
-            <button type="button" className="ui-icon" onClick={onExportConfiguration} aria-label="Exportar configuración" title="Exportar configuración"><Download size={17} /></button>
+            <button type="button" className="ui-icon" onClick={onExportConfiguration} aria-label="Exportar configuración" title="Descargar archivos para instalar en el proyecto"><Download size={17} /></button>
+            {onReloadInstalledData && <button type="button" className="ui-icon" onClick={onReloadInstalledData} aria-label="Recargar catálogo instalado" title="Cargar los datos instalados en el código"><RotateCcw size={17} /></button>}
             <button type="button" className="ui-icon" onClick={onSaveVectorEdit} disabled={!hasUnsavedChanges} aria-label="Guardar cambios" title="Guardar cambios"><Save size={17} /></button>
 
             <button type="button" className="ui-icon" onClick={onCancelVectorEdit} aria-label="Cancelar modo edición" title="Salir de edición"><X size={18} /></button>
