@@ -38,7 +38,7 @@ export const MAP_THEME_STYLES: Record<MapTheme, {
 export const MAP_LABEL_FONT_SIZE = { regional: 7.5, feature: 10, challenge: 9 } as const;
 
 export const RIVER_STYLE = {
-  hitPadding: 5, defaultWidth: 3.1, tributaryWidth: 2.2, hoverWidth: 4.1, targetWidth: 5.5,
+  hitPadding: 5, defaultWidth: 2.1, tributaryWidth: 1.2, hoverWidth: 3.1, targetWidth: 4.5,
   hoverGlowWidth: 10, targetGlowWidth: 14, hoverGlowOpacity: 0.7, targetGlowOpacity: 0.85,
   hoverGlowStroke: '#38bdf8', targetStroke: '#f43f5e',
   feedbackCorrect: '#22c55e', feedbackIncorrect: '#ef4444', lineCap: 'round' as const,
