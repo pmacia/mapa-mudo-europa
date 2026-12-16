@@ -35,6 +35,8 @@ export const MAP_THEME_STYLES: Record<MapTheme, {
   },
 };
 
+export const PENINSULA_STYLE = { fillOpacity: 0.16, hoverOpacity: 0.28, selectedOpacity: 0.32, targetOpacity: 0.4, strokeWidth: 1.6, hoverStrokeWidth: 2.4, targetStrokeWidth: 3.5 } as const;
+
 export const MAP_LABEL_FONT_SIZE = { regional: 7.5, feature: 10, challenge: 9 } as const;
 
 export const RIVER_STYLE = {

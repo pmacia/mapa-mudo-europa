@@ -19,6 +19,7 @@ export interface AccidentFilterState {
   rios: boolean;
   afluentes: boolean;
   montanas: boolean;
+  peninsulas: boolean;
   picos: boolean;
   costas: boolean;
   mares: boolean;
@@ -52,7 +53,7 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
   categoryCounts,
 }) => {
   const [activePreset, setActivePreset] = useState<'todos' | 'rios' | 'relieve' | 'costas' | null>(() =>
-    filters.rios && !filters.afluentes && filters.montanas && filters.picos && filters.costas &&
+    filters.rios && filters.afluentes && filters.montanas && filters.peninsulas && filters.picos && filters.costas &&
     filters.mares && filters.islas && filters.unidades_relieve ? 'todos' : null
   );
 
@@ -102,6 +103,14 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
       borderClass: 'border-category-mountains/40',
     },
     {
+      key: 'peninsulas',
+      label: 'Penínsulas',
+      countLabel: `${categoryCounts.peninsulas ?? 0} penínsulas europeas`,
+      icon: <MapIcon className="w-5 h-5 text-category-coasts" />,
+      badgeClass: 'bg-category-coasts/15 text-category-coasts',
+      borderClass: 'border-category-coasts/40',
+    },
+    {
       key: 'picos',
       label: 'Picos y Cumbres',
       countLabel: 'Elbrús, Mont Blanc, Etna...',
@@ -120,7 +129,7 @@ export const AccidentFilterPanel: React.FC<AccidentFilterPanelProps> = ({
     {
       key: 'mares',
       label: 'Mares y Océanos',
-      countLabel: 'Atlántico, Cantábrico, Mediterráneo',
+      countLabel: 'Atlántico, Ártico, Mediterráneo, Báltico...',
       icon: <Waves className="w-5 h-5 text-primary" />,
       badgeClass: 'bg-primary/15 text-primary',
       borderClass: 'border-primary/40',

@@ -151,6 +151,7 @@ export const ChallengeMode: React.FC<ChallengeModeProps> = ({
       case 'montanas':
       case 'picos':
         return <Mountain className="w-6 h-6 text-category-mountains" />;
+      case 'peninsulas':
       case 'costas':
         return <Compass className="w-6 h-6 text-category-coasts" />;
       case 'islas':

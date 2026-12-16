@@ -43,7 +43,18 @@ El juego incluye niveles, medallas, rachas y resultados. La nota sobre diez se c
 
 ## Cartografía y capas
 
-El catálogo distingue **ríos, afluentes de ampliación, montañas, picos, costas, mares, islas y unidades de relieve**. Las cordilleras se dibujan como polígonos SVG cerrados y editables; los picos se mantienen como puntos con icono. Los afluentes se muestran opcionalmente y se pueden practicar por separado; entre los incluidos están Tisza → Danubio y Oka → Volga. Consulta [Afluentes](docs/tributaries.md).
+El catálogo distingue **ríos, afluentes de ampliación, cordilleras, penínsulas, picos, accidentes costeros, mares y océanos, islas y unidades de relieve**. Mantiene los elementos del examen de 1.º de ESO y conserva el resto como ampliación. Las cinco penínsulas del temario se dibujan como polígonos cerrados; el resto de accidentes dispone de su símbolo, texto o geometría correspondiente. Las cordilleras y penínsulas se dibujan como polígonos SVG cerrados y editables; los picos se mantienen como puntos con icono. Los afluentes se muestran opcionalmente y se pueden practicar por separado; entre los incluidos están Tisza → Danubio y Oka → Volga. Consulta [Afluentes](docs/tributaries.md).
+
+### Elementos del examen de referencia
+
+- **Penínsulas:** Escandinava, de Kola, Ibérica, Itálica y Balcánica.
+- **Islas:** Islandia, Islas Británicas (Gran Bretaña e Irlanda), Córcega, Cerdeña, Sicilia, Creta y Chipre.
+- **Mares y océanos:** océano Glacial Ártico y mar Blanco; océano Atlántico y mar del Norte; Mediterráneo con los mares Egeo, Jónico, Adriático y Tirreno; Báltico, Negro, de Azov y Caspio.
+- **Ríos:** Volga, Dniéper, Danubio, Po, Loira, Sena, Támesis, Rin, Elba, Vístula y Dvina Septentrional.
+- **Relieve:** Cáucaso (Elbrús), Urales, Alpes (Mont Blanc), Apeninos, Cárpatos, Macizo Central Francés, Gran Llanura Europea, Cordillera Escandinava y Balcanes.
+- **Accidentes costeros:** Cabo Norte, Canal de la Mancha, Punta de San Mateo, Cabo de San Vicente y golfo de León.
+
+El catálogo conserva además los ríos, afluentes, picos, islas y demás accidentes que ya estaban disponibles como ampliación. «Punta de San Matero» se trata como duplicado de «Punta de San Mateo». El Olimpo sigue como pico independiente: está en la península balcánica, pero no pertenece a la cordillera de los Balcanes.
 
 El menú de capas permite:
 

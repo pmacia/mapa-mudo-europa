@@ -60,6 +60,7 @@ const CATEGORIES: { id: CategoryType | 'todos'; label: string; icon: string }[] 
   { id: 'afluentes', label: 'Afluentes', icon: '💧' },
   { id: 'rios', label: 'Ríos', icon: '🌊' },
   { id: 'montanas', label: 'Montañas', icon: '🏔️' },
+  { id: 'peninsulas', label: 'Penínsulas', icon: '🗺️' },
   { id: 'picos', label: 'Picos', icon: '⛰️' },
   { id: 'costas', label: 'Costas', icon: '🏖️' },
   { id: 'mares', label: 'Mares', icon: '🌊' },
@@ -499,6 +500,7 @@ export const VectorEditorPanel: React.FC<VectorEditorPanelProps> = ({
                   <option value="rios">Ríos</option>
                   <option value="afluentes">Afluentes</option>
                   <option value="montanas">Montañas</option>
+                  <option value="peninsulas">Penínsulas</option>
                   <option value="picos">Picos</option>
                   <option value="costas">Costas</option>
                   <option value="mares">Mares</option>

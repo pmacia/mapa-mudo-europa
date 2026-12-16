@@ -17,6 +17,7 @@ export const PrintableMapModal: React.FC<PrintableMapModalProps> = ({
     rios: true,
     afluentes: true,
     montanas: true,
+    peninsulas: true,
     picos: true,
     costas: true,
     mares: true,
@@ -117,6 +118,7 @@ export const PrintableMapModal: React.FC<PrintableMapModalProps> = ({
                 ['rios', 'Ríos'],
                 ['afluentes', 'Afluentes'],
                 ['montanas', 'Cordilleras'],
+                ['peninsulas', 'Penínsulas'],
                 ['picos', 'Picos'],
                 ['costas', 'Cabos y Golfos'],
                 ['mares', 'Mares y Océanos'],
@@ -192,15 +194,15 @@ export const PrintableMapModal: React.FC<PrintableMapModalProps> = ({
                       />
                     ))}
                 {/* Real Mountain Ranges */}
-                {selectedCategories.montanas &&
+                {(selectedCategories.montanas || selectedCategories.peninsulas) &&
                   activeElements
-                    .filter((e) => e.category === 'montanas' && e.svgPath)
+                    .filter((e) => (e.category === 'montanas' || e.category === 'peninsulas') && e.svgPath)
                     .map((elem) => (
                       <path
                         key={elem.id}
                         d={elem.svgPath}
-                        fill="#fef3c7"
-                        stroke="#b45309"
+                        fill={elem.category === 'peninsulas' ? "#cffafe" : "#fef3c7"}
+                        stroke={elem.category === 'peninsulas' ? "#0e7490" : "#b45309"}
                         strokeWidth="1.5"
                       />
                     ))}

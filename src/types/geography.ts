@@ -2,6 +2,7 @@ export type CategoryType =
   | 'rios' 
   | 'afluentes'
   | 'montanas' 
+  | 'peninsulas'
   | 'picos' 
   | 'costas' 
   | 'mares'

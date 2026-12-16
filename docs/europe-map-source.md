@@ -18,4 +18,6 @@ La imagen de relieve del SVG original se conserva como fondo. La capa de líneas
 
 Las líneas de los ríos son trazados vectoriales esquemáticos para el juego. Se han unido pequeños cortes entre segmentos consecutivos cuando la continuidad del curso es clara; no representan una medición hidrográfica a escala.
 
-Las cordilleras principales se representan mediante polígonos SVG cerrados, adaptados al mapa europeo para el juego. Los picos conservan su representación como marcadores puntuales; las líneas hidrográficas permanecen en una capa vectorial aparte.
+Las cordilleras principales se representan mediante polígonos SVG cerrados, redibujados para seguir las bandas de relieve visibles en el mapa físico. Los picos conservan su representación como marcadores puntuales; el Olimpo se mantiene como pico independiente de la cordillera de los Balcanes. Las penínsulas del temario también se dibujan como polígonos editables. Estas formas son simplificaciones didácticas, no límites geomorfológicos oficiales.
+
+El catálogo mantiene, además de los elementos del examen de 1.º de ESO, otros accidentes geográficos como ampliación. La Punta de San Mateo aparece una sola vez: «Punta de San Matero» se confirmó como duplicado.

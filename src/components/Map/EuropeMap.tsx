@@ -1,7 +1,7 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { GeoElement, CategoryType } from '../../types/geography';
 import { EUROPE_MAP_FRAME } from '../../constants/mapConfig';
-import { MAP_THEME_STYLES, MAP_LABEL_FONT_SIZE, RIVER_STYLE, getRiverHitStrokeWidth } from '../../constants/mapStyles';
+import { MAP_THEME_STYLES, MAP_LABEL_FONT_SIZE, RIVER_STYLE, PENINSULA_STYLE, getRiverHitStrokeWidth } from '../../constants/mapStyles';
 import type { MapTheme } from '../../constants/mapStyles';
 import { CompassRose } from './CompassRose';
 import { ZoomIn, ZoomOut, RotateCcw, Pencil } from 'lucide-react';
@@ -42,6 +42,7 @@ export interface MapLayers {
   rios: boolean;
   afluentes: boolean;
   montanas: boolean;
+  peninsulas: boolean;
   picos: boolean;
   costas: boolean;
   mares: boolean;
@@ -425,7 +426,6 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
           x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
           preserveAspectRatio="none" style={{ filter: themeStyles.coastImageFilter }} pointerEvents="none" />
         {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize={MAP_LABEL_FONT_SIZE.regional / zoomLevel} fontWeight="600" opacity="0.72">
-          <text x="235" y="405" textAnchor="middle">OCÉANO ATLÁNTICO</text>
           <text x="1008" y="375" textAnchor="middle">ASIA</text>
           <text x="595" y="668" textAnchor="middle">ÁFRICA</text>
         </g>}
@@ -434,61 +434,48 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
         {/* INTERACTIVE GEOGRAPHIC ACCIDENTS */}
         {/* ============================================================== */}
 
-        {/* 1. SISTEMAS MONTAÑOSOS (Cordilleras Reales) */}
-        {(layers.montanas || targetHighlightElement?.category === 'montanas') &&
+        {/* 1. CORDILLERAS Y PENÍNSULAS (polígonos interactivos) */}
+        {(layers.montanas || layers.peninsulas || targetHighlightElement?.category === 'montanas' || targetHighlightElement?.category === 'peninsulas') &&
           visibleElements
-            .filter((e) => e.category === 'montanas' && e.svgType === 'polygon')
+            .filter((e) => (e.category === 'montanas' || e.category === 'peninsulas') && e.svgType === 'polygon')
             .map((elem) => {
+              const isPeninsula = elem.category === 'peninsulas';
               const isSelected = selectedElement?.id === elem.id;
               const isHovered = hoveredElement?.id === elem.id;
               const isTargetHighlight = effectiveTargetHighlightId === elem.id;
               const isFeedback = effectiveFeedbackElementId === elem.id;
+              const baseFill = isPeninsula ? '#0891b2' : themeStyles.reliefHigh;
+              const baseStroke = isPeninsula ? '#0e7490' : themeStyles.reliefStroke;
 
               return (
                 <g key={elem.id} className="cursor-pointer" onClick={(e) => handleItemClick(elem, e)}>
-                  {/* Mountain Range Polygon */}
                   <path
                     d={elem.svgPath}
                     fill={
                       isFeedback
-                        ? feedbackStatus === 'correct'
-                          ? '#22c55e'
-                          : '#ef4444'
-                        : isTargetHighlight
-                        ? '#f43f5e'
-                        : isSelected
-                        ? '#f59e0b'
-                        : isHovered
-                        ? '#ea580c'
-                        : themeStyles.reliefHigh
+                        ? feedbackStatus === 'correct' ? '#22c55e' : '#ef4444'
+                        : isTargetHighlight ? '#f43f5e'
+                        : isSelected ? (isPeninsula ? '#0e7490' : '#f59e0b')
+                        : isHovered ? (isPeninsula ? '#06b6d4' : '#ea580c')
+                        : baseFill
                     }
-                    opacity={isTargetHighlight ? 0.9 : isSelected || isHovered ? 0.85 : 0.65}
-                    stroke={isTargetHighlight ? '#be123c' : isSelected || isHovered ? '#78350f' : themeStyles.reliefStroke}
-                    strokeWidth={isTargetHighlight ? 3.5 : isSelected || isHovered ? 2.5 : 1.4}
+                    fillOpacity={isTargetHighlight ? (isPeninsula ? PENINSULA_STYLE.targetOpacity : 0.9) : isSelected ? (isPeninsula ? PENINSULA_STYLE.selectedOpacity : 0.85) : isHovered ? (isPeninsula ? PENINSULA_STYLE.hoverOpacity : 0.85) : (isPeninsula ? PENINSULA_STYLE.fillOpacity : 0.65)}
+                    stroke={isTargetHighlight ? '#be123c' : isSelected || isHovered ? (isPeninsula ? '#155e75' : '#78350f') : baseStroke}
+                    strokeWidth={isTargetHighlight ? (isPeninsula ? PENINSULA_STYLE.targetStrokeWidth : 3.5) : isSelected || isHovered ? (isPeninsula ? PENINSULA_STYLE.hoverStrokeWidth : 2.5) : (isPeninsula ? PENINSULA_STYLE.strokeWidth : 1.4)}
                     strokeLinejoin="round"
                     className="transition-all duration-200"
                     onMouseEnter={() => handleElementHover(elem)}
                     onMouseLeave={() => setHoveredElement(null)}
                   />
-
-                  {/* Línea interior que da aspecto de relieve a la cordillera. */}
-                  <path
-                    d={elem.svgPath}
-                    fill="none"
-                    stroke="#ffffff"
-                    strokeWidth="1.2"
-                    strokeDasharray="4 6"
-                    opacity={0.5}
-                    pointerEvents="none"
-                  />
-
-                  {/* Mountain Name Label */}
+                  {!isPeninsula && (
+                    <path d={elem.svgPath} fill="none" stroke="#ffffff" strokeWidth="1.2" strokeDasharray="4 6" opacity="0.5" pointerEvents="none" />
+                  )}
                   {showElementLabel(elem) && (
                     <text
                       x={elem.mapX}
                       y={elem.mapY}
                       textAnchor="middle"
-                      fill={themeStyles.reliefLabel}
+                      fill={isPeninsula ? '#0e7490' : themeStyles.reliefLabel}
                       fontSize={MAP_LABEL_FONT_SIZE.feature / zoomLevel}
                       fontWeight="bold"
                       className="pointer-events-none drop-shadow-sm"
@@ -608,6 +595,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
               rios: '#0284c7',
               afluentes: '#0891b2',
               montanas: '#d97706',
+              peninsulas: '#0891b2',
             };
 
             const markerColor = isFeedback
@@ -800,6 +788,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
           } else if (targetHighlightElement.category === 'afluentes') beaconText = '¿QUÉ AFLUENTE ES?';
           else if (targetHighlightElement.category === 'rios') beaconText = '¿QUÉ RÍO ES?';
           else if (targetHighlightElement.category === 'montanas') beaconText = '¿QUÉ CORDILLERA ES?';
+          else if (targetHighlightElement.category === 'peninsulas') beaconText = '¿QUÉ PENÍNSULA ES?';
           else if (targetHighlightElement.category === 'picos') beaconText = '¿QUÉ PICO ES?';
           else if (targetHighlightElement.category === 'islas') beaconText = '¿QUÉ ISLA ES?';
           else if (targetHighlightElement.category === 'mares') beaconText = '¿QUÉ MAR/OCÉANO?';
@@ -808,7 +797,9 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
               ? '¿QUÉ GOLFO ES?' 
               : targetHighlightElement.subCategory === 'Cabo'
               ? '¿QUÉ CABO ES?'
-              : '¿QUÉ COSTA ES?';
+              : targetHighlightElement.subCategory === 'Canal'
+              ? '¿QUÉ CANAL ES?'
+              : '¿QUÉ ACCIDENTE COSTERO ES?';
           } else if (targetHighlightElement.category === 'unidades_relieve') {
             beaconText = '¿QUÉ RELIEVE ES?';
           }

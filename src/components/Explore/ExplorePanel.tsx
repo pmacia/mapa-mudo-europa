@@ -32,6 +32,7 @@ const CATEGORY_TABS: { id: CategoryType | 'todos'; label: string; colorClass: st
   { id: 'afluentes', label: 'Afluentes (ampliación)', colorClass: 'bg-surface-container text-cyan-600 hover:bg-surface-container-high' },
   { id: 'rios', label: 'Ríos', colorClass: 'bg-surface-container text-category-rivers hover:bg-surface-container-high' },
   { id: 'montanas', label: 'Cordilleras', colorClass: 'bg-surface-container text-category-mountains hover:bg-surface-container-high' },
+  { id: 'peninsulas', label: 'Penínsulas', colorClass: 'bg-surface-container text-category-coasts hover:bg-surface-container-high' },
   { id: 'picos', label: 'Picos', colorClass: 'bg-surface-container text-category-peaks hover:bg-surface-container-high' },
   { id: 'costas', label: 'Costas', colorClass: 'bg-surface-container text-category-coasts hover:bg-surface-container-high' },
   { id: 'islas', label: 'Islas', colorClass: 'bg-surface-container text-tertiary hover:bg-surface-container-high' },
@@ -107,6 +108,8 @@ export const ExplorePanel: React.FC<ExplorePanelProps> = ({
         return 'bg-category-rivers/15 text-category-rivers border-category-rivers/30';
       case 'montanas':
         return 'bg-category-mountains/15 text-category-mountains border-category-mountains/30';
+      case 'peninsulas':
+        return 'bg-category-coasts/15 text-category-coasts border-category-coasts/30';
       case 'picos':
         return 'bg-category-peaks/15 text-category-peaks border-category-peaks/30';
       case 'costas':

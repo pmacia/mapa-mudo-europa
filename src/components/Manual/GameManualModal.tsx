@@ -608,21 +608,27 @@ export const GameManualModal: React.FC<GameManualModalProps> = ({
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Desglose de Accidentes Geográficos ({elements.length} Elementos)</h4>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                   <div className="p-2.5 bg-blue-50 dark:bg-blue-950/40 rounded-2xl border border-blue-200 dark:border-blue-900/40 font-medium">
-                    🌊 <strong>{count('rios')} ríos y {count('afluentes')} afluentes:</strong> los ríos principales y algunos afluentes europeos se filtran por separado. Son un contenido de ampliación y sus recorridos simplificados se pueden ajustar en el editor.
+                    🌊 <strong>{count('rios')} ríos y {count('afluentes')} afluentes:</strong> los ríos principales están en la lista de estudio; los afluentes disponibles son contenido de ampliación y se pueden filtrar por separado.
                   </div>
                   <div className="p-2.5 bg-amber-50 dark:bg-amber-950/40 rounded-2xl border border-amber-200 dark:border-amber-900/40 font-medium">
-                    🏔️ <strong>{count('montanas')} Cordilleras:</strong> Pirineos, Sistema Central, Ibérico, Béticas, Subbética, Penibética, Sierra Nevada, Montes de León...
+                    🏔️ <strong>{count('montanas')} Cordilleras y sistemas montañosos:</strong> Alpes, Urales, Cáucaso, Cárpatos, Apeninos, Balcanes y otros sistemas europeos.
+                  </div>
+                  <div className="p-2.5 bg-teal-50 dark:bg-teal-950/40 rounded-2xl border border-teal-200 dark:border-teal-900/40 font-medium">
+                    🗺️ <strong>{count('peninsulas')} Penínsulas:</strong> Escandinava, de Kola, Ibérica, Itálica y Balcánica; se representan y editan como polígonos.
                   </div>
                   <div className="p-2.5 bg-rose-50 dark:bg-rose-950/40 rounded-2xl border border-rose-200 dark:border-rose-900/40 font-medium">
-                    ⛰️ <strong>{count('picos')} Picos:</strong> Teide, Mulhacén y Aneto; la lista se adapta a los datos guardados en el editor.
+                    ⛰️ <strong>{count('picos')} Picos:</strong> Elbrús, Mont Blanc y Olimpo, además de otros picos de ampliación. El Olimpo está en la península balcánica, pero es un macizo independiente.
                   </div>
                   <div className="p-2.5 bg-cyan-50 dark:bg-cyan-950/40 rounded-2xl border border-cyan-200 dark:border-cyan-900/40 font-medium">
-                    🏖️ <strong>{count('costas')} Costas y Cabos:</strong> Cabo Norte, Cabo Kolka, Cabo Sarych, Cabo Matapán, Skagen, Estaca de Bares y Blanc-Nez...
+                    🏖️ <strong>{count('costas')} Accidentes costeros:</strong> Canal de la Mancha, Cabo Norte, Punta de San Mateo, Cabo de San Vicente, Golfo de León y otros de ampliación.
                   </div>
                   <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-900/40 font-medium">
-                    🏝️ <strong>{count('islas')} Islas:</strong> Gran Bretaña, Irlanda, Sicilia, Cerdeña, Creta y otras islas europeas
+                    🏝️ <strong>{count('islas')} Islas:</strong> Islandia, Islas Británicas, Sicilia, Cerdeña, Córcega, Creta, Chipre y otras islas de ampliación
                   </div>
                   <div className="p-2.5 bg-yellow-50 dark:bg-yellow-950/40 rounded-2xl border border-yellow-200 dark:border-yellow-900/40 font-medium">
+                    🌊 <strong>{count('mares')} Mares y océanos:</strong> Atlántico, Glacial Ártico y mar Blanco, Mediterráneo y sus divisiones, Báltico, Negro, Caspio y otros mares europeos.
+                  </div>
+                  <div className="p-2.5 bg-lime-50 dark:bg-lime-950/40 rounded-2xl border border-lime-200 dark:border-lime-900/40 font-medium">
                     🏞️ <strong>{count('unidades_relieve')} Unidades de relieve:</strong> Llanuras, mesetas y cuencas destacadas de Europa.
                   </div>
                   <div className="p-2.5 bg-indigo-50 dark:bg-indigo-950/40 rounded-2xl border border-indigo-200 dark:border-indigo-900/40 font-medium">
