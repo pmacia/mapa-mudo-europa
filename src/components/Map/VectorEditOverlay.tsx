@@ -331,7 +331,7 @@ export const VectorEditOverlay: React.FC<VectorEditOverlayProps> = ({
             onPointerDown={handleRotatePointerDown}
           >
             <circle
-              r="7.5"
+              r={5 / zoomLevel}
               fill="#f59e0b"
               stroke="#ffffff"
               strokeWidth="2"
@@ -342,7 +342,7 @@ export const VectorEditOverlay: React.FC<VectorEditOverlayProps> = ({
               d="M -3 -1 A 3.5 3.5 0 1 1 3 1"
               fill="none"
               stroke="#ffffff"
-              strokeWidth="1.2"
+              strokeWidth={1 / zoomLevel}
               strokeLinecap="round"
               pointerEvents="none"
             />
@@ -368,17 +368,17 @@ export const VectorEditOverlay: React.FC<VectorEditOverlayProps> = ({
         onPointerDown={handleTranslatePointerDown}
       >
         <circle
-          r="10"
+          r={7.5 / zoomLevel}
           fill="var(--ui-accent)"
           fillOpacity="0.25"
           stroke="var(--ui-accent)"
           strokeWidth="1.5"
           className="group-hover:scale-125 transition-transform"
         />
-        <circle r="4" fill="var(--ui-accent)" stroke="#ffffff" strokeWidth="1.5" />
+        <circle r={3 / zoomLevel} fill="var(--ui-accent)" stroke="#ffffff" strokeWidth="1.5" />
         {/* Crosshair arrows */}
         <path
-          d="M -8 0 L 8 0 M 0 -8 L 0 8"
+          d={`M ${-6 / zoomLevel} 0 L ${6 / zoomLevel} 0 M 0 ${-6 / zoomLevel} L 0 ${6 / zoomLevel}`}
           stroke="#ffffff"
           strokeWidth="1.2"
           pointerEvents="none"
@@ -394,7 +394,7 @@ export const VectorEditOverlay: React.FC<VectorEditOverlayProps> = ({
           onPointerDown={handleTranslatePointerDown}
         >
           <circle
-            r="16"
+            r={10 / zoomLevel}
             fill="none"
             stroke="#f59e0b"
             strokeWidth="2"
@@ -402,14 +402,14 @@ export const VectorEditOverlay: React.FC<VectorEditOverlayProps> = ({
             className="animate-spin"
             style={{ animationDuration: '8s' }}
           />
-          <circle r="6" fill="#f59e0b" stroke="#ffffff" strokeWidth="2" />
-          <circle r="2" fill="#ffffff" />
+          <circle r={4 / zoomLevel} fill="#f59e0b" stroke="#ffffff" strokeWidth="2" />
+          <circle r={1.5 / zoomLevel} fill="#ffffff" />
           <text
             x="0"
-            y="-22"
+            y={-15 / zoomLevel}
             textAnchor="middle"
             fill="#f59e0b"
-            fontSize="10"
+            fontSize={9 / zoomLevel}
             fontWeight="bold"
             className="drop-shadow-sm pointer-events-none"
           >
@@ -428,7 +428,7 @@ export const VectorEditOverlay: React.FC<VectorEditOverlayProps> = ({
             onClick={(e) => handleMidpointClick(e, mid.index, mid.x, mid.y)}
           >
             <circle
-              r="4.5"
+              r={3.5 / zoomLevel}
               fill="var(--ui-accent)"
               stroke="#ffffff"
               strokeWidth="1.5"
@@ -436,9 +436,9 @@ export const VectorEditOverlay: React.FC<VectorEditOverlayProps> = ({
             />
             {/* Plus sign */}
             <path
-              d="M -2.2 0 L 2.2 0 M 0 -2.2 L 0 2.2"
+              d={`M ${-1.7 / zoomLevel} 0 L ${1.7 / zoomLevel} 0 M 0 ${-1.7 / zoomLevel} L 0 ${1.7 / zoomLevel}`}
               stroke="#ffffff"
-              strokeWidth="1.2"
+              strokeWidth={1 / zoomLevel}
               strokeLinecap="round"
               pointerEvents="none"
             />
@@ -458,11 +458,12 @@ export const VectorEditOverlay: React.FC<VectorEditOverlayProps> = ({
               onPointerDown={(e) => handleVertexPointerDown(e, index)}
               onDoubleClick={(e) => handleVertexDoubleClick(e, index)}
             >
+              <circle r={9 / zoomLevel} fill="transparent" pointerEvents="all" />
               <circle
-                r={isSelected ? 7.5 : 5.5}
+                r={isSelected ? 4.5 / zoomLevel : 3.5 / zoomLevel}
                 fill={isSelected ? '#f59e0b' : '#ffffff'}
                 stroke={isSelected ? '#b45309' : 'var(--ui-accent)'}
-                strokeWidth={isSelected ? 2.5 : 2}
+                strokeWidth={isSelected ? 1.8 / zoomLevel : 1.5 / zoomLevel}
                 className="drop-shadow group-hover:scale-125 transition-transform"
               />
               <title>

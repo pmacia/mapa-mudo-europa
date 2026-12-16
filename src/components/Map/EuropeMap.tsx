@@ -465,7 +465,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
         <image id="europe-coast-overlay" href="/europe-coast-overlay.svg"
           x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
           preserveAspectRatio="none" pointerEvents="none" />
-        {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize={8.5 / zoomLevel} fontWeight="600" opacity="0.72">
+        {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize={7.5 / zoomLevel} fontWeight="600" opacity="0.72">
           <text x="235" y="405" textAnchor="middle">OCÉANO ATLÁNTICO</text>
           <text x="1008" y="375" textAnchor="middle">ASIA</text>
           <text x="595" y="668" textAnchor="middle">ÁFRICA</text>
@@ -545,7 +545,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                       y={elem.mapY}
                       textAnchor="middle"
                       fill={theme === 'nocturno' ? '#fef08a' : '#78350f'}
-                      fontSize={11 / zoomLevel}
+                      fontSize={10 / zoomLevel}
                       fontWeight="bold"
                       className="pointer-events-none drop-shadow-sm"
                       style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
@@ -633,7 +633,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                       y={elem.mapY - 8}
                       textAnchor="middle"
                       fill={theme === 'nocturno' ? '#38bdf8' : '#0369a1'}
-                      fontSize={11 / zoomLevel}
+                      fontSize={10 / zoomLevel}
                       fontWeight="bold"
                       className="pointer-events-none"
                       style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
@@ -835,7 +835,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                     y={elem.category === 'picos' ? -18 : 18}
                     textAnchor="middle"
                     fill={themeStyles.textPrimary}
-                    fontSize={11 / zoomLevel}
+                    fontSize={10 / zoomLevel}
                     fontWeight="bold"
                     className="pointer-events-none select-none drop-shadow-sm"
                     style={{ textShadow: theme === 'nocturno' ? '0 1px 3px #000' : '0 1px 2px #fff' }}
@@ -921,7 +921,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                     y="-5"
                     textAnchor="middle"
                     fill="#ffffff"
-                    fontSize={9.5 / zoomLevel}
+                    fontSize={9 / zoomLevel}
                     fontWeight="900"
                     letterSpacing="0.4"
                   >
