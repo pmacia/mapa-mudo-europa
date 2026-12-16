@@ -40,7 +40,7 @@ const MODES = [
 export const Header: React.FC<HeaderProps> = ({ currentMode, onModeChange, activeCount,
   onOpenAccidentFilter, theme, onThemeChange, stats, onOpenAchievements, onOpenPrintable,
   onOpenManual, soundEnabled, onToggleSound, onSearchSelect, onSelectElement, isVectorEditMode,
-  onSaveVectorEdit, onExportConfiguration,
+  onSaveVectorEdit, onExportConfiguration, onReloadInstalledData,
   onCancelVectorEdit, hasUnsavedChanges, editingElementName }) => {
   const [popup, setPopup] = useState<'tools' | 'theme' | 'search' | null>(null);
   const [query, setQuery] = useState('');
