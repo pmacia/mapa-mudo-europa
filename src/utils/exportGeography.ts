@@ -5,7 +5,7 @@ import { BADGES, CATEGORY_INFO } from '../data/geographyData';
 /** Exporta valores finales: no vuelve a aplicar los ajustes del dataset original. */
 export function buildGeographyFiles(elements: readonly GeoElement[]) {
   const ids = new Set<string>();
-  const vectors = { viewBox: '0 0 1200 675', rivers: {} as Record<string, string>, mountainRanges: {} as Record<string, string>, rangeCenters: {} as Record<string, { x: number; y: number }>, landmarks: {} as Record<string, { x: number; y: number }> };
+  const vectors = { viewBox: '0 0 1200 675', rivers: {} as Record<string, string>, polygons: {} as Record<string, string>, landmarks: {} as Record<string, { x: number; y: number }> };
   const entries = elements.map(element => {
     if (!element.id || ids.has(element.id)) throw new Error('Hay identificadores vacíos o duplicados.');
     ids.add(element.id);
@@ -16,12 +16,12 @@ export function buildGeographyFiles(elements: readonly GeoElement[]) {
     }
     const { mapX, mapY, svgPath, ...metadata } = element;
     const key = JSON.stringify(element.id);
-    const centerGroup = element.svgType === 'polygon' ? 'rangeCenters' : 'landmarks';
+    const centerGroup = 'landmarks';
     // defineProperty también admite identificadores como __proto__ sin alterar el objeto.
     Object.defineProperty(vectors[centerGroup], element.id, { value: { x: mapX, y: mapY }, enumerable: true });
     let path = '';
     if (svgPath !== undefined) {
-      const group = element.svgType === 'polyline' ? 'rivers' : 'mountainRanges';
+      const group = element.svgType === 'polyline' ? 'rivers' : 'polygons';
       Object.defineProperty(vectors[group], element.id, { value: svgPath, enumerable: true });
       path = `,\n  svgPath: ACCIDENTS_VECTOR_DATA.${group}[${key}]`;
     }
@@ -68,7 +68,7 @@ export function downloadGeographyConfiguration(elements: readonly GeoElement[]) 
   const bytes = buildConfigurationZip(buildGeographyFiles(elements));
   const blob = new Blob([bytes as BlobPart], { type: 'application/zip' });
   const url = URL.createObjectURL(blob), link = document.createElement('a');
-  link.href = url; link.download = 'geoespana-configuracion.zip';
+  link.href = url; link.download = 'geoeuropa-configuracion.zip';
   document.body.appendChild(link); link.click(); link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

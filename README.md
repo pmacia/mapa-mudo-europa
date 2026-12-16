@@ -43,7 +43,7 @@ El juego incluye niveles, medallas, rachas y resultados. La nota sobre diez se c
 
 ## Cartografía y capas
 
-El catálogo distingue **ríos, afluentes de ampliación, montañas, picos, costas, mares, islas y unidades de relieve**. Los afluentes se muestran opcionalmente y se pueden practicar por separado; entre los incluidos están Tisza → Danubio y Oka → Volga. Consulta [Afluentes](docs/tributaries.md).
+El catálogo distingue **ríos, afluentes de ampliación, montañas, picos, costas, mares, islas y unidades de relieve**. Las cordilleras se dibujan como polígonos SVG cerrados y editables; los picos se mantienen como puntos con icono. Los afluentes se muestran opcionalmente y se pueden practicar por separado; entre los incluidos están Tisza → Danubio y Oka → Volga. Consulta [Afluentes](docs/tributaries.md).
 
 El menú de capas permite:
 
