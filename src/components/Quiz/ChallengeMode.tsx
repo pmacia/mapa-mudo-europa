@@ -678,7 +678,7 @@ export const ChallengeMode: React.FC<ChallengeModeProps> = ({
   return (
     <div data-challenge="localizar" className={`w-full flex flex-col gap-3.5 ${className || ''}`}>
       {/* 1. HUD Superior de Partida (Stitch Ubicar) */}
-      <section className="w-full bg-surface-container-lowest dark:bg-slate-900 rounded-DEFAULT p-3 sm:p-4 shadow-[0_4px_0_#dbe1ff] dark:shadow-none border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <section className="w-full bg-surface-container-lowest dark:bg-slate-900 rounded-DEFAULT p-3 sm:p-4 shadow-[0_4px_0_#dbe1ff] dark:shadow-none border border-slate-200 dark:border-slate-800 flex flex-col gap-2.5">
         {/* Ronda y Progreso Segmentado */}
         <div className="flex items-center gap-3 min-w-[200px]">
           <div className="flex flex-col">
@@ -711,90 +711,64 @@ export const ChallengeMode: React.FC<ChallengeModeProps> = ({
           </div>
         </div>
 
-        {/* Vidas Restantes */}
-        <div className="flex items-center gap-1.5 bg-surface-container-low dark:bg-slate-800 px-3 py-1 rounded-full shadow-[0_2px_0_#cbd5e1] dark:shadow-none">
-          <span className="font-label-caps text-[9px] text-on-surface-variant font-bold mr-1">VIDAS</span>
-          {Array.from({ length: GAME_CONFIG.GAMEPLAY.INITIAL_LIVES }, (_, i) => i + 1).map((h) => (
-            <Heart
-              key={h}
-              className={`w-4 h-4 transition-transform ${
-                h <= lives
-                  ? 'text-danger-rose fill-danger-rose animate-bounce'
-                  : 'text-outline-variant opacity-40'
-              }`}
-            />
-          ))}
-        </div>
+        {/* Vidas, Combo y Puntuación en la misma línea */}
+        <div className="flex items-center gap-1.5 whitespace-nowrap">
+          {/* Vidas Restantes */}
+          <div className="flex items-center gap-1 bg-surface-container-low dark:bg-slate-800 px-2.5 py-1 rounded-full shadow-[0_2px_0_#cbd5e1] dark:shadow-none">
+            <span className="font-label-caps text-[10px] text-on-surface-variant font-bold">VIDAS</span>
+            {Array.from({ length: GAME_CONFIG.GAMEPLAY.INITIAL_LIVES }, (_, i) => i + 1).map((h) => (
+              <Heart
+                key={h}
+                className={`w-3.5 h-3.5 transition-transform ${
+                  h <= lives
+                    ? 'text-danger-rose fill-danger-rose animate-bounce'
+                    : 'text-outline-variant opacity-40'
+                }`}
+              />
+            ))}
+          </div>
 
-        {/* Combo & Puntuación */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 bg-adventure-orange/15 px-2.5 sm:px-3 py-1 rounded-full shadow-[0_2px_0_#fdba74]">
-            <Flame className="w-4 h-4 text-adventure-orange animate-pulse" />
-            <span className="font-headline-md text-xs text-adventure-orange font-bold">
+          {/* Combo */}
+          <div className="flex items-center gap-1 bg-adventure-orange/15 px-2.5 py-1 rounded-full shadow-[0_2px_0_#fdba74]">
+            <Flame className="w-3.5 h-3.5 text-adventure-orange animate-pulse" />
+            <span className="font-headline-md text-[10px] text-adventure-orange font-bold">
               x{streak || 1} Combo
             </span>
           </div>
 
-          <div className="flex items-center gap-1 bg-secondary-fixed dark:bg-amber-950/70 px-2.5 sm:px-3 py-1 rounded-full shadow-[0_2px_0_#fea619]">
-            <Trophy className="w-4 h-4 text-secondary" />
-            <span className="font-headline-md text-xs font-black text-on-secondary-fixed">
+          {/* Puntuación */}
+          <div className="flex items-center gap-1 bg-secondary-fixed dark:bg-amber-950/70 px-2.5 py-1 rounded-full shadow-[0_2px_0_#fea619]">
+            <Trophy className="w-3.5 h-3.5 text-secondary" />
+            <span className="font-headline-md text-[10px] font-black text-on-secondary-fixed">
               {score} PTS
             </span>
           </div>
         </div>
 
-        {/* Botones Auxiliares: Pista Educativa & Saltar */}
-        <div className="flex flex-col gap-1.5 w-full">
-          {/* Fila 1: Vidas, combo y puntos en una sola línea */}
-          <div className="flex items-center gap-1.5 whitespace-nowrap">
-            {/* Vidas */}
-            <div className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface-container dark:bg-slate-800">
-              <Heart className="w-3.5 h-3.5 text-rose-500" />
-              <span>{lives}</span>
-            </div>
+        {/* Botones Auxiliares: Manual/Auto a la izquierda y Altavoz a la derecha */}
+        <div className="flex items-center justify-between w-full">
+          {/* Advance mode toggle */}
+          <button
+            onClick={() => {
+              const nextMode = autoAdvanceMode === 'manual' ? 'auto' : 'manual';
+              setAutoAdvanceMode(nextMode);
+              localStorage.setItem('geoespana_advance_mode', nextMode);
+            }}
+            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface-container dark:bg-slate-800 hover:bg-surface-container-high transition-colors cursor-pointer"
+            title="Cambiar entre avance manual o automático tras respuesta"
+          >
+            {autoAdvanceMode === 'auto' ? <PlayCircle className="w-3.5 h-3.5 text-amber-500" /> : <PauseCircle className="w-3.5 h-3.5 text-blue-500" />}
+            <span>{autoAdvanceMode === 'auto' ? 'Auto (2s)' : 'Manual'}</span>
+          </button>
 
-            {/* Combo */}
-            <div className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface-container dark:bg-slate-800">
-              <Flame className="w-3.5 h-3.5 text-amber-500" />
-              <span>x{combo}</span>
-            </div>
-
-            {/* Puntos */}
-            <div className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface-container dark:bg-slate-800">
-              <Trophy className="w-3.5 h-3.5 text-primary" />
-              <span>{score}</span>
-            </div>
-          </div>
-
-          {/* Fila 2: Pausa a la izquierda y altavoz a la derecha */}
-          <div className="flex items-center justify-between w-full">
-            {/* Advance mode toggle */}
-            <button
-              onClick={() => {
-                const nextMode = autoAdvanceMode === 'manual' ? 'auto' : 'manual';
-                setAutoAdvanceMode(nextMode);
-                localStorage.setItem('geoespana_advance_mode', nextMode);
-              }}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface-container dark:bg-slate-800 hover:bg-surface-container-high transition-colors cursor-pointer"
-              title="Cambiar entre avance manual o automático tras respuesta"
-            >
-              {autoAdvanceMode === 'auto' ? (
-                <PlayCircle className="w-3.5 h-3.5 text-amber-500" />
-              ) : (
-                <PauseCircle className="w-3.5 h-3.5 text-blue-500" />
-              )}
-              <span>{autoAdvanceMode === 'auto' ? 'Auto (2s)' : 'Pausa'}</span>
-            </button>
-
-            {/* Speak button */}
-            <button
-              onClick={speakQuestion}
-              className="w-7 h-7 rounded-full bg-surface-container dark:bg-slate-800 flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors cursor-pointer"
-              title="Escuchar nombre del accidente"
-            >
-              <Volume2 className="w-3.5 h-3.5" />
-            </button>
-          </div>
+          {/* Speak button */}
+          <button
+            onClick={speakQuestion}
+            className="w-7 h-7 rounded-full bg-surface-container dark:bg-slate-800 flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors cursor-pointer"
+            title="Escuchar nombre del accidente"
+          >
+            <Volume2 className="w-3.5 h-3.5" />
+          </button>
         </div>
       </section>
 
@@ -818,7 +792,7 @@ export const ChallengeMode: React.FC<ChallengeModeProps> = ({
               </div>
 
               <h1 className="font-display-lg text-lg sm:text-xl text-on-primary tracking-tight leading-tight">
-                TOCA EN EL MAPA:{' '}
+                TOCA EN EL MAPA MUDO:{' '}
                 <span className="text-secondary-fixed underline decoration-secondary-container decoration-4 underline-offset-4">
                   {currentQuestion.name}
                 </span>
