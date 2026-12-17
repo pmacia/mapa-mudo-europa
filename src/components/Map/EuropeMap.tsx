@@ -1,6 +1,6 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { GeoElement, CategoryType } from '../../types/geography';
-import { DEFAULT_MAP_ZOOM, EUROPE_MAP_ASSETS, EUROPE_MAP_FRAME, MAX_MAP_ZOOM, MIN_MAP_ZOOM, ZOOM_STEP } from '../../constants/mapConfig';
+import { DEFAULT_MAP_ZOOM, EUROPE_MAP_ASSETS, EUROPE_MAP_FRAME, MAX_MAP_ZOOM, MIN_MAP_ZOOM, PHONE_MAP_ZOOM, ZOOM_STEP } from '../../constants/mapConfig';
 import { MAP_THEME_STYLES, MAP_LABEL_FONT_SIZE, RIVER_STYLE, PENINSULA_STYLE, getRiverHitStrokeWidth } from '../../constants/mapStyles';
 import type { MapTheme } from '../../constants/mapStyles';
 import { CompassRose } from './CompassRose';
@@ -105,7 +105,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
   onUpdateElementGeometry,
 }) => {
   const [hoveredElement, setHoveredElement] = useState<GeoElement | null>(null);
-  const [zoomLevel, setZoomLevel] = useState<number>(DEFAULT_MAP_ZOOM);
+  const [zoomOverride, setZoomOverride] = useState<number | null>(null);
   const [panOffset, setPanOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const panGesture = useRef<{ pointerId: number; x: number; y: number; panX: number; panY: number } | null>(null);
@@ -121,7 +121,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
   const markerPositions = useMemo(() => getSeparatedMarkerPositions(elements), [elements]);
 
   // The base framing depends only on the viewport and the mainland geometry, never on overlays.
-  const [frame, setFrame] = useState({ x: 0, y: 0, width: 1200, height: 675, scale: 1 });
+  const [frame, setFrame] = useState({ x: 0, y: 0, width: 1200, height: 675, scale: 1, initialZoom: DEFAULT_MAP_ZOOM });
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -143,8 +143,10 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
             ? Math.max(.42, (bounds.height * sourceScale * scale / 2 + 16) / height)
             : portraitOtherModesCenter)
         : .5;
+      const isPhoneSize = width < 600 || (width < 1024 && height < 600);
+      const initialZoom = isPhoneSize ? PHONE_MAP_ZOOM : DEFAULT_MAP_ZOOM;
       setFrame({ x: centerX - viewWidth / 2, y: centerY - viewHeight * verticalCenter,
-        width: viewWidth, height: viewHeight, scale });
+        width: viewWidth, height: viewHeight, scale, initialZoom });
     };
     const initial = container.getBoundingClientRect();
     fit(initial.width, initial.height);
@@ -153,7 +155,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
     return () => observer.disconnect();
   }, [currentMode]);
   useEffect(() => {
-    setZoomLevel(DEFAULT_MAP_ZOOM);
+    setZoomOverride(null);
     setPanOffset({ x: 0, y: 0 });
     panGesture.current = null;
     touchPointers.current.clear();
@@ -161,6 +163,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
     didPan.current = false;
     setIsDragging(false);
   }, [currentMode, isVectorEditMode]);
+  const zoomLevel = zoomOverride ?? frame.initialZoom;
   const viewWidth = frame.width / zoomLevel;
   const viewHeight = frame.height / zoomLevel;
   const viewX = frame.x + (frame.width - viewWidth) / 2 - panOffset.x / (frame.scale * zoomLevel);
@@ -169,10 +172,8 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
   const themeStyles = MAP_THEME_STYLES[theme];
 
   const handleZoom = (delta: number) => {
-    setZoomLevel((prev) => {
-      const next = Math.max(MIN_MAP_ZOOM, Math.min(MAX_MAP_ZOOM, prev + delta));
-      return next;
-    });
+    setZoomOverride(current =>
+      Math.max(MIN_MAP_ZOOM, Math.min(MAX_MAP_ZOOM, (current ?? frame.initialZoom) + delta)));
   };
 
   // The wheel zooms toward the pointer, as in common map interfaces.
@@ -195,11 +196,11 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
       x: current.x + frame.scale * (zoomLevel - nextZoom) * (worldX - centerX),
       y: current.y + frame.scale * (zoomLevel - nextZoom) * (worldY - centerY),
     }));
-    setZoomLevel(nextZoom);
+    setZoomOverride(nextZoom);
   };
 
   const handleResetZoom = () => {
-    setZoomLevel(DEFAULT_MAP_ZOOM);
+    setZoomOverride(null);
     setPanOffset({ x: 0, y: 0 });
   };
 
@@ -239,7 +240,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
         const [a, b] = [...touchPointers.current.values()];
         const zoom = Math.max(MIN_MAP_ZOOM, Math.min(MAX_MAP_ZOOM, pinch.zoom * Math.hypot(b.x - a.x, b.y - a.y) / pinch.distance));
         const ratio = zoom / pinch.zoom;
-        setZoomLevel(zoom);
+        setZoomOverride(zoom);
         // Keep the geographic point below the midpoint anchored, even while both fingers move.
         setPanOffset({
           x: (a.x + b.x) / 2 - pinch.centerX - (pinch.x - pinch.centerX - pinch.panX) * ratio,
@@ -360,7 +361,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
         >
           <ZoomOut className="w-5 h-5 text-on-surface-variant" />
         </button>
-        {(zoomLevel !== DEFAULT_MAP_ZOOM || panOffset.x !== 0 || panOffset.y !== 0) && (
+        {(zoomLevel !== frame.initialZoom || panOffset.x !== 0 || panOffset.y !== 0) && (
           <button
             onClick={handleResetZoom}
             aria-label="Recentrar mapa"

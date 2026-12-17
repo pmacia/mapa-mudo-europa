@@ -28,6 +28,7 @@ try {
   const hide=()=>page.getByRole('button',{name:'Ocultar interfaz',exact:true}).click();
   await hide();
   const initial=await view();
+  const fittedWidth=initial[2]*.6;
   const anchor=await worldAt(130,380);
   await touch('touchStart',[[80,330],[180,430]]);
   await touch('touchMove',[[50,300],[210,460]]);
@@ -42,11 +43,14 @@ try {
   await touch('touchMove',[[110,350],[210,450]]);
   await waitForAnchor(160,400,anchor);
   await touch('touchMove',[[129,379],[131,381]]);
-  await waitForWidth(initial[2]*2);
-  await touch('touchMove',[[5,180],[355,640]]);
-  await waitForWidth(initial[2]/4);
-  await touch('touchMove',[[80,330],[180,430]]);
+  await waitForWidth(fittedWidth/.5);
   await touch('touchEnd',[]);
+  await touch('touchStart',[[142,381],[162,401]]);
+  await touch('touchMove',[[5,180],[355,640]]);
+  await waitForWidth(fittedWidth/4);
+  await touch('touchEnd',[]);
+  await show();await page.getByRole('button',{name:'Recentrar mapa',exact:true}).click();
+  await hide();
   // Pan with the remaining finger after a pinch: rebase without a jump.
   await touch('touchStart',[[80,330],[180,430]]);
   await touch('touchMove',[[50,300],[210,460]]);
@@ -63,6 +67,7 @@ try {
   assert.ok((await view())[2]<initial[2]);
   await page.getByRole('button',{name:'Recentrar mapa',exact:true}).tap();
   assert.ok(Math.abs((await view())[2]-initial[2])<1);
+  assert.equal(await page.getByRole('button',{name:'Recentrar mapa',exact:true}).count(),0);
   await page.getByRole('button',{name:'Modo Ubicar en el mapa',exact:true}).click();
   const attempts=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('geoespana_player_stats_v2')).totalAttempts);
   const initialAttempts=await attempts();

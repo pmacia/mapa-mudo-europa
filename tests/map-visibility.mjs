@@ -9,6 +9,16 @@ try {
   const canvas=page.locator('[data-map-canvas]');
   const viewport=await canvas.evaluate(el=>{const b=el.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height};});
   assert.deepEqual(viewport,{x:0,y:0,width:844,height:390},'Landscape canvas must fill the viewport');
+  const mapImage=canvas.locator('#europe-map-base');
+  const mapSize=await mapImage.evaluate(el=>({width:el.width.baseVal.value,height:el.height.baseVal.value}));
+  const assertFraming=async (width,height,zoom)=>{
+    const fit=await mapImage.boundingBox();
+    assert.ok(fit&&fit.x>=12&&fit.y>=12&&fit.x+fit.width<=width-12&&fit.y+fit.height<=height-12,`Europe must fit ${width}x${height}: ${JSON.stringify(fit)}`);
+    const scale=Math.min((width-32)/mapSize.width,(height-32)/mapSize.height);
+    assert.ok(Math.abs(fit.width-mapSize.width*scale*zoom)<1,`Europe starts at ${zoom*100}% in ${width}x${height}`);
+  };
+  await assertFraming(844,390,.6);
+  assert.equal(await page.getByRole('button',{name:'Recentrar mapa',exact:true}).count(),0);
   const snapshot=()=>canvas.evaluate(el=>({box:el.getAttribute('viewBox'),transform:el.style.transform}));
   const open=()=>page.getByRole('button',{name:'Subopciones de visibilidad',exact:true}).click();
   const menu=page.getByRole('dialog',{name:'Visibilidad',exact:true});
@@ -31,12 +41,10 @@ try {
   const eye=page.getByRole('button',{name:'Ocultar interfaz',exact:true});await eye.dispatchEvent('pointerdown',{pointerId:1,isPrimary:true,button:0});await page.waitForTimeout(600);await eye.dispatchEvent('pointerup',{pointerId:1,isPrimary:true,button:0});await eye.dispatchEvent('click');
   assert.equal(await menu.isVisible(),true);assert.equal(await eye.isVisible(),true,'Long press does not hide interface');await page.keyboard.press('Escape');
   await eye.dispatchEvent('pointerdown',{pointerId:2,isPrimary:true,button:0});await eye.dispatchEvent('pointercancel',{pointerId:2});await page.waitForTimeout(600);assert.equal(await menu.isVisible(),false,'Canceled press cannot open menu');
-  for(const [width,height] of [[360,640],[390,844],[844,390],[1440,900]]){
+  for(const [width,height,zoom] of [[360,640,.6],[390,844,.6],[844,390,.6],[768,1024,1],[1440,900,1]]){
     await page.setViewportSize({width,height});await page.waitForTimeout(150);
     const base=await snapshot();await toggle('Ficha del reto');assert.deepEqual(await snapshot(),base);await toggle('Ficha del reto');
-    const fit=await canvas.locator('#europe-map-base').boundingBox();
-    assert.ok(fit&&fit.x>=12&&fit.y>=12&&fit.x+fit.width<=width-12&&fit.y+fit.height<=height-12,`Europe must fit ${width}x${height}: ${JSON.stringify(fit)}`);
-    assert.ok(fit.width>=width*.88||fit.height>=height*.88,'Europe uses available width or height');
+    await assertFraming(width,height,zoom);
   }
   await page.setViewportSize({width:390,height:844});await page.waitForTimeout(150);
   const touchBefore=await snapshot();

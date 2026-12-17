@@ -9,7 +9,7 @@ export const MAP_CONFIG = {
   },
   ZOOM: {
     INITIAL: 1.0, // Aprovecha el encuadre calculado para cada pantalla
-    RESET: 1.0,   // Nivel de zoom aplicado al pulsar el botón de recentrado
+    PHONE_INITIAL: 0.6,
     MIN: 0.5,      // Límite mínimo de zoom (alejamiento máximo)
     MAX: 4.0,      // Límite máximo de zoom (acercamiento máximo)
     STEP: 0.16,    // Incremento o decremento por cada pulsación en los botones +/-
@@ -33,6 +33,7 @@ export const EUROPE_MAP_ASSETS = {
  * Constantes directas para facilitar su importación y uso en componentes.
  */
 export const DEFAULT_MAP_ZOOM: number = MAP_CONFIG.ZOOM.INITIAL;
+export const PHONE_MAP_ZOOM: number = MAP_CONFIG.ZOOM.PHONE_INITIAL;
 export const MIN_MAP_ZOOM: number = MAP_CONFIG.ZOOM.MIN;
 export const MAX_MAP_ZOOM: number = MAP_CONFIG.ZOOM.MAX;
 export const ZOOM_STEP: number = MAP_CONFIG.ZOOM.STEP;
