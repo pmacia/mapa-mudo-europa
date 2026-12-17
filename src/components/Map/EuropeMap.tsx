@@ -1,6 +1,6 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { GeoElement, CategoryType } from '../../types/geography';
-import { DEFAULT_MAP_ZOOM, EUROPE_MAP_ASSETS, EUROPE_MAP_FRAME, MAX_MAP_ZOOM, MIN_MAP_ZOOM, PHONE_MAP_ZOOM, ZOOM_STEP } from '../../constants/mapConfig';
+import { DEFAULT_MAP_ZOOM, EUROPE_MAP_ASSETS, EUROPE_MAP_FRAME, MAP_CONFIG, MAX_MAP_ZOOM, MIN_MAP_ZOOM, PHONE_MAP_ZOOM, ZOOM_STEP } from '../../constants/mapConfig';
 import { MAP_THEME_STYLES, MAP_LABEL_FONT_SIZE, RIVER_STYLE, PENINSULA_STYLE, getRiverHitStrokeWidth } from '../../constants/mapStyles';
 import type { MapTheme } from '../../constants/mapStyles';
 import { CompassRose } from './CompassRose';
@@ -121,39 +121,48 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
   const markerPositions = useMemo(() => getSeparatedMarkerPositions(elements), [elements]);
 
   // The base framing depends only on the viewport and the mainland geometry, never on overlays.
-  const [frame, setFrame] = useState({ x: 0, y: 0, width: 1200, height: 675, scale: 1, initialZoom: DEFAULT_MAP_ZOOM });
+  const [frame, setFrame] = useState({
+    x: 0, y: 0, width: 1200, height: 675, scale: 1, initialZoom: DEFAULT_MAP_ZOOM, isPhoneSize: false,
+  });
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
     const bounds = EUROPE_MAP_FRAME;
-    const sourceScale = 1;
+    const { FIT_INSET: inset, PHONE: phone, VERTICAL_CENTER: centers } = MAP_CONFIG.FRAME;
     const fit = (width: number, height: number) => {
-      if (width <= 32 || height <= 32) return;
-      const scale = Math.min((width - 32) / (bounds.width * sourceScale), (height - 32) / (bounds.height * sourceScale));
+      const availableWidth = width - 2 * inset;
+      const availableHeight = height - 2 * inset;
+      if (availableWidth <= 0 || availableHeight <= 0) return;
+      const scale = Math.min(availableWidth / bounds.width, availableHeight / bounds.height);
       const viewWidth = width / scale;
       const viewHeight = height / scale;
-      const centerX = (bounds.x + bounds.width / 2) * sourceScale;
-      const centerY = (bounds.y + bounds.height / 2) * sourceScale;
-      // In portrait: contrarreloj keeps its perfect height (0.42),
-      // while other modes (explorar, ubicar, quiz) align higher up (0.17 - 0.28 according to device).
-      const isPortrait = width < height;
-      const portraitOtherModesCenter = Math.max(0.17, Math.min(0.28, 0.17 + (Math.max(0.45, Math.min(0.75, width / height)) - 0.45) / 0.30 * 0.11));
-      const verticalCenter = isPortrait
-        ? (currentMode === 'contrarreloj'
-            ? Math.max(.42, (bounds.height * sourceScale * scale / 2 + 16) / height)
-            : portraitOtherModesCenter)
-        : .5;
-      const isPhoneSize = width < 600 || (width < 1024 && height < 600);
+      const centerX = bounds.x + bounds.width / 2;
+      const centerY = bounds.y + bounds.height / 2;
+      const isPhoneSize = width < phone.SHORT_SIDE_LIMIT ||
+        (width < phone.LANDSCAPE_WIDTH_LIMIT && height < phone.SHORT_SIDE_LIMIT);
       const initialZoom = isPhoneSize ? PHONE_MAP_ZOOM : DEFAULT_MAP_ZOOM;
+      let verticalCenter: number = centers.LANDSCAPE;
+      if (width < height) {
+        if (isPhoneSize && currentMode === 'explorar' && !isVectorEditMode) {
+          verticalCenter = centers.PHONE_PORTRAIT_EXPLORE;
+        } else if (currentMode === 'contrarreloj') {
+          verticalCenter = Math.max(centers.PORTRAIT_TIMED_MIN, (bounds.height * scale / 2 + inset) / height);
+        } else {
+          const { MIN_ASPECT, MAX_ASPECT, MIN_CENTER, MAX_CENTER } = centers.PORTRAIT_OTHER;
+          const aspect = Math.max(MIN_ASPECT, Math.min(MAX_ASPECT, width / height));
+          const progress = (aspect - MIN_ASPECT) / (MAX_ASPECT - MIN_ASPECT);
+          verticalCenter = MIN_CENTER + progress * (MAX_CENTER - MIN_CENTER);
+        }
+      }
       setFrame({ x: centerX - viewWidth / 2, y: centerY - viewHeight * verticalCenter,
-        width: viewWidth, height: viewHeight, scale, initialZoom });
+        width: viewWidth, height: viewHeight, scale, initialZoom, isPhoneSize });
     };
     const initial = container.getBoundingClientRect();
     fit(initial.width, initial.height);
     const observer = new ResizeObserver(([entry]) => fit(entry.contentRect.width, entry.contentRect.height));
     observer.observe(container);
     return () => observer.disconnect();
-  }, [currentMode]);
+  }, [currentMode, isVectorEditMode]);
   useEffect(() => {
     setZoomOverride(null);
     setPanOffset({ x: 0, y: 0 });
@@ -164,6 +173,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
     setIsDragging(false);
   }, [currentMode, isVectorEditMode]);
   const zoomLevel = zoomOverride ?? frame.initialZoom;
+  const labelScale = (frame.isPhoneSize ? MAP_CONFIG.LABELS.PHONE_SCALE : MAP_CONFIG.LABELS.DEFAULT_SCALE) / zoomLevel;
   const viewWidth = frame.width / zoomLevel;
   const viewHeight = frame.height / zoomLevel;
   const viewX = frame.x + (frame.width - viewWidth) / 2 - panOffset.x / (frame.scale * zoomLevel);
@@ -426,7 +436,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
         <image id="europe-coast-overlay" href={EUROPE_MAP_ASSETS.coast}
           x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
           preserveAspectRatio="none" style={{ filter: themeStyles.coastImageFilter }} pointerEvents="none" />
-        {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize={MAP_LABEL_FONT_SIZE.regional / zoomLevel} fontWeight="600" opacity="0.72">
+        {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize={MAP_LABEL_FONT_SIZE.regional * labelScale} fontWeight="600" opacity="0.72">
           <text x="1008" y="375" textAnchor="middle">ASIA</text>
           <text x="595" y="668" textAnchor="middle">ÁFRICA</text>
         </g>}
@@ -479,7 +489,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                       y={elem.mapY}
                       textAnchor="middle"
                       fill={isPeninsula ? '#0e7490' : themeStyles.reliefLabel}
-                      fontSize={MAP_LABEL_FONT_SIZE.feature / zoomLevel}
+                      fontSize={MAP_LABEL_FONT_SIZE.feature * labelScale}
                       fontWeight="bold"
                       className="pointer-events-none drop-shadow-sm"
                       style={{ textShadow: themeStyles.labelTextShadow }}
@@ -567,7 +577,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                       y={elem.mapY - 8}
                       textAnchor="middle"
                       fill={themeStyles.riverLabel}
-                      fontSize={MAP_LABEL_FONT_SIZE.feature / zoomLevel}
+                      fontSize={MAP_LABEL_FONT_SIZE.feature * labelScale}
                       fontWeight="bold"
                       className="pointer-events-none"
                       style={{ textShadow: themeStyles.labelTextShadow }}
@@ -770,7 +780,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                     y={elem.category === 'picos' ? -18 : 18}
                     textAnchor="middle"
                     fill={themeStyles.textPrimary}
-                    fontSize={MAP_LABEL_FONT_SIZE.feature / zoomLevel}
+                    fontSize={MAP_LABEL_FONT_SIZE.feature * labelScale}
                     fontWeight="bold"
                     className="pointer-events-none select-none drop-shadow-sm"
                     style={{ textShadow: themeStyles.labelTextShadow }}
@@ -859,7 +869,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                     y="-5"
                     textAnchor="middle"
                     fill="#ffffff"
-                    fontSize={MAP_LABEL_FONT_SIZE.challenge / zoomLevel}
+                    fontSize={MAP_LABEL_FONT_SIZE.challenge * labelScale}
                     fontWeight="900"
                     letterSpacing="0.4"
                   >

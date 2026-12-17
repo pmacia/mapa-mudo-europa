@@ -28,7 +28,12 @@ try {
   const hide=()=>page.getByRole('button',{name:'Ocultar interfaz',exact:true}).click();
   await hide();
   const initial=await view();
-  const fittedWidth=initial[2]*.6;
+  const fittedWidth=await map.evaluate(svg=>{
+    const {width,height}=svg.getBoundingClientRect();
+    const image=svg.querySelector('#europe-map-base');
+    const scale=Math.min((width-32)/image.width.baseVal.value,(height-32)/image.height.baseVal.value);
+    return width/scale;
+  });
   const anchor=await worldAt(130,380);
   await touch('touchStart',[[80,330],[180,430]]);
   await touch('touchMove',[[50,300],[210,460]]);

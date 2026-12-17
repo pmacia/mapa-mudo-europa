@@ -12,7 +12,7 @@ Construida con React 19, TypeScript, Vite 8 y Tailwind CSS 4. Funciona en el nav
 
 El mapa vectorial ocupa el fondo de la pantalla. Las barras y los paneles flotan sobre él con superficies traslúcidas; abrirlos u ocultarlos no modifica el tamaño del mapa. El encuadre inicial adapta el mapa europeo al espacio disponible. Se puede ampliar, reducir y desplazar para explorar sus regiones e islas.
 
-En pantallas de tamaño móvil, el mapa parte del 60 % del encuadre ajustado a la pantalla. El botón **Recentrar mapa** recupera esa vista.
+En pantallas de tamaño móvil, el mapa parte del 120 % del encuadre ajustado a la pantalla y sus etiquetas se ven al doble de tamaño. En **Explorar** con el móvil en vertical, el centro del mapa se sitúa más abajo, entre la cabecera y el Atlas. El botón **Recentrar mapa** recupera la vista inicial.
 
 - **Gestos táctiles:** arrastra con un dedo para desplazarte y separa o junta dos dedos sobre el mapa para acercar o alejar. El zoom sigue el punto entre los dedos; los paneles conservan sus controles y desplazamiento propios. También puedes utilizar los botones + y −; la rueda del ratón acerca o aleja el mapa alrededor del puntero.
 - **Temas:** Clásico · Claro, Relieve Moderno · Claro y Modo Nocturno.

@@ -11,13 +11,24 @@ try {
   assert.deepEqual(viewport,{x:0,y:0,width:844,height:390},'Landscape canvas must fill the viewport');
   const mapImage=canvas.locator('#europe-map-base');
   const mapSize=await mapImage.evaluate(el=>({width:el.width.baseVal.value,height:el.height.baseVal.value}));
-  const assertFraming=async (width,height,zoom)=>{
+  const phoneZoom=1.2;
+  const assertFraming=async (width,height,zoom,verticalCenter)=>{
     const fit=await mapImage.boundingBox();
-    assert.ok(fit&&fit.x>=12&&fit.y>=12&&fit.x+fit.width<=width-12&&fit.y+fit.height<=height-12,`Europe must fit ${width}x${height}: ${JSON.stringify(fit)}`);
+    assert.ok(fit,`Europe must render in ${width}x${height}`);
     const scale=Math.min((width-32)/mapSize.width,(height-32)/mapSize.height);
     assert.ok(Math.abs(fit.width-mapSize.width*scale*zoom)<1,`Europe starts at ${zoom*100}% in ${width}x${height}`);
+    if(verticalCenter!==undefined){
+      const expectedCenter=(.5+(verticalCenter-.5)*zoom)*height;
+      assert.ok(Math.abs(fit.y+fit.height/2-expectedCenter)<1,`Europe uses the expected vertical center in ${width}x${height}`);
+    }
+    return fit;
   };
-  await assertFraming(844,390,.6);
+  const labelSizes=async zoom=>Promise.all(['Danubio','ASIA'].map(async name=>{
+    const size=await canvas.getByText(name,{exact:true}).evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+    return size*zoom;
+  }));
+  await assertFraming(844,390,phoneZoom,.5);
+  const landscapeLabels=await labelSizes(phoneZoom);
   assert.equal(await page.getByRole('button',{name:'Recentrar mapa',exact:true}).count(),0);
   const snapshot=()=>canvas.evaluate(el=>({box:el.getAttribute('viewBox'),transform:el.style.transform}));
   const open=()=>page.getByRole('button',{name:'Subopciones de visibilidad',exact:true}).click();
@@ -41,10 +52,11 @@ try {
   const eye=page.getByRole('button',{name:'Ocultar interfaz',exact:true});await eye.dispatchEvent('pointerdown',{pointerId:1,isPrimary:true,button:0});await page.waitForTimeout(600);await eye.dispatchEvent('pointerup',{pointerId:1,isPrimary:true,button:0});await eye.dispatchEvent('click');
   assert.equal(await menu.isVisible(),true);assert.equal(await eye.isVisible(),true,'Long press does not hide interface');await page.keyboard.press('Escape');
   await eye.dispatchEvent('pointerdown',{pointerId:2,isPrimary:true,button:0});await eye.dispatchEvent('pointercancel',{pointerId:2});await page.waitForTimeout(600);assert.equal(await menu.isVisible(),false,'Canceled press cannot open menu');
-  for(const [width,height,zoom] of [[360,640,.6],[390,844,.6],[844,390,.6],[768,1024,1],[1440,900,1]]){
+  for(const [width,height,zoom] of [[360,640,phoneZoom],[390,844,phoneZoom],[844,390,phoneZoom],[768,1024,1],[1440,900,1]]){
     await page.setViewportSize({width,height});await page.waitForTimeout(150);
     const base=await snapshot();await toggle('Ficha del reto');assert.deepEqual(await snapshot(),base);await toggle('Ficha del reto');
-    await assertFraming(width,height,zoom);
+    const fit=await assertFraming(width,height,zoom);
+    if(zoom<=1)assert.ok(fit.x>=12&&fit.y>=12&&fit.x+fit.width<=width-12&&fit.y+fit.height<=height-12,`Europe must fit ${width}x${height}: ${JSON.stringify(fit)}`);
   }
   await page.setViewportSize({width:390,height:844});await page.waitForTimeout(150);
   const touchBefore=await snapshot();
@@ -58,8 +70,23 @@ try {
   await open();await menu.getByRole('button',{name:'Barra superior',exact:true}).click();await page.keyboard.press('Escape');
   await page.getByRole('button',{name:'Ocultar interfaz',exact:true}).click();await page.getByRole('button',{name:'Mostrar interfaz',exact:true}).click();
   assert.equal(await page.locator('.header-region header').isVisible(),true);
+  await page.getByRole('button',{name:'Mapa Mudo Exploratorio',exact:true}).click();
+  await assertFraming(390,844,phoneZoom,.39);
+  const portraitLabels=await labelSizes(phoneZoom);
+  await page.setViewportSize({width:768,height:1024});await page.waitForTimeout(150);
+  await assertFraming(768,1024,1,.28);
+  for(const [index,tabletSize] of (await labelSizes(1)).entries()){
+    assert.ok(Math.abs(landscapeLabels[index]/tabletSize-2)<.01,'Landscape phones use double-size labels');
+    assert.ok(Math.abs(portraitLabels[index]/tabletSize-2)<.01,'Portrait phones use double-size labels');
+  }
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(150);
+  await assertFraming(390,844,phoneZoom,.39);
+  const exploreViewBox=(await snapshot()).box;
   await page.getByRole('button',{name:'Quiz Curricular con opciones',exact:true}).click();
+  await page.waitForFunction(box=>document.querySelector('[data-map-canvas]').getAttribute('viewBox')!==box,exploreViewBox);
   const quizSnapshot = await snapshot();
+  const quizFit=await assertFraming(390,844,phoneZoom);
+  assert.ok(quizFit.y+quizFit.height/2<844/4,'Quiz retains its higher portrait framing');
   assert.equal(quizSnapshot.transform, '', 'Mode change resets user pan/zoom');
   assert.notDeepEqual(quizSnapshot, touchBefore, 'Quiz mode in portrait is aligned higher up than contrarreloj');
   assert.deepEqual(errors,[]);console.log('PASS stable full-window map, Europe framing, dynamic visibility, eye restore and gestures');
