@@ -438,6 +438,8 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
         {(layers.montanas || layers.peninsulas || targetHighlightElement?.category === 'montanas' || targetHighlightElement?.category === 'peninsulas') &&
           visibleElements
             .filter((e) => (e.category === 'montanas' || e.category === 'peninsulas') && e.svgType === 'polygon')
+            // Dibujar primero las penínsulas y luego las cordilleras para que estas queden por encima y se puedan seleccionar.
+            .sort((a, b) => Number(b.category === 'peninsulas') - Number(a.category === 'peninsulas'))
             .map((elem) => {
               const isPeninsula = elem.category === 'peninsulas';
               const isSelected = selectedElement?.id === elem.id;
