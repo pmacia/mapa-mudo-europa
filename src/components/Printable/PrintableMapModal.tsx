@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GeoElement, CategoryType } from '../../types/geography';
+import { EUROPE_MAP_ASSETS } from '../../constants/mapConfig';
 
 import { Printer, X, CheckSquare, Square } from 'lucide-react';
 interface PrintableMapModalProps {
@@ -177,9 +178,9 @@ export const PrintableMapModal: React.FC<PrintableMapModalProps> = ({
               style={{ aspectRatio: '1200 / 675' }}>
               <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" className="block w-full h-full">
                 <rect width="1200" height="675" fill="#fff" />
-                <image href="/europe-background.svg" x="205.327" y="0" width="789.346" height="675" preserveAspectRatio="none" />
-                <image href="/europe-country-borders.svg" x="205.327" y="0" width="789.346" height="675" preserveAspectRatio="none" />
-                <image href="/europe-coast-overlay.svg" x="205.327" y="0" width="789.346" height="675" preserveAspectRatio="none" />
+                <image href={EUROPE_MAP_ASSETS.background} x="205.327" y="0" width="789.346" height="675" preserveAspectRatio="none" />
+                <image href={EUROPE_MAP_ASSETS.borders} x="205.327" y="0" width="789.346" height="675" preserveAspectRatio="none" />
+                <image href={EUROPE_MAP_ASSETS.coast} x="205.327" y="0" width="789.346" height="675" preserveAspectRatio="none" />
                 {/* Real Rivers */}
                 {(selectedCategories.rios || selectedCategories.afluentes) &&
                   activeElements

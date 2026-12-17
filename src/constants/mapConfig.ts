@@ -21,6 +21,14 @@ export const MAP_CONFIG = {
  */
 export const EUROPE_MAP_FRAME = MAP_CONFIG.FRAME.EUROPE;
 
+export const EUROPE_MAP_ASSETS = {
+  background: `${import.meta.env.BASE_URL}europe-background.svg`,
+  relief: `${import.meta.env.BASE_URL}europe-relief.svg`,
+  borders: `${import.meta.env.BASE_URL}europe-country-borders.svg`,
+  countries: `${import.meta.env.BASE_URL}europe-countries.svg`,
+  coast: `${import.meta.env.BASE_URL}europe-coast-overlay.svg`,
+} as const;
+
 /**
  * Constantes directas para facilitar su importación y uso en componentes.
  */

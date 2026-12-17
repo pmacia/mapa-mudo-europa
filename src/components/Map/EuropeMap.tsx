@@ -1,12 +1,11 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { GeoElement, CategoryType } from '../../types/geography';
-import { EUROPE_MAP_FRAME } from '../../constants/mapConfig';
+import { DEFAULT_MAP_ZOOM, EUROPE_MAP_ASSETS, EUROPE_MAP_FRAME, MAX_MAP_ZOOM, MIN_MAP_ZOOM, ZOOM_STEP } from '../../constants/mapConfig';
 import { MAP_THEME_STYLES, MAP_LABEL_FONT_SIZE, RIVER_STYLE, PENINSULA_STYLE, getRiverHitStrokeWidth } from '../../constants/mapStyles';
 import type { MapTheme } from '../../constants/mapStyles';
 import { CompassRose } from './CompassRose';
 import { ZoomIn, ZoomOut, RotateCcw, Pencil } from 'lucide-react';
 import { VectorEditOverlay } from './VectorEditOverlay';
-import { DEFAULT_MAP_ZOOM, MIN_MAP_ZOOM, MAX_MAP_ZOOM, ZOOM_STEP } from '../../constants/mapConfig';
 
 // Geographic coordinates remain unchanged. Only the displayed selector may move.
 // The layout uses every feature, so toggling layers never moves another selector.
@@ -413,17 +412,17 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
 
         {/* Mapa base de Europa: relieve, costas, aguas interiores y fronteras. */}
         <rect width="1200" height="675" fill={themeStyles.seaBg} pointerEvents="none" />
-        <image id="europe-map-base" href="/europe-background.svg" x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y}
+        <image id="europe-map-base" href={EUROPE_MAP_ASSETS.background} x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y}
           width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height} preserveAspectRatio="none"
           style={{ filter: themeStyles.mapImageFilter }} pointerEvents="none" />
-        {layers.showRelief && !blankMode && <image id="europe-map-relief" href="/europe-relief.svg"
+        {layers.showRelief && !blankMode && <image id="europe-map-relief" href={EUROPE_MAP_ASSETS.relief}
           x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
           preserveAspectRatio="none" style={{ filter: themeStyles.reliefImageFilter }} pointerEvents="none" />}
         {layers.showCountries && <image id="europe-country-lines"
-          href={blankMode ? "/europe-country-borders.svg" : "/europe-countries.svg"}
+          href={blankMode ? EUROPE_MAP_ASSETS.borders : EUROPE_MAP_ASSETS.countries}
           x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
           preserveAspectRatio="none" style={{ filter: blankMode ? themeStyles.boundaryImageFilter : themeStyles.countryImageFilter }} pointerEvents="none" />}
-        <image id="europe-coast-overlay" href="/europe-coast-overlay.svg"
+        <image id="europe-coast-overlay" href={EUROPE_MAP_ASSETS.coast}
           x={EUROPE_MAP_FRAME.x} y={EUROPE_MAP_FRAME.y} width={EUROPE_MAP_FRAME.width} height={EUROPE_MAP_FRAME.height}
           preserveAspectRatio="none" style={{ filter: themeStyles.coastImageFilter }} pointerEvents="none" />
         {layers.showLabels && !blankMode && <g pointerEvents="none" fill={themeStyles.textPrimary} fontSize={MAP_LABEL_FONT_SIZE.regional / zoomLevel} fontWeight="600" opacity="0.72">

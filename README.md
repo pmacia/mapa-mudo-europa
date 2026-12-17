@@ -1,5 +1,9 @@
 # GeoEuropa Reto · Mapa mudo interactivo
 
+[![GeoEuropa Reto en portátil, tableta y móvil con capturas del mapa de Europa](docs/images/geoeuropa-portada.jpg)](https://pmacia.github.io/mapa-mudo-europa/)
+
+**[Jugar a GeoEuropa Reto](https://pmacia.github.io/mapa-mudo-europa/)**
+
 Aplicación educativa, pensada sobre todo para 1.º de ESO, para explorar la geografía física de Europa y practicar con retos de localización, identificación y contrarreloj. Incluye un editor de accidentes geográficos, fichas imprimibles y una guía didáctica integrada.
 
 Construida con React 19, TypeScript, Vite 8 y Tailwind CSS 4. Funciona en el navegador, con controles para ordenador, tableta y móvil en orientación vertical u horizontal.
@@ -125,9 +129,7 @@ npm run preview
 
 `lint` ejecuta la comprobación de tipos de TypeScript (`tsc --noEmit`); `build` genera la aplicación en `dist/`; `preview` sirve esa compilación para comprobarla localmente.
 
-Publica el contenido de `dist/` en un alojamiento estático con HTTPS. El servidor de desarrollo y `preview` no sustituyen a un alojamiento de producción. La configuración actual usa rutas de recursos desde la raíz del dominio: si se publica bajo una subcarpeta, hay que adaptar la base de Vite y las rutas de los recursos de instalación antes de compilar.
-
-Subir cambios a GitHub conserva el código; por sí solo no publica una nueva versión del sitio web.
+GitHub Actions comprueba los tipos y el catálogo, compila la aplicación con la ruta base de GitHub Pages y la publica cada vez que se actualiza `main`. El flujo también se puede ejecutar manualmente. [Ver despliegues](https://github.com/pmacia/mapa-mudo-europa/actions/workflows/pages.yml)
 
 ### Instalar desde el navegador como web app
 

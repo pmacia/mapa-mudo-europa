@@ -6,7 +6,7 @@ try {
  const base=process.env.BASE_URL||'http://localhost:3002';await page.goto(base);
  assert.equal(await page.locator('link[rel="icon"][type="image/svg+xml"]').count(),1,'Browser needs an explicit scalable favicon');
  for(const path of ['/icons/favicon.svg','/favicon.ico','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png']){
-  const response=await page.request.get(base+path);assert.equal(response.ok(),true,path);const body=await response.body();assert.ok(body.length>100,path);assert.ok(response.headers()['content-type'].includes(path.endsWith('.svg')?'image/svg+xml':path.endsWith('.ico')?'image/':'image/png'),path);if(path.endsWith('.png')){const size=path.includes('192')?192:path.includes('512')?512:180;assert.equal(body.readUInt32BE(16),size);assert.equal(body.readUInt32BE(20),size);}if(path.endsWith('.ico'))assert.equal(body.readUInt16LE(2),1);
+  const response=await page.request.get(new URL(path.slice(1),page.url()).href);assert.equal(response.ok(),true,path);const body=await response.body();assert.ok(body.length>100,path);assert.ok(response.headers()['content-type'].includes(path.endsWith('.svg')?'image/svg+xml':path.endsWith('.ico')?'image/':'image/png'),path);if(path.endsWith('.png')){const size=path.includes('192')?192:path.includes('512')?512:180;assert.equal(body.readUInt32BE(16),size);assert.equal(body.readUInt32BE(20),size);}if(path.endsWith('.ico'))assert.equal(body.readUInt16LE(2),1);
  }
  const openManual=async()=>{await page.getByRole('button',{name:'Más herramientas',exact:true}).click();await page.getByRole('button',{name:/Manual de juego/}).click();};
  await openManual();await page.getByRole('button',{name:'Interfaz y controles',exact:true}).click();
