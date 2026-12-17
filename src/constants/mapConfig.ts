@@ -9,7 +9,7 @@ export const MAP_CONFIG = {
   },
   ZOOM: {
     INITIAL: 1.0, // Aprovecha el encuadre calculado para cada pantalla
-    PHONE_INITIAL: 1.6,
+    PHONE_INITIAL: 1.4,
     MIN: 0.5,      // Límite mínimo de zoom (alejamiento máximo)
     MAX: 4.0,      // Límite máximo de zoom (acercamiento máximo)
     STEP: 0.16,    // Incremento o decremento por cada pulsación en los botones +/-
