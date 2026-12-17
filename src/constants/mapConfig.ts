@@ -10,7 +10,7 @@ export const MAP_CONFIG = {
     PHONE: { SHORT_SIDE_LIMIT: 600, LANDSCAPE_WIDTH_LIMIT: 1024 },
     VERTICAL_CENTER: {
       LANDSCAPE: 0.5,
-      PHONE_PORTRAIT_EXPLORE: 0.35, // Fracción de la altura antes de aplicar el zoom
+      PHONE_PORTRAIT_EXPLORE: 0.37, // Fracción de la altura antes de aplicar el zoom
       PORTRAIT_TIMED_MIN: 0.42,
       PORTRAIT_OTHER: { MIN_ASPECT: 0.45, MAX_ASPECT: 0.75, MIN_CENTER: 0.17, MAX_CENTER: 0.28 },
     },
