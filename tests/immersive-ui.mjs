@@ -55,7 +55,7 @@ try {
   const openTools=()=>page.getByRole('button',{name:'Más herramientas',exact:true}).click();
   const toggleRegion=async label=>{await page.getByRole('button',{name:'Subopciones de visibilidad',exact:true}).click();await page.getByRole('dialog',{name:'Visibilidad',exact:true}).getByRole('button',{name:label,exact:true}).click();await page.keyboard.press('Escape');};
   await openTools();
-  for(const name of ['Capas y filtros','Logros e insignias','Imprimir mapa','Manual de juego','Silenciar sonidos','Tema del mapa']){
+  for(const name of ['Capas y filtros','Logros e insignias','Imprimir mapa','Manual de juego','Silenciar sonidos','Cambiar tema visual del mapa']){
     assert.equal(await page.getByRole('dialog',{name:'Herramientas',exact:true}).getByRole('button',{name:new RegExp(name)}).isVisible(),true,name);
   }
   await page.getByRole('button',{name:'Silenciar sonidos',exact:false}).click();

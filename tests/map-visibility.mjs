@@ -34,10 +34,9 @@ try {
   for(const [width,height] of [[360,640],[390,844],[844,390],[1440,900]]){
     await page.setViewportSize({width,height});await page.waitForTimeout(150);
     const base=await snapshot();await toggle('Ficha del reto');assert.deepEqual(await snapshot(),base);await toggle('Ficha del reto');
-    // Published source map extents for the mainland including western Portugal.
-    const fit=await canvas.evaluate(svg=>{const matrix=svg.getScreenCTM();const a=new DOMPoint(367.117,31.467).matrixTransform(matrix);const b=new DOMPoint(939.749,527.338).matrixTransform(matrix);return {x:a.x,y:a.y,width:b.x-a.x,height:b.y-a.y};});
-    assert.ok(fit&&fit.x>=12&&fit.y>=12&&fit.x+fit.width<=width-12&&fit.y+fit.height<=height-12,`Peninsula must fit ${width}x${height}: ${JSON.stringify(fit)}`);
-    assert.ok(fit.width>=width*.88||fit.height>=height*.88,'Peninsula uses available width or height');
+    const fit=await canvas.locator('#europe-map-base').boundingBox();
+    assert.ok(fit&&fit.x>=12&&fit.y>=12&&fit.x+fit.width<=width-12&&fit.y+fit.height<=height-12,`Europe must fit ${width}x${height}: ${JSON.stringify(fit)}`);
+    assert.ok(fit.width>=width*.88||fit.height>=height*.88,'Europe uses available width or height');
   }
   await page.setViewportSize({width:390,height:844});await page.waitForTimeout(150);
   const touchBefore=await snapshot();
@@ -46,7 +45,7 @@ try {
   await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:260,y:340}]});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   await page.waitForTimeout(100);
-  assert.notDeepEqual(await snapshot(),touchBefore,'Touch drag must allow exploring beyond the initial peninsula framing');
+  assert.notDeepEqual(await snapshot(),touchBefore,'Touch drag must allow exploring beyond the initial map framing');
   await page.getByRole('button',{name:'Recentrar mapa',exact:true}).focus();await page.keyboard.press('Enter');assert.deepEqual(await snapshot(),touchBefore);
   await open();await menu.getByRole('button',{name:'Barra superior',exact:true}).click();await page.keyboard.press('Escape');
   await page.getByRole('button',{name:'Ocultar interfaz',exact:true}).click();await page.getByRole('button',{name:'Mostrar interfaz',exact:true}).click();
@@ -55,5 +54,5 @@ try {
   const quizSnapshot = await snapshot();
   assert.equal(quizSnapshot.transform, '', 'Mode change resets user pan/zoom');
   assert.notDeepEqual(quizSnapshot, touchBefore, 'Quiz mode in portrait is aligned higher up than contrarreloj');
-  assert.deepEqual(errors,[]);console.log('PASS stable full-window map, peninsula framing, dynamic visibility, eye restore and gestures');
+  assert.deepEqual(errors,[]);console.log('PASS stable full-window map, Europe framing, dynamic visibility, eye restore and gestures');
 }finally{await browser.close();}

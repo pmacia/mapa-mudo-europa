@@ -10,14 +10,18 @@ try {
  const moved=await dialog.boundingBox();assert.ok(moved.x<before.x-150&&moved.y>before.y+70,'Dragging the Atlas title must move the search window');
  await page.getByRole('textbox',{name:'Buscar accidentes geográficos',exact:true}).fill('río');
  await page.getByRole('button',{name:'Mover búsqueda del Atlas',exact:true}).focus();await page.keyboard.press('ArrowLeft');assert.ok((await dialog.boundingBox()).x<moved.x);
- await page.setViewportSize({width:390,height:844});await page.waitForTimeout(150);
- const mobile=await dialog.boundingBox();assert.ok(mobile.x>=10&&mobile.y>=10&&mobile.x+mobile.width<=380&&mobile.y+mobile.height<=834,`Resizing must keep the movable search window on screen: ${JSON.stringify(mobile)}`);
+ await page.setViewportSize({width:390,height:844});
+ await page.waitForFunction(panel=>{
+  const {left,top,right,bottom}=panel.getBoundingClientRect();
+  return left>=10&&top>=10&&right<=innerWidth-10&&bottom<=innerHeight-10;
+ },await dialog.elementHandle(),{timeout:5000});
+ const mobile=await dialog.boundingBox();
  const grip=await page.getByRole('button',{name:'Mover búsqueda del Atlas',exact:true}).boundingBox();const cdp=await page.context().newCDPSession(page);
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:grip.x+50,y:grip.y+20}]});
  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:grip.x+50,y:grip.y+90}]});
  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  assert.ok((await dialog.boundingBox()).y>mobile.y+40,'Touch dragging must move the search window');
- const input=page.getByRole('textbox',{name:'Buscar accidentes geográficos',exact:true});await input.fill('Ebro');
- await dialog.getByRole('button',{name:/^Río Ebro/}).click();assert.equal(await dialog.count(),0,'Selecting search results still works after dragging');
+ const input=page.getByRole('textbox',{name:'Buscar accidentes geográficos',exact:true});await input.fill('Danubio');
+ await dialog.getByRole('button',{name:/^Danubio\b/}).click();assert.equal(await dialog.count(),0,'Selecting search results still works after dragging');
  console.log('PASS movable Atlas search with mouse, touch, keyboard, viewport constraints and result selection');
 }finally{await browser.close();}

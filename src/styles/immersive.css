@@ -171,7 +171,7 @@
 }
 @media(prefers-reduced-transparency:reduce) {
   .immersive-shell .ui-glass,.immersive-shell .header-region header,.immersive-shell .navigation-region .mobile-dock {
-    background:var(--ui-solid)!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+    background:var(--ui-solid)!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
   }
 }
 @media(prefers-reduced-motion:reduce) { .immersive-shell * { animation:none!important; transition:none!important; } }

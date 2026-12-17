@@ -90,11 +90,16 @@ export const Header: React.FC<HeaderProps> = ({ currentMode, onModeChange, activ
     const keepOnScreen = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const rect = menuRef.current?.getBoundingClientRect();
-        if (!rect) return;
+        const menu = menuRef.current;
+        if (!menu) return;
+        const rect = menu.getBoundingClientRect();
         const dx = Math.max(12, Math.min(rect.x, window.innerWidth - rect.width - 12)) - rect.x;
         const dy = Math.max(12, Math.min(rect.y, window.innerHeight - rect.height - 12)) - rect.y;
-        if (Math.abs(dx) > .5 || Math.abs(dy) > .5) setSearchOffset(value => ({ x: value.x + dx, y: value.y + dy }));
+        if (Math.abs(dx) > .5 || Math.abs(dy) > .5) {
+          // Measure and correct the same rendered offset if resize and the observer both fire.
+          const offset = new DOMMatrixReadOnly(menu.style.transform);
+          setSearchOffset({ x: offset.m41 + dx, y: offset.m42 + dy });
+        }
       });
     };
     keepOnScreen();

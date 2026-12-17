@@ -125,6 +125,7 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
   const [frame, setFrame] = useState({ x: 0, y: 0, width: 1200, height: 675, scale: 1 });
   useEffect(() => {
     const container = containerRef.current;
+    if (!container) return;
     const bounds = EUROPE_MAP_FRAME;
     const sourceScale = 1;
     const fit = (width: number, height: number) => {

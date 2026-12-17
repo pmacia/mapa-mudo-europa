@@ -43,7 +43,7 @@ El juego incluye niveles, medallas, rachas y resultados. La nota sobre diez se c
 
 ## Cartografía y capas
 
-El catálogo distingue **ríos, afluentes de ampliación, cordilleras, penínsulas, picos, accidentes costeros, mares y océanos, islas y unidades de relieve**. Mantiene los elementos del examen de 1.º de ESO y conserva el resto como ampliación. Las cinco penínsulas del temario se dibujan como polígonos cerrados; el resto de accidentes dispone de su símbolo, texto o geometría correspondiente. Las cordilleras y penínsulas se dibujan como polígonos SVG cerrados y editables; los picos se mantienen como puntos con icono. Los afluentes se muestran opcionalmente y se pueden practicar por separado; entre los incluidos están Tisza → Danubio y Oka → Volga. Consulta [Afluentes](docs/tributaries.md).
+El catálogo distingue **ríos, afluentes de ampliación, cordilleras, penínsulas, picos, accidentes costeros, mares y océanos, islas y unidades de relieve**. Mantiene los elementos del examen de 1.º de ESO y conserva el resto como ampliación. Las once cordilleras y sistemas montañosos y las seis penínsulas se dibujan como polígonos SVG cerrados y editables. Los picos se representan con iconos puntuales. Los afluentes se muestran opcionalmente y se pueden practicar por separado. Entre los incluidos están Tisza → Danubio y Oka → Volga. Consulta [Afluentes](docs/tributaries.md).
 
 ### Elementos del examen de referencia
 

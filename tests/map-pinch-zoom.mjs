@@ -12,6 +12,15 @@ try {
     await page.waitForTimeout(30);
   };
   const view=()=>map.getAttribute('viewBox').then(s=>s.split(/\s+/).map(Number));
+  const waitForWidth=width=>page.waitForFunction(width=>{
+    const w=Number(document.querySelector('[data-map-canvas]').getAttribute('viewBox').split(/\s+/)[2]);
+    return Math.abs(w-width)<1;
+  },width,{timeout:5000});
+  const waitForAnchor=(x,y,target)=>page.waitForFunction(({x,y,target})=>{
+    const svg=document.querySelector('[data-map-canvas]');
+    const p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM().inverse());
+    return Math.hypot(target.x-p.x,target.y-p.y)<1;
+  },{x,y,target},{timeout:5000});
   const worldAt=(x,y)=>map.evaluate((svg,[x,y])=>{
     const p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM().inverse());return {x:p.x,y:p.y};
   },[x,y]);
@@ -22,20 +31,20 @@ try {
   const anchor=await worldAt(130,380);
   await touch('touchStart',[[80,330],[180,430]]);
   await touch('touchMove',[[50,300],[210,460]]);
+  await waitForWidth(initial[2]/1.6);
   const enlarged=await view();
   assert.ok(Math.abs(initial[2]/enlarged[2]-1.6)<0.03,'Spreading two fingers must zoom the map proportionally');
   const anchored=await worldAt(130,380);
   assert.ok(Math.hypot(anchor.x-anchored.x,anchor.y-anchored.y)<1,'The map point between the fingers stays anchored');
   assert.equal(await page.evaluate(()=>visualViewport.scale),1,'Pinching zooms the map rather than the browser page');
   await touch('touchMove',[[80,330],[180,430]]);
-  assert.ok(Math.abs((await view())[2]-initial[2])<1,'Bringing fingers together must zoom back out');
+  await waitForWidth(initial[2]);
   await touch('touchMove',[[110,350],[210,450]]);
-  const translated=await worldAt(160,400);
-  assert.ok(Math.hypot(anchor.x-translated.x,anchor.y-translated.y)<1,'Moving both fingers pans around the same geographic anchor');
+  await waitForAnchor(160,400,anchor);
   await touch('touchMove',[[129,379],[131,381]]);
-  assert.ok(Math.abs((await view())[2]-initial[2]*2)<1,'Pinch respects the minimum zoom');
-  await touch('touchMove',[[5,255],[355,605]]);
-  assert.ok(Math.abs((await view())[2]-initial[2]/3)<1,'Pinch respects the maximum zoom');
+  await waitForWidth(initial[2]*2);
+  await touch('touchMove',[[5,180],[355,640]]);
+  await waitForWidth(initial[2]/4);
   await touch('touchMove',[[80,330],[180,430]]);
   await touch('touchEnd',[]);
   // Pan with the remaining finger after a pinch: rebase without a jump.

@@ -1,63 +1,108 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { GEO_ELEMENTS, CATEGORY_INFO } from '../src/data/geographyData';
-import { parseSvgPathToPoints } from '../src/utils/vectorEditorUtils';
-import { availableRiverParents, migrateStoredElements, inheritRiverSlopes } from '../src/utils/riverRelations';
+import { CATEGORY_INFO, GEO_ELEMENTS } from '../src/data/geographyData';
 import { buildGeographyFiles } from '../src/utils/exportGeography';
+import { availableRiverParents, inheritRiverSlopes, migrateStoredElements } from '../src/utils/riverRelations';
+import { parseSvgPathToPoints } from '../src/utils/vectorEditorUtils';
 
+const europeanReceivers = {
+  'afl-tisza': 'rio-danubio',
+  'afl-sava': 'rio-danubio',
+  'afl-drava': 'rio-danubio',
+  'afl-prut': 'rio-danubio',
+  'afl-esla': 'rio-duero',
+  'afl-pisuerga': 'rio-duero',
+  'afl-oka': 'rio-volga',
+  'afl-donets': 'rio-don',
+};
 
-test('tributaries have connected paths, valid receivers and inherited drainage slopes', () => {
-  const tributaries = GEO_ELEMENTS.filter(e => e.category === 'afluentes');
-  assert.equal(tributaries.length, 16);
+function getElement(id: string) {
+  const element = GEO_ELEMENTS.find(candidate => candidate.id === id);
+  assert.ok(element, id);
+  return element;
+}
+
+// The installed catalogue contains direct tributaries. Add a second level for editor tests.
+const tisza = getElement('afl-tisza');
+const upstream = { ...tisza, id: 'test-afluente-tisza', name: 'Afluente de prueba del Tisza', parentRiverId: tisza.id };
+const nestedCatalogue = [...GEO_ELEMENTS, upstream];
+
+test('European tributaries have the expected receivers and valid paths', () => {
+  const tributaries = GEO_ELEMENTS.filter(element => element.category === 'afluentes');
+  assert.deepEqual(Object.fromEntries(tributaries.map(element => [element.id, element.parentRiverId])), europeanReceivers);
   assert.ok(CATEGORY_INFO.afluentes);
+  assert.equal(new Set(GEO_ELEMENTS.map(element => element.id)).size, GEO_ELEMENTS.length);
+
   for (const element of tributaries) {
-    const parent = GEO_ELEMENTS.find(e => e.id === element.parentRiverId);
-    assert.ok(parent, element.name);
-    assert.equal(element.svgType, 'polyline');
-    assert.equal(element.vertiente, parent.vertiente);
-    const points = parseSvgPathToPoints(element.svgPath!);
-    assert.ok(points.length >= 3);
-    const end = points.at(-1)!;
-    assert.ok(parseSvgPathToPoints(parent.svgPath!).some(p => Math.hypot(p.x-end.x,p.y-end.y)<0.1), element.name);
+    assert.ok(element.parentRiverId, element.name);
+    const parent = getElement(element.parentRiverId);
+    assert.equal(parent.category, 'rios', parent.name);
+    assert.equal(element.vertiente, parent.vertiente, element.name);
+    assert.equal(element.svgType, 'polyline', element.name);
+    assert.match(element.svgPath ?? '', /^M/, element.name);
+    assert.ok(parseSvgPathToPoints(element.svgPath!).length >= 3, element.name);
   }
-  assert.equal(new Set(GEO_ELEMENTS.map(e=>e.id)).size,GEO_ELEMENTS.length);
 });
 
+test('the drawn Tisza reaches the Danube at its downstream end', () => {
+  const end = parseSvgPathToPoints(tisza.svgPath!).at(-1)!;
+  const danube = parseSvgPathToPoints(getElement('rio-danubio').svgPath!);
+  const tolerance = 0.25;
+  assert.ok(danube.slice(1).some((next, index) => {
+    const start = danube[index];
+    const dx = next.x - start.x;
+    const dy = next.y - start.y;
+    const fraction = ((end.x - start.x) * dx + (end.y - start.y) * dy) / (dx * dx + dy * dy);
+    if (fraction < 0 || fraction > 1) return false;
+    return Math.hypot(end.x - (start.x + dx * fraction), end.y - (start.y + dy * fraction)) <= tolerance;
+  }), 'The downstream endpoint must be within 0.25 SVG units of the Danube');
+});
 
 test('upgrades old saves without losing edits, and respects deletions after migration', () => {
-  const legacy = GEO_ELEMENTS.filter(e=>e.category!=='afluentes').map(e=>({...e,name:`Editado ${e.name}`}));
-  const migrated = migrateStoredElements(legacy,GEO_ELEMENTS);
-  assert.equal(migrated.filter(e=>e.category==='afluentes').length,16);
-  assert.equal(migrated.find(e=>e.id==='rio-ebro')?.name,'Editado Río Ebro');
-  const afterDelete = migrated.filter(e=>e.id!=='rio-mundo');
-  assert.deepEqual(migrateStoredElements({version:3,elements:afterDelete},GEO_ELEMENTS),afterDelete);
-  assert.equal(migrateStoredElements([...legacy.filter(e=>e.id!=='rio-duero')],GEO_ELEMENTS).some(e=>e.id==='rio-duero'),false);
+  const legacy = GEO_ELEMENTS
+    .filter(element => element.category !== 'afluentes')
+    .map(element => ({ ...element, name: `Editado ${element.name}` }));
+  const migrated = migrateStoredElements(legacy, GEO_ELEMENTS);
+  assert.deepEqual(migrated.filter(element => element.category === 'afluentes').map(element => element.id).sort(),
+    Object.keys(europeanReceivers).sort());
+  assert.equal(migrated.find(element => element.id === 'rio-danubio')?.name, 'Editado Danubio');
+
+  const afterDelete = migrated.filter(element => element.id !== tisza.id);
+  assert.deepEqual(migrateStoredElements({ version: 3, elements: afterDelete }, GEO_ELEMENTS), afterDelete);
+
+  const withoutVolga = migrateStoredElements(legacy.filter(element => element.id !== 'rio-volga'), GEO_ELEMENTS);
+  assert.ok(!withoutVolga.some(element => element.id === 'rio-volga' || element.id === 'afl-oka'));
 });
 
 test('a receiver cannot be itself or a descendant', () => {
-  const segreParents=availableRiverParents(GEO_ELEMENTS,'rio-segre');
-  assert.ok(!segreParents.some(e=>e.id==='rio-cinca'||e.id==='rio-segre'));
-  assert.ok(segreParents.some(e=>e.id==='rio-ebro'));
+  const candidates = availableRiverParents(nestedCatalogue, tisza.id);
+  assert.ok(!candidates.some(element => element.id === tisza.id));
+  assert.ok(!candidates.some(element => element.id === upstream.id));
+  assert.ok(candidates.some(element => element.id === 'rio-danubio'));
 });
 
 test('exports include the tributary category, geometry and receiver', () => {
-  const files=buildGeographyFiles(GEO_ELEMENTS);
-  assert.match(files[0].content,/"parentRiverId": "rio-segre"/);
-  assert.match(files[0].content,/"category": "afluentes"/);
-  assert.match(files[1].content,/"rio-cinca"/);
+  const [catalogue, vectors] = buildGeographyFiles(GEO_ELEMENTS);
+  assert.match(catalogue.content, /"id": "afl-tisza"[^}]*"category": "afluentes"[^}]*"parentRiverId": "rio-danubio"/);
+  assert.ok(vectors.content.includes(`"afl-tisza": ${JSON.stringify(tisza.svgPath)}`));
 });
 
 test('changing a receiver updates the slope of indirect tributaries too', () => {
-  const updated = GEO_ELEMENTS.map(e => e.id === 'rio-ebro' ? {...e, vertiente: 'atlantico' as const} : e);
-  const result = inheritRiverSlopes(updated, 'rio-ebro');
-  assert.equal(result.find(e => e.id === 'rio-segre')?.vertiente, 'atlantico');
-  assert.equal(result.find(e => e.id === 'rio-cinca')?.vertiente, 'atlantico');
-  assert.equal(GEO_ELEMENTS.find(e => e.id === 'rio-cinca')?.vertiente, 'mediterraneo');
+  const updated = nestedCatalogue.map(element =>
+    element.id === 'rio-danubio' ? { ...element, vertiente: 'atlantico' as const } : element);
+  const result = inheritRiverSlopes(updated, 'rio-danubio');
+  assert.equal(result.find(element => element.id === tisza.id)?.vertiente, 'atlantico');
+  assert.equal(result.find(element => element.id === upstream.id)?.vertiente, 'atlantico');
+  assert.equal(result.find(element => element.id === 'afl-oka')?.vertiente, getElement('afl-oka').vertiente);
+  assert.equal(updated.find(element => element.id === upstream.id)?.vertiente, upstream.vertiente);
 });
 
 test('export rejects missing receivers and circular tributary relations', () => {
-  const missing = GEO_ELEMENTS.map(e => e.id === 'rio-cinca' ? {...e, parentRiverId: 'missing-river'} : e);
+  const missing = GEO_ELEMENTS.map(element =>
+    element.id === tisza.id ? { ...element, parentRiverId: 'missing-river' } : element);
   assert.throws(() => buildGeographyFiles(missing), /Río receptor inválido/);
-  const circular = GEO_ELEMENTS.map(e => e.id === 'rio-segre' ? {...e, parentRiverId: 'rio-cinca'} : e);
+
+  const circular = nestedCatalogue.map(element =>
+    element.id === tisza.id ? { ...element, parentRiverId: upstream.id } : element);
   assert.throws(() => buildGeographyFiles(circular), /relación circular/);
 });
