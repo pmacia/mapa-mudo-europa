@@ -789,7 +789,7 @@ export const ChallengeMode: React.FC<ChallengeModeProps> = ({
                 </span>
               </div>
 
-              <h1 className="font-display-lg text-lg sm:text-2xl text-on-primary tracking-tight leading-tight">
+              <h1 className="font-display-lg text-lg sm:text-xl text-on-primary tracking-tight leading-tight">
                 TOCA EN EL MAPA MUDO:{' '}
                 <span className="text-secondary-fixed underline decoration-secondary-container decoration-4 underline-offset-4">
                   {currentQuestion.name}
