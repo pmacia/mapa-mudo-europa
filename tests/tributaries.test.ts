@@ -44,19 +44,22 @@ test('European tributaries have the expected receivers and valid paths', () => {
   }
 });
 
-test('the drawn Tisza reaches the Danube at its downstream end', () => {
-  const end = parseSvgPathToPoints(tisza.svgPath!).at(-1)!;
-  const danube = parseSvgPathToPoints(getElement('rio-danubio').svgPath!);
-  const tolerance = 0.25;
-  assert.ok(danube.slice(1).some((next, index) => {
-    const start = danube[index];
-    const dx = next.x - start.x;
-    const dy = next.y - start.y;
-    const fraction = ((end.x - start.x) * dx + (end.y - start.y) * dy) / (dx * dx + dy * dy);
-    if (fraction < 0 || fraction > 1) return false;
-    return Math.hypot(end.x - (start.x + dx * fraction), end.y - (start.y + dy * fraction)) <= tolerance;
-  }), 'The downstream endpoint must be within 0.25 SVG units of the Danube');
-});
+for (const [tributaryId, receiverId] of Object.entries(europeanReceivers)) {
+  const tributary = getElement(tributaryId);
+  const receiver = getElement(receiverId);
+
+  test(`${tributary.name} shares its downstream endpoint with ${receiver.name}`, () => {
+    // Each M starts a separate line. A jump between two lines is not part of the river.
+    const outlet = tributary.svgPath!.split(/(?=M)/).at(-1)!;
+    const downstream = parseSvgPathToPoints(outlet);
+    assert.ok(downstream.length >= 2, 'The outlet must contain a line');
+    const mouth = downstream.at(-1)!;
+    const receiverSections = receiver.svgPath!.split(/(?=M)/).map(parseSvgPathToPoints);
+    const sharesVertex = receiverSections.some(section => section.length >= 2 &&
+      section.some(point => point.x === mouth.x && point.y === mouth.y));
+    assert.ok(sharesVertex, `The receiver must have a drawn vertex at (${mouth.x}, ${mouth.y})`);
+  });
+}
 
 test('upgrades old saves without losing edits, and respects deletions after migration', () => {
   const legacy = GEO_ELEMENTS

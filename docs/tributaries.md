@@ -15,3 +15,5 @@ Los afluentes comparten geometría de río, se pueden filtrar por separado y man
 
 Los trazados son esquemáticos y didácticos, adaptados al mapa europeo. Sirven para reconocer la relación entre los cursos, no para medir distancias ni sustituir cartografía hidrográfica detallada. Sus vértices se pueden ajustar con el editor.
 
+El último tramo SVG de cada afluente termina en un vértice compartido con el trazado de su río receptor. Las ocho confluencias se comprueban en las pruebas del catálogo. La red de partida procede de [Natural Earth 1:10m](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/).
+
