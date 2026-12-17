@@ -776,8 +776,8 @@ export const EuropeMap: React.FC<EuropeMapProps> = ({
                 {/* River and range labels are already rendered alongside their paths. */}
                 {elem.svgType === 'point' && showElementLabel(elem) && (
                   <text
-                    x="0"
-                    y={elem.category === 'picos' ? -18 : 18}
+                    x={elem.labelOffset?.x ?? 0}
+                    y={elem.labelOffset?.y ?? (elem.category === 'picos' ? -18 : 18)}
                     textAnchor="middle"
                     fill={themeStyles.textPrimary}
                     fontSize={MAP_LABEL_FONT_SIZE.feature * labelScale}
