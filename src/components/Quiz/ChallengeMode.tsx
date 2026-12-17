@@ -744,29 +744,57 @@ export const ChallengeMode: React.FC<ChallengeModeProps> = ({
         </div>
 
         {/* Botones Auxiliares: Pista Educativa & Saltar */}
-        <div className="flex items-center gap-1.5">
-          {/* Advance mode toggle */}
-          <button
-            onClick={() => {
-              const nextMode = autoAdvanceMode === 'manual' ? 'auto' : 'manual';
-              setAutoAdvanceMode(nextMode);
-              localStorage.setItem('geoespana_advance_mode', nextMode);
-            }}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface-container dark:bg-slate-800 hover:bg-surface-container-high transition-colors cursor-pointer"
-            title="Cambiar entre avance manual o automático tras respuesta"
-          >
-            {autoAdvanceMode === 'auto' ? <PlayCircle className="w-3.5 h-3.5 text-amber-500" /> : <PauseCircle className="w-3.5 h-3.5 text-blue-500" />}
-            <span>{autoAdvanceMode === 'auto' ? 'Auto (2s)' : 'Pausa'}</span>
-          </button>
+        <div className="flex flex-col gap-1.5 w-full">
+          {/* Fila 1: Vidas, combo y puntos en una sola línea */}
+          <div className="flex items-center gap-1.5 whitespace-nowrap">
+            {/* Vidas */}
+            <div className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface-container dark:bg-slate-800">
+              <Heart className="w-3.5 h-3.5 text-rose-500" />
+              <span>{lives}</span>
+            </div>
 
-          {/* Speak button */}
-          <button
-            onClick={speakQuestion}
-            className="w-7 h-7 rounded-full bg-surface-container dark:bg-slate-800 flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors cursor-pointer"
-            title="Escuchar nombre del accidente"
-          >
-            <Volume2 className="w-3.5 h-3.5" />
-          </button>
+            {/* Combo */}
+            <div className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface-container dark:bg-slate-800">
+              <Flame className="w-3.5 h-3.5 text-amber-500" />
+              <span>x{combo}</span>
+            </div>
+
+            {/* Puntos */}
+            <div className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface-container dark:bg-slate-800">
+              <Trophy className="w-3.5 h-3.5 text-primary" />
+              <span>{score}</span>
+            </div>
+          </div>
+
+          {/* Fila 2: Pausa a la izquierda y altavoz a la derecha */}
+          <div className="flex items-center justify-between w-full">
+            {/* Advance mode toggle */}
+            <button
+              onClick={() => {
+                const nextMode = autoAdvanceMode === 'manual' ? 'auto' : 'manual';
+                setAutoAdvanceMode(nextMode);
+                localStorage.setItem('geoespana_advance_mode', nextMode);
+              }}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-surface-container dark:bg-slate-800 hover:bg-surface-container-high transition-colors cursor-pointer"
+              title="Cambiar entre avance manual o automático tras respuesta"
+            >
+              {autoAdvanceMode === 'auto' ? (
+                <PlayCircle className="w-3.5 h-3.5 text-amber-500" />
+              ) : (
+                <PauseCircle className="w-3.5 h-3.5 text-blue-500" />
+              )}
+              <span>{autoAdvanceMode === 'auto' ? 'Auto (2s)' : 'Pausa'}</span>
+            </button>
+
+            {/* Speak button */}
+            <button
+              onClick={speakQuestion}
+              className="w-7 h-7 rounded-full bg-surface-container dark:bg-slate-800 flex items-center justify-center text-primary hover:bg-surface-container-high transition-colors cursor-pointer"
+              title="Escuchar nombre del accidente"
+            >
+              <Volume2 className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </section>
 
